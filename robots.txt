@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://solbackenretrosort.github.io/sitemap.xml

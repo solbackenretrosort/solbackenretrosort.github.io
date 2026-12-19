@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Contact – Solbacken Retrosort</title>
+  <meta name="description" content="Neem persoonlijk contact op met Ric &amp; Tessel over een verblijf in Solbacken Retrosort in Finnskogen, Värmland, Zweden.">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <header class="header">
+    <div class="nav-container">
+      <a href="index.html" class="logo">
+        <div class="logo-mark">🏡</div>
+        <div>Solbacken <span>Retrosort</span></div>
+      </a>
+      <button class="menu-toggle" aria-label="Menu" aria-expanded="false">☰</button>
+      <ul class="nav-links">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="het-huisje.html">Het huisje</a></li>
+        <li><a href="seizoenen.html">Vier seizoenen</a></li>
+        <li><a href="natuur-finnskogen.html">Natuur &amp; Finnskogen</a></li>
+        <li><a href="retraite-avontuur.html">Retraite &amp; Puck</a></li>
+        <li><a href="contact.html" class="btn btn-primary btn-sm active">Contact</a></li>
+      </ul>
+    </div>
+  </header>
+
+  <section class="page-hero" style="background-image: linear-gradient(160deg, rgba(15,42,36,0.74), rgba(26,60,52,0.56)), url('images/huisje-winter-avond.jpg');">
+    <div class="hero-badge">Persoonlijk contact met Ric &amp; Tessel</div>
+    <h1>Contact &amp; aanvraag</h1>
+    <p>Benieuwd naar de beschikbaarheid, een retraite-verblijf of een combinatie met een Eriba Puck? Stuur ons gerust een berichtje.</p>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <div class="contact-grid">
+        <div>
+          <div class="contact-card">
+            <span class="eyebrow">Direct contact</span>
+            <h2 style="color: var(--forest); margin-bottom: 0.7rem;">Ric &amp; Tessel</h2>
+            <p style="color: var(--text-muted); margin-bottom: 1.2rem;">We vertellen je met alle liefde meer over het huisje, de seizoenen en wat er allemaal te beleven valt in Finnskogen.</p>
+
+            <div class="contact-method">
+              <div class="contact-method-icon">✉️</div>
+              <div>
+                <strong>E-mail</strong><br>
+                <a href="mailto:solbackenretrosort@icloud.com">solbackenretrosort@icloud.com</a>
+              </div>
+            </div>
+
+            <div class="contact-method">
+              <div class="contact-method-icon">💬</div>
+              <div>
+                <strong>WhatsApp</strong><br>
+                <a href="https://wa.me/31655686561" target="_blank" rel="noopener noreferrer">06 55686561 (opent in nieuw tabblad)</a>
+              </div>
+            </div>
+
+            <div class="contact-method">
+              <div class="contact-method-icon">📍</div>
+              <div>
+                <strong>Ligging</strong><br>
+                <span style="color: var(--text-muted);">Finnskogen, Värmland, Zweden<br>Op steenworp afstand van de Noorse grens. Het exacte adres ontvang je natuurlijk bij je boeking.</span>
+              </div>
+            </div>
+
+            <div class="btn-row mt-2">
+              <a href="https://wa.me/31655686561" target="_blank" rel="noopener noreferrer" class="btn btn-primary">Stuur een WhatsApp</a>
+              <a href="mailto:solbackenretrosort@icloud.com" class="btn btn-outline-dark">Mail ons direct</a>
+            </div>
+          </div>
+
+          <div class="info-box mt-2">
+            <h4>Ook op pad met een Eriba Puck?</h4>
+            <p>Kijk gerust even op onze zustersite <a href="https://nordicmicroadventures.github.io/" target="_blank" rel="noopener noreferrer"><strong>Nordic Micro Adventures</strong></a> voor onze Eriba Pucks en inspiratieroutes door Zweden en Noorwegen.</p>
+          </div>
+        </div>
+
+        <div class="contact-card">
+          <span class="eyebrow">Stel je vraag</span>
+          <h2 style="color: var(--forest); margin-bottom: 0.6rem;">Stuur een bericht</h2>
+          <p style="color: var(--text-muted); margin-bottom: 1.3rem; font-size: 0.95rem;">Vul het formulier in — na het klikken opent je eigen e-mailprogramma met het bericht al netjes klaargezet voor <strong>solbackenretrosort@icloud.com</strong>.</p>
+
+          <form id="solbacken-contact-form">
+            <div class="form-group">
+              <label for="naam">Naam</label>
+              <input type="text" id="naam" name="naam" placeholder="Je naam" required>
+            </div>
+            <div class="form-group">
+              <label for="email">E-mailadres</label>
+              <input type="email" id="email" name="email" placeholder="naam@voorbeeld.nl" required>
+            </div>
+            <div class="form-group">
+              <label for="periode">Gewenste periode of seizoen</label>
+              <input type="text" id="periode" name="periode" placeholder="Bijv. een week in de herfst of februari">
+            </div>
+            <div class="form-group">
+              <label for="interesse">Waar ben je benieuwd naar?</label>
+              <select id="interesse" name="interesse">
+                <option value="Verblijf in Solbacken Retrosort">Verblijf in Solbacken Retrosort</option>
+                <option value="Retraite / schrijven / remote werken">Retraite / schrijven / remote werken</option>
+                <option value="Combinatie Solbacken + Eriba Puck (Nordic Micro Adventures)">Combinatie Solbacken + Eriba Puck</option>
+                <option value="Wintersport (Branäs / langlaufen / noorderlicht)">Wintersport &amp; winteractiviteiten</option>
+                <option value="Algemene vraag">Algemene vraag</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label for="bericht">Je bericht</label>
+              <textarea id="bericht" name="bericht" placeholder="Vertel kort met hoeveel personen je wilt komen of wat je plannen zijn..." required></textarea>
+            </div>
+            <button type="submit" class="btn btn-accent" style="width: 100%;">Open e-mailbericht →</button>
+          </form>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer class="footer">
+    <div class="footer-grid">
+      <div>
+        <h4>Solbacken Retrosort</h4>
+        <p>Jaren-50 retro vakantiewoning voorzien van luxe in het hart van Finnskogen, Värmland, Zweden — op steenworp afstand van de Noorse grens.</p>
+        <p class="mt-1">Gastvrij ontvangen door <strong>Ric &amp; Tessel</strong>.</p>
+      </div>
+      <div>
+        <h4>Ontdekken</h4>
+        <ul>
+          <li><a href="het-huisje.html">Het huisje &amp; indeling</a></li>
+          <li><a href="seizoenen.html">De vier seizoenen</a></li>
+          <li><a href="natuur-finnskogen.html">Natuur, Finnskogen &amp; Finnskogsleden</a></li>
+          <li><a href="retraite-avontuur.html">Retraite, remote werken &amp; Eriba Puck</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Contact &amp; Zustersite</h4>
+        <ul>
+          <li>E-mail: <a href="mailto:solbackenretrosort@icloud.com">solbackenretrosort@icloud.com</a></li>
+          <li>WhatsApp: <a href="https://wa.me/31655686561" target="_blank" rel="noopener noreferrer">06 55686561</a></li>
+          <li class="mt-1"><a href="https://nordicmicroadventures.github.io/" target="_blank" rel="noopener noreferrer">Nordic Micro Adventures →</a></li>
+          <li><a href="https://nordicmicroadventures.github.io/routes.html" target="_blank" rel="noopener noreferrer">Inspiratieroutes door Scandinavië →</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <div>© Solbacken Retrosort · Finnskogen, Värmland, Zweden</div>
+      <div>Luxe jaren-50 vakantiehuis · Alle vier de seizoenen</div>
+    </div>
+  </footer>
+  <script src="js/main.js"></script>
+</body>
+</html>
