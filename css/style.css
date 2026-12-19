@@ -595,3 +595,22 @@ a:hover { color: var(--terracotta); }
 @media (max-width: 540px) {
   .cards-4, .photo-grid-4 { grid-template-columns: 1fr; }
 }
+
+/* Prijzen */
+.price-table-wrap { overflow-x: auto; }
+.price-table { width: 100%; max-width: 980px; margin: 0 auto; border-collapse: collapse; background: var(--white); border-radius: var(--radius); overflow: hidden; box-shadow: var(--shadow); }
+.price-table th, .price-table td { padding: 1rem 1.2rem; text-align: left; border-bottom: 1px solid rgba(26, 60, 52, 0.08); }
+.price-table th { background: var(--forest); color: white; font-weight: 600; font-size: 0.95rem; }
+.price-table tbody tr:last-child td { border-bottom: none; }
+.price-table tbody tr:nth-child(even) { background: var(--sand); }
+.price-table .price { font-weight: 700; color: var(--forest); white-space: nowrap; }
+.price-table .price-discount { color: var(--terracotta-dark); }
+.price-note { max-width: 980px; margin: 1.25rem auto 0; padding: 1rem 1.2rem; background: var(--sand); border-left: 4px solid var(--terracotta); border-radius: 8px; color: var(--text); }
+@media (max-width: 700px) {
+  .price-table thead { display: none; }
+  .price-table, .price-table tbody, .price-table tr, .price-table td { display: block; width: 100%; }
+  .price-table tr { border-bottom: 1px solid rgba(26, 60, 52, 0.12); padding: 0.4rem 0; }
+  .price-table td { border-bottom: none; padding: 0.4rem 1rem; display: flex; justify-content: space-between; gap: 1rem; text-align: right; }
+  .price-table td::before { content: attr(data-label); font-weight: 600; color: var(--text-muted); text-align: left; }
+}
+
