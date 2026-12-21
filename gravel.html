@@ -409,12 +409,7 @@
       gap: 0.75rem;
       justify-content: center;
     }
-
-    .guest-quotes{display:grid;grid-template-columns:1fr 1.4fr;gap:1.1rem;margin-top:1.4rem;text-align:left}
-    .guest-quotes blockquote{background:var(--white);border-radius:var(--radius);box-shadow:var(--shadow);padding:1.1rem 1.3rem;border-top:4px solid var(--terracotta)}
-    .guest-quotes p{font-style:italic;color:var(--forest);font-size:1rem;margin:0 0 .4rem;line-height:1.5}
-    .guest-quotes cite{font-style:normal;font-size:.82rem;color:var(--text-muted)}
-    @media(max-width:700px){.guest-quotes{grid-template-columns:1fr}}
+    @media(max-width:700px){}
 
     .gpx-guest-pill{display:inline-flex;align-items:center;gap:.35rem;padding:.45rem .9rem;border-radius:999px;background:var(--sand);color:var(--sage);font-size:.86rem;font-weight:600;border:1px solid rgba(26,60,52,.12)}
     .gpx-unlock{background:var(--white);border:1px solid rgba(26,60,52,.1);border-left:4px solid var(--terracotta);border-radius:var(--radius);box-shadow:var(--shadow);padding:1.1rem 1.4rem;margin:0 auto 2rem;max-width:860px}
@@ -523,6 +518,64 @@
         height: 390px;
       }
     }
+    .guest-quotes {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1.35rem;
+      margin-top: 2rem;
+      text-align: left;
+      align-items: start;
+    }
+    .guest-quotes blockquote {
+      position: relative;
+      margin: 0;
+      padding: 1.5rem 1.35rem 1.25rem;
+      background: #fffdf8;
+      border: 1px solid rgba(196, 118, 78, 0.24);
+      border-radius: 18px 18px 18px 4px;
+      box-shadow: 0 8px 22px rgba(26, 60, 52, 0.07);
+      transition: transform 0.25s ease, box-shadow 0.25s ease;
+    }
+    .guest-quotes blockquote::before {
+      content: "“";
+      position: absolute;
+      top: -0.35rem;
+      left: 0.9rem;
+      font-family: Georgia, serif;
+      font-size: 3.1rem;
+      line-height: 1;
+      color: var(--terracotta);
+      opacity: 0.35;
+      pointer-events: none;
+    }
+    .guest-quotes blockquote:nth-child(1) { transform: rotate(-1.3deg); }
+    .guest-quotes blockquote:nth-child(2) { transform: rotate(1.1deg) translateY(6px); background: #f8fbf8; border-color: rgba(26, 60, 52, 0.18); }
+    .guest-quotes blockquote:nth-child(3) { transform: rotate(-0.9deg) translateY(2px); background: #fff8f2; border-color: rgba(196, 118, 78, 0.34); }
+    .guest-quotes blockquote:hover {
+      transform: rotate(0deg) translateY(-3px);
+      box-shadow: 0 12px 26px rgba(26, 60, 52, 0.12);
+    }
+    .guest-quotes blockquote p {
+      margin: 0 0 0.7rem;
+      font-size: 0.96rem;
+      line-height: 1.55;
+      font-style: italic;
+      color: var(--forest);
+      position: relative;
+      z-index: 1;
+    }
+    .guest-quotes cite {
+      display: block;
+      font-style: normal;
+      font-size: 0.82rem;
+      font-weight: 600;
+      color: var(--terracotta);
+      letter-spacing: 0.01em;
+    }
+    @media (max-width: 900px) {
+      .guest-quotes { grid-template-columns: 1fr; }
+      .guest-quotes blockquote:nth-child(n) { transform: none; }
+    }
   </style>
 </head>
 <body>
@@ -562,11 +615,12 @@
       <p style="margin-top: 1rem;">De mogelijkheden zijn hier eindeloos. We hebben geprobeerd een mooie selectie te maken in het onderstaande menu, maar weet dat er nog veel meer buiten de kaart om besteld kan worden. Alle routes zijn natuurlijk ook te combineren voor de kilometervreters én in tegenovergestelde richting te rijden. Dit geeft dus slechts een indruk van wat er mogelijk is, maar voorkomt wél dat je een van de vele doodlopende gravelpaden inrijdt — op zich niet erg natuurlijk, maar er zijn riders die echt alleen een rondje willen maken ;-)</p>
       <p style="margin-top: 0.9rem;">En voor de competitieve riders: er is hier nog zo weinig gefietst dat je, als je een beetje doortrapt of zelf een segment aanmaakt (er zijn er hier nog maar heel weinig), heel wat medailles en kroontjes mee naar huis kunt nemen.</p>
       <div class="gravel-intro-note">
-        <strong>GPX-routes voor onze gasten:</strong> verblijf je bij Solbacken Retrosort, dan krijg je bij aankomst alle 10 complete GPX-routes van ons, gewoon startend vanaf de voordeur. De kaart hieronder is een overzicht van de routes in de regio. Uit privacyoverwegingen staan er geen openbare downloads of exacte startpunten op.
+        <strong>GPX-routes voor onze gasten:</strong> verblijf je bij Solbacken Retrosort, dan krijg je bij aankomst alle 10 complete GPX-routes van ons, gewoon startend vanaf de voordeur. De kaart hieronder geeft je alvast een mooie indruk van de routes in de regio.
       </div>
       <div class="guest-quotes">
         <blockquote><p>&ldquo;Dit is zoals gravelbiken bedoeld is.&rdquo;</p><cite>— gast bij Solbacken Retrosort</cite></blockquote>
         <blockquote><p>&ldquo;Ondanks dat ik dit jaar de Maratona dles Dolomites én de Marmotte heb gereden, was de best day on the bike hier in Finnskogen bij jou.&rdquo;</p><cite>— gast bij Solbacken Retrosort</cite></blockquote>
+        <blockquote class="is-host"><p>&ldquo;Ik heb hier een volwassen man &lsquo;Yippee!!&rsquo; horen roepen tijdens een van zijn eerste ritten, midden in een mooie bochtige afdaling.&rdquo;</p><cite>— Ric, gastheer</cite></blockquote>
       </div>
     </div>
   </section>
@@ -622,7 +676,7 @@
       <div class="tips-grid">
         <div class="tip-card">
           <h3>🔧 Bike shed &amp; basic tools</h3>
-          <p>Neem je je eigen (gravel)fiets mee? Die staat veilig en droog in onze <strong>bike shed</strong>. Daar liggen ook <strong>basic tools</strong> klaar voor wat fine-tuning of een kleine reparatie na een lange dag.</p>
+          <p>Neem je je eigen (gravel)fiets mee? Die staat netjes geparkeerd in onze <strong>bike shed</strong>. Daar liggen ook <strong>basic tools</strong> klaar voor wat fine-tuning of een kleine reparatie na een lange dag.</p>
         </div>
         <div class="tip-card">
           <h3>🚴 Fiets huren bij ons</h3>
