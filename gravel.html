@@ -417,6 +417,17 @@
     @media(max-width:700px){.guest-quotes{grid-template-columns:1fr}}
 
     .gpx-guest-pill{display:inline-flex;align-items:center;gap:.35rem;padding:.45rem .9rem;border-radius:999px;background:var(--sand);color:var(--sage);font-size:.86rem;font-weight:600;border:1px solid rgba(26,60,52,.12)}
+    .gpx-unlock{background:var(--white);border:1px solid rgba(26,60,52,.1);border-left:4px solid var(--terracotta);border-radius:var(--radius);box-shadow:var(--shadow);padding:1.1rem 1.4rem;margin:0 auto 2rem;max-width:860px}
+    .gpx-unlock p{margin:0 0 .7rem;font-size:.95rem;color:var(--slate)}
+    .gpx-unlock-row{display:flex;gap:.6rem;flex-wrap:wrap}
+    .gpx-unlock input{flex:1;min-width:180px;padding:.55rem .9rem;border-radius:9px;border:1px solid rgba(26,60,52,.22);font:inherit;font-size:.95rem;background:var(--cream)}
+    .gpx-unlock input:focus{outline:2px solid var(--sage);outline-offset:1px}
+    .gpx-unlock-msg{font-size:.9rem;margin-top:.6rem;min-height:0}
+    .gpx-unlock-msg.is-error{color:#b42318}
+    .gpx-unlock-msg.is-ok{color:#1f7a4d;font-weight:600}
+    .gpx-unlock.is-unlocked{border-left-color:#2f9e63}
+    .btn-gpx-dl{background:#2f9e63;color:#fff!important;border:none;padding:.52rem 1rem;font-size:.88rem;border-radius:9px}
+    .btn-gpx-dl:hover{background:#25804f}
     /* Lightbox modal */
     .lightbox {
       position: fixed;
@@ -569,6 +580,14 @@
         <h2>Bekijk de 9 rondes door Finnskogen</h2>
         <p>Van een ontspannen rondje met zwemstop tot ruim 80 kilometer en meer dan duizend hoogtemeters. Alle foto's zijn onderweg tijdens deze ritten gemaakt.</p>
       </div>
+      <form class="gpx-unlock" id="gpx-unlock" autocomplete="off">
+        <p>🔑 Verblijf je bij Solbacken Retrosort? Vul je gastcode in om alle 9 volledige GPX-routes vanaf de voordeur te downloaden.</p>
+        <div class="gpx-unlock-row">
+          <input type="text" id="gpx-code" placeholder="Gastcode" aria-label="Gastcode" autocapitalize="off" spellcheck="false">
+          <button type="submit" class="btn btn-primary btn-sm" id="gpx-unlock-btn">Ontgrendelen</button>
+        </div>
+        <div class="gpx-unlock-msg" id="gpx-unlock-msg" role="status" aria-live="polite"></div>
+      </form>
       <div class="gravel-grid" id="routes-grid"></div>
     </div>
   </section>
@@ -845,7 +864,7 @@
             photosHtml +
             '<div class="route-card-actions">' +
               '<button type="button" class="btn btn-outline-dark btn-show-map" data-route-id="' + route.id + '">🗺️ Toon op kaart</button>' +
-              '<span class="gpx-guest-pill">🏡 GPX inbegrepen bij verblijf</span>' +
+              '<span class="gpx-guest-pill" data-slug="' + route.id + '">🏡 GPX inbegrepen bij verblijf</span>' +
             '</div>' +
           '</div>';
 
@@ -967,6 +986,52 @@
 
       map.on("click", function () {
         if (selectedRouteId) clearSelection();
+      });
+    })();
+  </script>
+<script>
+    (function () {
+      var form = document.getElementById("gpx-unlock");
+      var input = document.getElementById("gpx-code");
+      var msg = document.getElementById("gpx-unlock-msg");
+      var btn = document.getElementById("gpx-unlock-btn");
+      function b64(s) { var bin = atob(s), u = new Uint8Array(bin.length); for (var i = 0; i < bin.length; i++) u[i] = bin.charCodeAt(i); return u; }
+      function download(name, xml) {
+        var url = URL.createObjectURL(new Blob([xml], { type: "application/gpx+xml" }));
+        var a = document.createElement("a"); a.href = url; a.download = name;
+        document.body.appendChild(a); a.click(); a.remove();
+        setTimeout(function () { URL.revokeObjectURL(url); }, 1000);
+      }
+      form.addEventListener("submit", async function (e) {
+        e.preventDefault();
+        var code = input.value.trim().toLowerCase();
+        if (!code) return;
+        btn.disabled = true; msg.className = "gpx-unlock-msg"; msg.textContent = "Even controleren…";
+        try {
+          var enc = await (await fetch("js/gravel-gpx.enc.json", { cache: "no-store" })).json();
+          var base = await crypto.subtle.importKey("raw", new TextEncoder().encode(code), "PBKDF2", false, ["deriveKey"]);
+          var key = await crypto.subtle.deriveKey({ name: "PBKDF2", salt: b64(enc.salt), iterations: enc.iter, hash: "SHA-256" }, base, { name: "AES-GCM", length: 256 }, false, ["decrypt"]);
+          var plain = await crypto.subtle.decrypt({ name: "AES-GCM", iv: b64(enc.iv) }, key, b64(enc.data));
+          var files = JSON.parse(new TextDecoder().decode(plain));
+          window.__gpxUnlocked = files;
+          document.querySelectorAll(".gpx-guest-pill").forEach(function (pill) {
+            var name = pill.getAttribute("data-slug") + ".gpx";
+            if (!files[name]) return;
+            var b = document.createElement("button");
+            b.type = "button"; b.className = "btn btn-gpx-dl"; b.textContent = "↓ Download GPX";
+            b.setAttribute("data-file", name);
+            b.addEventListener("click", function () { download(name, files[name]); });
+            pill.replaceWith(b);
+          });
+          form.classList.add("is-unlocked");
+          msg.className = "gpx-unlock-msg is-ok";
+          msg.textContent = "Ontgrendeld! Je kunt nu alle 9 volledige GPX-routes vanaf de voordeur downloaden.";
+          input.disabled = true;
+        } catch (err) {
+          msg.className = "gpx-unlock-msg is-error";
+          msg.textContent = "Die code klopt niet — controleer de code en probeer het nog eens.";
+          btn.disabled = false;
+        }
       });
     })();
   </script>
