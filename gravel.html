@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Gravelroutes in Finnskogen – Solbacken Retrosort</title>
-  <meta name="description" content="9 zelf gereden gravelroutes vanuit Solbacken Retrosort in Finnskogen, Värmland en over de Noorse grens. Met interactieve kaart, Strava-foto's en gratis GPX-downloads.">
+  <meta name="description" content="10 zelf gereden gravelroutes vanuit Solbacken Retrosort in Finnskogen, Värmland en over de Noorse grens. Met interactieve kaart, Strava-foto's en gratis GPX-downloads.">
   <link rel="stylesheet" href="css/style.css">
   <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" crossorigin="">
   <script defer src="https://cloud.umami.is/script.js" data-website-id="d94ad9f7-73d5-46c6-a115-e216a29fd0ab"></script>
@@ -541,8 +541,10 @@
       <span class="eyebrow">Zelf gereden &amp; uitgezocht</span>
       <h2 class="heading">Hier rijd je nog echt alleen</h2>
       <p>Finnskogen is voor veel fietsers nog een witte vlek op de kaart, en eerlijk gezegd vinden wij dat wel prima. Je rijdt hier urenlang over stille grindwegen, door een verrassend bergachtig landschap met klimmen waar je benen best even van mogen voelen. Daarna rol je weer omlaag naar een spiegelglad meer, een open heide of een donker sparrenbos. En onderweg is er altijd ruimte voor een pauze die je niet had gepland: een duik in een bosmeer, een schuilhutje met vuurplaats of een picknicktafel met uitzicht. Dat soort plekken kom je hier gewoon tegen.</p>
+      <p style="margin-top: 1rem;">De mogelijkheden zijn hier eindeloos. We hebben geprobeerd een mooie selectie te maken in het onderstaande menu, maar weet dat er nog veel meer buiten de kaart om besteld kan worden. Alle routes zijn natuurlijk ook te combineren voor de kilometervreters én in tegenovergestelde richting te rijden. Dit geeft dus slechts een indruk van wat er mogelijk is, maar voorkomt wél dat je een van de vele doodlopende gravelpaden inrijdt — op zich niet erg natuurlijk, maar er zijn riders die echt alleen een rondje willen maken ;-)</p>
+      <p style="margin-top: 0.9rem;">En voor de competitieve riders: er is hier nog zo weinig gefietst dat je, als je een beetje doortrapt of zelf een segment aanmaakt (er zijn er hier nog maar heel weinig), heel wat medailles en kroontjes mee naar huis kunt nemen.</p>
       <div class="gravel-intro-note">
-        <strong>GPX-routes voor onze gasten:</strong> verblijf je bij Solbacken Retrosort, dan krijg je bij aankomst alle 9 complete GPX-routes van ons, gewoon startend vanaf de voordeur. De kaart hieronder is een overzicht van de rondes in de regio. Uit privacyoverwegingen staan er geen openbare downloads of exacte startpunten op.
+        <strong>GPX-routes voor onze gasten:</strong> verblijf je bij Solbacken Retrosort, dan krijg je bij aankomst alle 10 complete GPX-routes van ons, gewoon startend vanaf de voordeur. De kaart hieronder is een overzicht van de routes in de regio. Uit privacyoverwegingen staan er geen openbare downloads of exacte startpunten op.
       </div>
       <div class="guest-quotes">
         <blockquote><p>&ldquo;Dit is zoals gravelbiken bedoeld is.&rdquo;</p><cite>— gast bij Solbacken Retrosort</cite></blockquote>
@@ -557,17 +559,17 @@
         <div class="map-toolbar">
           <div class="map-toolbar-title">🗺️ Interactieve gravelkaart — klik op een route op de kaart of kies hieronder</div>
           <div class="map-filter-group" role="group" aria-label="Filter op afstand">
-            <button type="button" class="map-filter-btn is-active" data-filter="alle">Alle 9 routes</button>
+            <button type="button" class="map-filter-btn is-active" data-filter="alle">Alle 10 routes</button>
             <button type="button" class="map-filter-btn" data-filter="kort">Kort (&lt; 35 km)</button>
             <button type="button" class="map-filter-btn" data-filter="middel">Middel (40–57 km)</button>
             <button type="button" class="map-filter-btn" data-filter="lang">Lang (63–82 km)</button>
           </div>
         </div>
         <div class="route-pills-bar" id="route-pills"></div>
-        <div id="gravel-map" aria-label="Interactieve kaart met 9 gravelroutes in Finnskogen"></div>
+        <div id="gravel-map" aria-label="Interactieve kaart met 10 gravelroutes in Finnskogen"></div>
         <div class="map-caption">
           <span>Tip: klik op een lijn voor afstand en hoogtemeters.</span>
-          <span id="map-status">Alle 9 routes zichtbaar</span>
+          <span id="map-status">Alle 10 routes zichtbaar</span>
         </div>
       </div>
     </div>
@@ -576,12 +578,12 @@
   <section class="section section-sand" id="alle-routes">
     <div class="container">
       <div class="section-header">
-        <span class="eyebrow">9 routes op volgorde van afstand</span>
-        <h2>Bekijk de 9 rondes door Finnskogen</h2>
+        <span class="eyebrow">Het 10-gangen gravelmenu</span>
+        <h2>Bekijk de 10 routes door Finnskogen</h2>
         <p>Van een ontspannen rondje met zwemstop tot ruim 80 kilometer en meer dan duizend hoogtemeters. Alle foto's zijn onderweg tijdens deze ritten gemaakt.</p>
       </div>
       <form class="gpx-unlock" id="gpx-unlock" autocomplete="off">
-        <p>🔑 Verblijf je bij Solbacken Retrosort? Vul je gastcode in om alle 9 volledige GPX-routes vanaf de voordeur te downloaden.</p>
+        <p>🔑 Verblijf je bij Solbacken Retrosort? Vul je gastcode in om alle 10 volledige GPX-routes vanaf de voordeur te downloaden.</p>
         <div class="gpx-unlock-row">
           <input type="text" id="gpx-code" placeholder="Gastcode" aria-label="Gastcode" autocapitalize="off" spellcheck="false">
           <button type="submit" class="btn btn-primary btn-sm" id="gpx-unlock-btn">Ontgrendelen</button>
@@ -601,16 +603,24 @@
       </div>
       <div class="tips-grid">
         <div class="tip-card">
+          <h3>🔧 Bike shed &amp; basic tools</h3>
+          <p>Neem je je eigen (gravel)fiets mee? Die staat veilig en droog in onze <strong>bike shed</strong>. Daar liggen ook <strong>basic tools</strong> klaar voor wat fine-tuning of een kleine reparatie na een lange dag.</p>
+        </div>
+        <div class="tip-card">
+          <h3>🚴 Fiets huren bij ons</h3>
+          <p>Geen eigen fiets meegenomen? Geen probleem. Je kunt bij ons een van onze allroundfietsen van <strong>Canyon</strong> huren: een <strong>Canyon Grand Canyon</strong> met een <strong>1x11 XT-afmontage</strong>. Laat het ons even weten bij je boeking, dan staat hij klaar.</p>
+        </div>
+        <div class="tip-card">
           <h3>🚲 Banden &amp; materiaal</h3>
           <p>Met <strong>40 tot 45 mm gravelbanden</strong> met een licht profiel zit je hier helemaal goed. De meeste boswegen zijn hard aangereden gravel, maar af en toe kom je losser grind of een paar stenen tegen. Tubeless rijden of een extra binnenband en pompje meenemen is slim.</p>
         </div>
         <div class="tip-card">
-          <h3>📡 Offline kaart downloaden</h3>
-          <p>Het mobiele bereik wisselt sterk tussen de heuvels en langs de Noorse grens. Als gast krijg je de GPX-bestanden van ons, zodat je ze vooraf offline kunt zetten in Komoot, Garmin of Wahoo.</p>
+          <h3>📶 Goed 5G-bereik &amp; offline navigatie</h3>
+          <p>Je kunt hier urenlang helemaal alleen door de natuur rijden, maar dankzij de Zweedse infrastructuur heb je bijna overal goed <strong>5G-bereik</strong>. Mocht je onverhoopt hulp nodig hebben, dan bel je die gewoon in. Toch rijdt het het fijnst als je de GPX-bestanden die je van ons krijgt vooraf op je fietscomputer, sporthorloge of telefoon zet (bijvoorbeeld via Komoot, Garmin of Wahoo) — scheelt ook batterij onderweg.</p>
         </div>
         <div class="tip-card">
           <h3>🥪 Eten, drinken &amp; zwemspullen</h3>
-          <p>Onderweg kom je op de meeste rondes geen supermarkt of bakker tegen. Neem genoeg water en snacks mee — en op zonnige dagen een klein handdoekje, want een frisse duik in een bosmeer halverwege is bijna niet te weerstaan.</p>
+          <p>Onderweg kom je op de meeste routes geen supermarkt of bakker tegen. Neem genoeg water en snacks mee — en op zonnige dagen een klein handdoekje, want een frisse duik in een bosmeer halverwege is bijna niet te weerstaan.</p>
         </div>
         <div class="tip-card">
           <h3>🦌 Wild &amp; bosbouwverkeer</h3>
@@ -842,7 +852,7 @@
               '</button>';
           }).join("") + '</div>';
         } else {
-          photosHtml = '<div class="route-no-photo-note">📷 Van deze rustige zwemronde hebben we tijdens het rijden geen foto&rsquo;s gemaakt — de moeite van het fietsen (en duiken) is hij er niet minder om.</div>';
+          photosHtml = '<div class="route-no-photo-note">📷 Van deze route hebben we tijdens het rijden nog geen foto&rsquo;s toegevoegd — de moeite van het fietsen is hij er niet minder om.</div>';
         }
 
         card.innerHTML =
@@ -1025,7 +1035,7 @@
           });
           form.classList.add("is-unlocked");
           msg.className = "gpx-unlock-msg is-ok";
-          msg.textContent = "Ontgrendeld! Je kunt nu alle 9 volledige GPX-routes vanaf de voordeur downloaden.";
+          msg.textContent = "Ontgrendeld! Je kunt nu alle 10 volledige GPX-routes vanaf de voordeur downloaden.";
           input.disabled = true;
         } catch (err) {
           msg.className = "gpx-unlock-msg is-error";
