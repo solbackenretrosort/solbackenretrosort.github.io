@@ -1,0 +1,972 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Gravelroutes in Finnskogen – Solbacken Retrosort</title>
+  <meta name="description" content="9 zelf gereden gravelroutes vanuit Solbacken Retrosort in Finnskogen, Värmland en over de Noorse grens. Met interactieve kaart, Strava-foto's en gratis GPX-downloads.">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" crossorigin="">
+  <script defer src="https://cloud.umami.is/script.js" data-website-id="d94ad9f7-73d5-46c6-a115-e216a29fd0ab"></script>
+  <style>
+    /* Gravel page layout & interactive map */
+    .gravel-intro-note {
+      background: var(--sand);
+      border-left: 4px solid var(--sage);
+      border-radius: 10px;
+      padding: 1rem 1.25rem;
+      margin-top: 1.35rem;
+      text-align: left;
+      font-size: 0.94rem;
+      color: var(--slate);
+    }
+
+    .gravel-map-section {
+      padding-top: 0;
+      padding-bottom: 3.5rem;
+    }
+
+    .map-shell {
+      background: var(--white);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      overflow: hidden;
+      border: 1px solid rgba(26, 60, 52, 0.09);
+    }
+
+    .map-toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem 1.25rem;
+      padding: 1rem 1.25rem;
+      background: var(--sand);
+      border-bottom: 1px solid rgba(26, 60, 52, 0.08);
+    }
+
+    .map-toolbar-title {
+      font-size: 0.94rem;
+      font-weight: 600;
+      color: var(--forest);
+    }
+
+    .map-filter-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.45rem;
+    }
+
+    .map-filter-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+      padding: 0.34rem 0.78rem;
+      border-radius: 999px;
+      border: 1px solid rgba(26, 60, 52, 0.16);
+      background: var(--white);
+      color: var(--text);
+      font-family: var(--font);
+      font-size: 0.84rem;
+      font-weight: 500;
+      cursor: pointer;
+      transition: background 0.16s ease, border-color 0.16s ease, color 0.16s ease;
+    }
+
+    .map-filter-btn:hover {
+      border-color: var(--forest);
+    }
+
+    .map-filter-btn.is-active {
+      background: var(--forest);
+      color: var(--white);
+      border-color: var(--forest);
+    }
+
+    .route-pills-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.42rem;
+      padding: 0.85rem 1.25rem;
+      background: #fdfcf9;
+      border-bottom: 1px solid rgba(26, 60, 52, 0.08);
+    }
+
+    .route-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.42rem;
+      padding: 0.32rem 0.72rem;
+      border-radius: 999px;
+      border: 1px solid rgba(26, 60, 52, 0.14);
+      background: var(--white);
+      color: var(--text);
+      font-family: var(--font);
+      font-size: 0.81rem;
+      font-weight: 500;
+      cursor: pointer;
+      transition: all 0.16s ease;
+    }
+
+    .route-pill:hover {
+      border-color: var(--forest);
+      transform: translateY(-1px);
+    }
+
+    .route-pill.is-selected {
+      background: var(--forest);
+      color: var(--white);
+      border-color: var(--forest);
+    }
+
+    .route-pill.is-hidden {
+      display: none;
+    }
+
+    .route-dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      flex-shrink: 0;
+      border: 1.5px solid rgba(255, 255, 255, 0.85);
+      box-shadow: 0 0 0 1px rgba(0, 0, 0, 0.12);
+    }
+
+    .route-pill-km {
+      opacity: 0.75;
+      font-size: 0.76rem;
+    }
+
+    #gravel-map {
+      width: 100%;
+      height: 490px;
+      background: #e9efe9;
+    }
+
+    .map-caption {
+      padding: 0.75rem 1.25rem;
+      font-size: 0.84rem;
+      color: var(--text-muted);
+      background: var(--white);
+      border-top: 1px solid rgba(26, 60, 52, 0.08);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 0.5rem;
+    }
+
+    /* Leaflet popup */
+    .leaflet-popup-content {
+      margin: 12px 14px;
+      font-family: var(--font);
+      line-height: 1.45;
+      min-width: 210px;
+    }
+    .popup-badge {
+      display: inline-block;
+      padding: 2px 8px;
+      border-radius: 999px;
+      color: #fff;
+      font-size: 0.72rem;
+      font-weight: 600;
+      margin-bottom: 5px;
+    }
+    .popup-title {
+      font-size: 0.98rem;
+      font-weight: 700;
+      color: var(--forest);
+      margin-bottom: 4px;
+    }
+    .popup-stats {
+      font-size: 0.84rem;
+      color: var(--text-muted);
+      margin-bottom: 8px;
+    }
+    .popup-actions {
+      display: flex;
+      gap: 0.65rem;
+      font-size: 0.82rem;
+      font-weight: 600;
+    }
+    .popup-actions a {
+      color: var(--forest);
+    }
+    .popup-actions a:hover {
+      color: var(--terracotta-dark);
+    }
+
+    /* Route cards grid */
+    .gravel-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 1.75rem;
+    }
+
+    .route-card {
+      background: var(--white);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      border: 1px solid rgba(26, 60, 52, 0.08);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .route-card:hover {
+      transform: translateY(-2px);
+      box-shadow: var(--shadow-lg);
+    }
+
+    .route-card.is-highlighted {
+      outline: 2px solid var(--forest);
+      outline-offset: 2px;
+    }
+
+    .route-card-accent {
+      height: 6px;
+      width: 100%;
+    }
+
+    .route-card-body {
+      padding: 1.4rem 1.5rem 1.35rem;
+      display: flex;
+      flex-direction: column;
+      flex: 1;
+    }
+
+    .route-card-header {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 0.75rem;
+      margin-bottom: 0.75rem;
+    }
+
+    .route-card-title-wrap {
+      display: flex;
+      align-items: center;
+      gap: 0.65rem;
+    }
+
+    .route-num {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 30px;
+      height: 30px;
+      border-radius: 50%;
+      color: var(--white);
+      font-weight: 700;
+      font-size: 0.86rem;
+      flex-shrink: 0;
+    }
+
+    .route-card h3 {
+      font-size: 1.2rem;
+      color: var(--forest);
+      line-height: 1.25;
+      margin: 0;
+    }
+
+    .route-stats {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.4rem;
+      margin-bottom: 0.85rem;
+    }
+
+    .stat-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.28rem;
+      padding: 0.24rem 0.65rem;
+      border-radius: 999px;
+      font-size: 0.81rem;
+      font-weight: 600;
+      background: var(--sand);
+      color: var(--forest);
+    }
+
+    .stat-pill.is-norway {
+      background: rgba(37, 99, 235, 0.11);
+      color: #1d4ed8;
+    }
+
+    .route-desc {
+      font-size: 0.95rem;
+      color: var(--text);
+      margin-bottom: 1rem;
+      line-height: 1.6;
+    }
+
+    .route-photos {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 0.55rem;
+      margin-bottom: 1.1rem;
+    }
+
+    .route-photo-btn {
+      padding: 0;
+      border: none;
+      background: var(--sand);
+      border-radius: 9px;
+      overflow: hidden;
+      cursor: pointer;
+      aspect-ratio: 4 / 3;
+      position: relative;
+      display: block;
+    }
+
+    .route-photo-btn img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.25s ease;
+    }
+
+    .route-photo-btn:hover img {
+      transform: scale(1.05);
+    }
+
+    .route-no-photo-note {
+      background: var(--cream);
+      border: 1px dashed rgba(26, 60, 52, 0.18);
+      border-radius: 10px;
+      padding: 0.8rem 1rem;
+      font-size: 0.86rem;
+      color: var(--text-muted);
+      margin-bottom: 1.1rem;
+    }
+
+    .route-card-actions {
+      margin-top: auto;
+      padding-top: 0.95rem;
+      border-top: 1px solid rgba(26, 60, 52, 0.09);
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.65rem;
+      align-items: center;
+    }
+
+    .route-card-actions .btn {
+      padding: 0.52rem 1rem;
+      font-size: 0.88rem;
+      border-radius: 9px;
+    }
+
+    /* Practical tips grid */
+    .tips-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 1.5rem;
+    }
+
+    .tip-card {
+      background: var(--white);
+      border-radius: var(--radius);
+      padding: 1.5rem;
+      box-shadow: var(--shadow);
+      border: 1px solid rgba(26, 60, 52, 0.07);
+    }
+
+    .tip-card h3 {
+      font-size: 1.08rem;
+      color: var(--forest);
+      margin-bottom: 0.45rem;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .tip-card p {
+      font-size: 0.94rem;
+      color: var(--text-muted);
+      margin: 0;
+    }
+
+    .cta-banner {
+      background: linear-gradient(145deg, var(--forest-deep), var(--forest));
+      color: var(--white);
+      border-radius: var(--radius);
+      padding: 2.5rem 2.25rem;
+      text-align: center;
+      box-shadow: var(--shadow-lg);
+    }
+    .cta-banner h2 {
+      color: var(--white);
+      margin-bottom: 0.7rem;
+    }
+    .cta-banner p {
+      color: rgba(255, 255, 255, 0.88);
+      max-width: 640px;
+      margin: 0 auto 1.4rem;
+    }
+    .cta-banner .btn-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+      justify-content: center;
+    }
+
+    .guest-quotes{display:grid;grid-template-columns:1fr 1.4fr;gap:1.1rem;margin-top:1.4rem;text-align:left}
+    .guest-quotes blockquote{background:var(--white);border-radius:var(--radius);box-shadow:var(--shadow);padding:1.1rem 1.3rem;border-top:4px solid var(--terracotta)}
+    .guest-quotes p{font-style:italic;color:var(--forest);font-size:1rem;margin:0 0 .4rem;line-height:1.5}
+    .guest-quotes cite{font-style:normal;font-size:.82rem;color:var(--text-muted)}
+    @media(max-width:700px){.guest-quotes{grid-template-columns:1fr}}
+
+    /* Lightbox modal */
+    .lightbox {
+      position: fixed;
+      inset: 0;
+      z-index: 2000;
+      background: rgba(12, 24, 20, 0.92);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 1.5rem;
+    }
+
+    .lightbox.is-open {
+      display: flex;
+    }
+
+    .lightbox-inner {
+      position: relative;
+      max-width: 980px;
+      width: 100%;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    .lightbox-img {
+      max-height: 78vh;
+      max-width: 100%;
+      border-radius: 10px;
+      box-shadow: 0 20px 60px rgba(0, 0, 0, 0.5);
+      object-fit: contain;
+    }
+
+    .lightbox-caption {
+      color: rgba(255, 255, 255, 0.92);
+      font-size: 0.95rem;
+      margin-top: 0.9rem;
+      text-align: center;
+    }
+
+    .lightbox-close,
+    .lightbox-prev,
+    .lightbox-next {
+      position: fixed;
+      background: rgba(255, 255, 255, 0.14);
+      color: #fff;
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      border-radius: 999px;
+      width: 44px;
+      height: 44px;
+      font-size: 1.35rem;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: background 0.15s ease;
+    }
+
+    .lightbox-close:hover,
+    .lightbox-prev:hover,
+    .lightbox-next:hover {
+      background: rgba(255, 255, 255, 0.28);
+    }
+
+    .lightbox-close { top: 1.25rem; right: 1.25rem; }
+    .lightbox-prev { left: 1.25rem; top: 50%; transform: translateY(-50%); }
+    .lightbox-next { right: 1.25rem; top: 50%; transform: translateY(-50%); }
+
+    @media (max-width: 900px) {
+      .gravel-grid,
+      .tips-grid {
+        grid-template-columns: 1fr;
+      }
+      #gravel-map {
+        height: 390px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <header class="header">
+    <div class="nav-container">
+      <a href="index.html" class="logo">
+        <div class="logo-mark">🏡</div>
+        <div>Solbacken <span>Retrosort</span></div>
+      </a>
+      <button class="menu-toggle" aria-label="Menu" aria-expanded="false">☰</button>
+      <ul class="nav-links">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="het-huisje.html">Het huisje</a></li>
+        <li><a href="seizoenen.html">Seizoenen</a></li>
+        <li><a href="natuur-finnskogen.html">Finnskogen</a></li>
+        <li><a href="gravel.html" class="active">Gravel</a></li>
+        <li><a href="omgeving-uitstapjes.html">Dagtrips</a></li>
+        <li><a href="retraite-avontuur.html">Retraite &amp; Puck</a></li>
+        <li><a href="wie-zijn-wij.html">Wie zijn wij</a></li>
+        <li><a href="contact.html" class="btn btn-primary btn-sm">Contact</a></li>
+      </ul>
+    </div>
+  </header>
+
+  <section class="page-hero" style="background-image: linear-gradient(160deg, rgba(15,42,36,0.74), rgba(26,60,52,0.52)), url('images/gravelbiken-bos.jpg');">
+    <div class="hero-badge">Finnskogen · Zweden &amp; Noorwegen</div>
+    <h1>Gravelroutes vanuit Solbacken</h1>
+    <p>Een onontdekt gravelparadijs, gewoon vanaf de voordeur. Geen verkeer, alleen het knerpen van je banden en de rust van het bos.</p>
+  </section>
+
+  <section class="section" style="padding-bottom: 2rem;">
+    <div class="container container-narrow text-center">
+      <span class="eyebrow">Zelf gereden &amp; uitgezocht</span>
+      <h2 class="heading">Hier rijd je nog echt alleen</h2>
+      <p>Finnskogen is voor veel fietsers nog een witte vlek op de kaart, en eerlijk gezegd vinden wij dat wel prima. Je rijdt hier urenlang over stille grindwegen, door een verrassend bergachtig landschap met klimmen waar je benen best even van mogen voelen. Daarna rol je weer omlaag naar een spiegelglad meer, een open heide of een donker sparrenbos. En onderweg is er altijd ruimte voor een pauze die je niet had gepland: een duik in een bosmeer, een schuilhutje met vuurplaats of een picknicktafel met uitzicht. Dat soort plekken kom je hier gewoon tegen.</p>
+      <div class="gravel-intro-note">
+        <strong>Over de GPX-bestanden:</strong> we hebben 9 favoriete rondes tussen de 25 en 82 km voor je klaargezet. Uit privacyoverwegingen starten en eindigen de openbare tracks op de doorgaande bosweg in de buurt — als je bij Solbacken Retrosort verblijft, krijg je de exacte start vanaf de voordeur natuurlijk gewoon van ons mee.
+      </div>
+      <div class="guest-quotes">
+        <blockquote><p>&ldquo;Dit is zoals gravelbiken bedoeld is.&rdquo;</p><cite>— gast bij Solbacken Retrosort</cite></blockquote>
+        <blockquote><p>&ldquo;Ondanks dat ik dit jaar de Maratona dles Dolomites én de Marmotte heb gereden, was de best day on the bike hier in Finnskogen bij jou.&rdquo;</p><cite>— gast bij Solbacken Retrosort</cite></blockquote>
+      </div>
+    </div>
+  </section>
+
+  <section id="gravel-kaart" class="section gravel-map-section">
+    <div class="container">
+      <div class="map-shell">
+        <div class="map-toolbar">
+          <div class="map-toolbar-title">🗺️ Interactieve gravelkaart — klik op een route op de kaart of kies hieronder</div>
+          <div class="map-filter-group" role="group" aria-label="Filter op afstand">
+            <button type="button" class="map-filter-btn is-active" data-filter="alle">Alle 9 routes</button>
+            <button type="button" class="map-filter-btn" data-filter="kort">Kort (&lt; 35 km)</button>
+            <button type="button" class="map-filter-btn" data-filter="middel">Middel (40–57 km)</button>
+            <button type="button" class="map-filter-btn" data-filter="lang">Lang (63–82 km)</button>
+          </div>
+        </div>
+        <div class="route-pills-bar" id="route-pills"></div>
+        <div id="gravel-map" aria-label="Interactieve kaart met 9 gravelroutes in Finnskogen"></div>
+        <div class="map-caption">
+          <span>Tip: klik op een lijn om afstand, hoogtemeters en GPX-download te zien.</span>
+          <span id="map-status">Alle 9 routes zichtbaar</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section-sand" id="alle-routes">
+    <div class="container">
+      <div class="section-header">
+        <span class="eyebrow">9 routes op volgorde van afstand</span>
+        <h2>Kies je ronde &amp; download de GPX</h2>
+        <p>Van een ontspannen rondje met zwemstop tot ruim 80 kilometer en meer dan duizend hoogtemeters. Alle foto's zijn onderweg tijdens deze ritten gemaakt.</p>
+      </div>
+      <div class="gravel-grid" id="routes-grid"></div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <div class="section-header">
+        <span class="eyebrow">Goed voorbereid op pad</span>
+        <h2>Praktische tips voor gravelbiken in Finnskogen</h2>
+        <p>De wegen zijn verrassend goed te rijden, maar je bent wel echt in de Zweedse wildernis. Met een paar simpele dingen in je achterhoofd fiets je nog relaxter.</p>
+      </div>
+      <div class="tips-grid">
+        <div class="tip-card">
+          <h3>🚲 Banden &amp; materiaal</h3>
+          <p>Met <strong>40 tot 45 mm gravelbanden</strong> met een licht profiel zit je hier helemaal goed. De meeste boswegen zijn hard aangereden gravel, maar af en toe kom je losser grind of een paar stenen tegen. Tubeless rijden of een extra binnenband en pompje meenemen is slim.</p>
+        </div>
+        <div class="tip-card">
+          <h3>📡 Offline kaart downloaden</h3>
+          <p>Het mobiele bereik wisselt sterk tussen de heuvels en langs de Noorse grens. Zet de GPX-bestanden daarom vooraf offline op je fietscomputer, sporthorloge of telefoon (bijvoorbeeld via Komoot, Garmin of Wahoo).</p>
+        </div>
+        <div class="tip-card">
+          <h3>🥪 Eten, drinken &amp; zwemspullen</h3>
+          <p>Onderweg kom je op de meeste rondes geen supermarkt of bakker tegen. Neem genoeg water en snacks mee — en op zonnige dagen een klein handdoekje, want een frisse duik in een bosmeer halverwege is bijna niet te weerstaan.</p>
+        </div>
+        <div class="tip-card">
+          <h3>🦌 Wild &amp; bosbouwverkeer</h3>
+          <p>De rust is magisch, maar je deelt de wegen met elanden, reeën en heel af en toe een grote houtvrachtwagen. Blijf in onoverzichtelijke bochten rechts en geef bosbouwverkeer ruim de ruimte.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section-sand">
+    <div class="container">
+      <div class="cta-banner">
+        <h2>Met de gravelbike naar Solbacken Retrosort?</h2>
+        <p>Na een lange dag op de boswegen wacht de warme sauna, een rustige tuin en een heerlijk bed. Neem gerust contact op als je vragen hebt over routes, fietsenstalling of beschikbare weken.</p>
+        <div class="btn-group">
+          <a href="contact.html" class="btn btn-accent">Neem contact op</a>
+          <a href="het-huisje.html" class="btn btn-outline">Bekijk het huisje</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer class="footer">
+    <div class="footer-grid">
+      <div>
+        <h4>Solbacken Retrosort</h4>
+        <p>Jaren-50 retro vakantiewoning voorzien van luxe in het hart van Finnskogen, Värmland, Zweden — op steenworp afstand van de Noorse grens.</p>
+        <p class="mt-1">Gastvrij ontvangen door <strong>Ric &amp; Tessel</strong>.</p>
+      </div>
+      <div>
+        <h4>Ontdekken</h4>
+        <ul>
+          <li><a href="het-huisje.html">Het huisje &amp; indeling</a></li>
+          <li><a href="seizoenen.html">De vier seizoenen</a></li>
+          <li><a href="natuur-finnskogen.html">Natuur, Finnskogen &amp; Finnskogsleden</a></li>
+          <li><a href="gravel.html">Gravelroutes in Finnskogen</a></li>
+          <li><a href="retraite-avontuur.html">Retraite, remote werken &amp; Eriba Puck</a></li>
+          <li><a href="prijzen.html">Prijzen &amp; voorwaarden</a></li>
+          <li><a href="wie-zijn-wij.html">Wie zijn wij</a></li>
+          <li><a href="omgeving-uitstapjes.html">Dagtrips &amp; tips in de omgeving</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Contact &amp; Zustersite</h4>
+        <ul>
+          <li>E-mail: <a href="mailto:solbackenretrosort@icloud.com">solbackenretrosort@icloud.com</a></li>
+          <li>WhatsApp: <a href="https://wa.me/31655686561" target="_blank" rel="noopener noreferrer">06 55686561</a></li>
+          <li class="mt-1"><a href="https://nordicmicroadventures.github.io/" target="_blank" rel="noopener noreferrer">Nordic Micro Adventures →</a></li>
+          <li><a href="https://nordicmicroadventures.github.io/routes.html" target="_blank" rel="noopener noreferrer">Inspiratieroutes door Scandinavië →</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <div>© Solbacken Retrosort · Finnskogen, Värmland, Zweden</div>
+      <div>Luxe jaren-50 vakantiehuis · Alle vier de seizoenen</div>
+    </div>
+  </footer>
+
+  <!-- Lightbox modal for Strava photos -->
+  <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Foto op groot formaat">
+    <button type="button" class="lightbox-close" id="lightbox-close" aria-label="Sluiten">&times;</button>
+    <button type="button" class="lightbox-prev" id="lightbox-prev" aria-label="Vorige foto">&#8249;</button>
+    <div class="lightbox-inner">
+      <img class="lightbox-img" id="lightbox-img" src="" alt="">
+      <div class="lightbox-caption" id="lightbox-caption"></div>
+    </div>
+    <button type="button" class="lightbox-next" id="lightbox-next" aria-label="Volgende foto">&#8250;</button>
+  </div>
+
+  <script src="js/main.js"></script>
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" crossorigin=""></script>
+  <script src="js/gravel-routes.js"></script>
+  <script>
+    (function () {
+      var routes = window.GRAVEL_ROUTES || [];
+      if (!routes.length) return;
+
+      function fmtKm(v) {
+        return v.toFixed(1).replace(".", ",") + " km";
+      }
+      function fmtHm(v) {
+        return v.toString().replace(/\B(?=(\d{3})+(?!\d))/g, ".") + " hm";
+      }
+
+      // Initialize Leaflet map (bounds derived dynamically from masked polylines)
+      var map = L.map("gravel-map", {
+        scrollWheelZoom: false
+      });
+
+      L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png", {
+        attribution: '&copy; <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener noreferrer">OpenStreetMap</a>'
+      }).addTo(map);
+
+      var routeLayers = {};
+      var allBounds = L.latLngBounds([]);
+      var activeFilter = "alle";
+      var selectedRouteId = null;
+
+      var pillsContainer = document.getElementById("route-pills");
+      var gridContainer = document.getElementById("routes-grid");
+      var statusEl = document.getElementById("map-status");
+
+      // Lightbox state
+      var lightboxEl = document.getElementById("lightbox");
+      var lbImg = document.getElementById("lightbox-img");
+      var lbCaption = document.getElementById("lightbox-caption");
+      var lbPhotos = [];
+      var lbIndex = 0;
+
+      function openLightbox(photos, idx) {
+        lbPhotos = photos;
+        lbIndex = idx;
+        renderLightbox();
+        lightboxEl.classList.add("is-open");
+        document.body.style.overflow = "hidden";
+      }
+
+      function renderLightbox() {
+        var item = lbPhotos[lbIndex];
+        if (!item) return;
+        lbImg.src = item.src;
+        lbImg.alt = item.alt;
+        lbCaption.textContent = item.alt + " (" + (lbIndex + 1) + " / " + lbPhotos.length + ")";
+      }
+
+      function closeLightbox() {
+        lightboxEl.classList.remove("is-open");
+        document.body.style.overflow = "";
+      }
+
+      document.getElementById("lightbox-close").addEventListener("click", closeLightbox);
+      document.getElementById("lightbox-prev").addEventListener("click", function () {
+        lbIndex = (lbIndex - 1 + lbPhotos.length) % lbPhotos.length;
+        renderLightbox();
+      });
+      document.getElementById("lightbox-next").addEventListener("click", function () {
+        lbIndex = (lbIndex + 1) % lbPhotos.length;
+        renderLightbox();
+      });
+      lightboxEl.addEventListener("click", function (e) {
+        if (e.target === lightboxEl) closeLightbox();
+      });
+      document.addEventListener("keydown", function (e) {
+        if (!lightboxEl.classList.contains("is-open")) return;
+        if (e.key === "Escape") closeLightbox();
+        if (e.key === "ArrowLeft") {
+          lbIndex = (lbIndex - 1 + lbPhotos.length) % lbPhotos.length;
+          renderLightbox();
+        }
+        if (e.key === "ArrowRight") {
+          lbIndex = (lbIndex + 1) % lbPhotos.length;
+          renderLightbox();
+        }
+      });
+
+      // Build map layers, selector pills, and route cards
+      routes.forEach(function (route, index) {
+        var num = index + 1;
+        var group = L.featureGroup();
+        var polylines = [];
+
+        route.segments.forEach(function (seg) {
+          var poly = L.polyline(seg, {
+            color: route.color,
+            weight: 3.8,
+            opacity: 0.88,
+            lineJoin: "round",
+            lineCap: "round"
+          });
+          poly.on("click", function (e) {
+            L.DomEvent.stopPropagation(e);
+            selectRoute(route.id, false);
+            poly.openPopup(e.latlng);
+          });
+          var popupHtml =
+            '<span class="popup-badge" style="background:' + route.color + ';">#' + num + ' · ' + route.direction + ' · ' + route.country + '</span>' +
+            '<div class="popup-title">' + route.title + '</div>' +
+            '<div class="popup-stats">' + fmtKm(route.distance_km) + ' · ' + fmtHm(route.elevation_m) + '</div>' +
+            '<div class="popup-actions">' +
+              '<a href="' + route.gpx + '" download>⬇ Download GPX</a>' +
+              '<a href="#route-' + route.id + '">Details ↓</a>' +
+            '</div>';
+          poly.bindPopup(popupHtml);
+          poly.addTo(group);
+          polylines.push(poly);
+        });
+
+        group.addTo(map);
+        var bounds = group.getBounds();
+        allBounds.extend(bounds);
+
+        routeLayers[route.id] = {
+          route: route,
+          group: group,
+          polylines: polylines,
+          bounds: bounds
+        };
+
+        // Route pill button
+        var pill = document.createElement("button");
+        pill.type = "button";
+        pill.className = "route-pill";
+        pill.setAttribute("data-route-id", route.id);
+        pill.setAttribute("data-category", route.category);
+        pill.innerHTML =
+          '<span class="route-dot" style="background:' + route.color + ';"></span>' +
+          '<span>' + num + '. ' + route.title + '</span>' +
+          '<span class="route-pill-km">' + fmtKm(route.distance_km) + '</span>';
+        pill.addEventListener("click", function () {
+          if (selectedRouteId === route.id) {
+            clearSelection();
+          } else {
+            selectRoute(route.id, true);
+          }
+        });
+        pillsContainer.appendChild(pill);
+
+        // Route card
+        var card = document.createElement("article");
+        card.className = "route-card";
+        card.id = "route-" + route.id;
+
+        var photosHtml = "";
+        if (route.photos && route.photos.length) {
+          photosHtml = '<div class="route-photos">' + route.photos.map(function (ph, pIdx) {
+            return '<button type="button" class="route-photo-btn" data-route-idx="' + index + '" data-photo-idx="' + pIdx + '" aria-label="Vergroot foto: ' + ph.alt.replace(/"/g, "&quot;") + '">' +
+              '<img src="' + ph.src + '" alt="' + ph.alt.replace(/"/g, "&quot;") + '" loading="lazy">' +
+              '</button>';
+          }).join("") + '</div>';
+        } else {
+          photosHtml = '<div class="route-no-photo-note">📷 Van deze rustige zwemronde hebben we tijdens het rijden geen foto&rsquo;s gemaakt — de moeite van het fietsen (en duiken) is hij er niet minder om.</div>';
+        }
+
+        card.innerHTML =
+          '<div class="route-card-accent" style="background:' + route.color + ';"></div>' +
+          '<div class="route-card-body">' +
+            '<div class="route-card-header">' +
+              '<div class="route-card-title-wrap">' +
+                '<span class="route-num" style="background:' + route.color + ';">' + num + '</span>' +
+                '<h3>' + route.title + '</h3>' +
+              '</div>' +
+            '</div>' +
+            '<div class="route-stats">' +
+              '<span class="stat-pill">📏 ' + fmtKm(route.distance_km) + '</span>' +
+              '<span class="stat-pill">⛰️ ' + fmtHm(route.elevation_m) + '</span>' +
+              '<span class="stat-pill">🧭 ' + route.direction + '</span>' +
+              '<span class="stat-pill' + (route.norway ? ' is-norway' : '') + '">' + (route.norway ? '🇸🇪🇳🇴 ' : '🇸🇪 ') + route.country + '</span>' +
+            '</div>' +
+            '<p class="route-desc">' + route.description + '</p>' +
+            photosHtml +
+            '<div class="route-card-actions">' +
+              '<button type="button" class="btn btn-outline-dark btn-show-map" data-route-id="' + route.id + '">🗺️ Toon op kaart</button>' +
+              '<a href="' + route.gpx + '" download class="btn btn-primary">⬇ Download GPX</a>' +
+            '</div>' +
+          '</div>';
+
+        gridContainer.appendChild(card);
+      });
+
+      map.fitBounds(allBounds, { padding: [24, 24] });
+
+      // Wire photo lightbox buttons
+      gridContainer.addEventListener("click", function (e) {
+        var photoBtn = e.target.closest(".route-photo-btn");
+        if (photoBtn) {
+          var rIdx = parseInt(photoBtn.getAttribute("data-route-idx"), 10);
+          var pIdx = parseInt(photoBtn.getAttribute("data-photo-idx"), 10);
+          openLightbox(routes[rIdx].photos, pIdx);
+          return;
+        }
+        var mapBtn = e.target.closest(".btn-show-map");
+        if (mapBtn) {
+          var rid = mapBtn.getAttribute("data-route-id");
+          // Ensure route is visible under filter
+          if (activeFilter !== "alle" && routeLayers[rid].route.category !== activeFilter) {
+            applyDistanceFilter("alle");
+          }
+          selectRoute(rid, true);
+          document.getElementById("gravel-kaart").scrollIntoView({ behavior: "smooth", block: "start" });
+        }
+      });
+
+      function updateStyles() {
+        Object.keys(routeLayers).forEach(function (rid) {
+          var entry = routeLayers[rid];
+          var visible = (activeFilter === "alle" || entry.route.category === activeFilter);
+          if (visible) {
+            if (!map.hasLayer(entry.group)) entry.group.addTo(map);
+          } else {
+            if (map.hasLayer(entry.group)) map.removeLayer(entry.group);
+          }
+
+          var isSelected = (selectedRouteId === rid);
+          entry.polylines.forEach(function (poly) {
+            if (!selectedRouteId) {
+              poly.setStyle({ weight: 3.8, opacity: 0.88 });
+            } else if (isSelected) {
+              poly.setStyle({ weight: 5.8, opacity: 1 });
+              poly.bringToFront();
+            } else {
+              poly.setStyle({ weight: 2.5, opacity: 0.25 });
+            }
+          });
+        });
+
+        document.querySelectorAll(".route-pill").forEach(function (pill) {
+          var rid = pill.getAttribute("data-route-id");
+          var cat = pill.getAttribute("data-category");
+          pill.classList.toggle("is-selected", rid === selectedRouteId);
+          pill.classList.toggle("is-hidden", activeFilter !== "alle" && cat !== activeFilter);
+        });
+
+        document.querySelectorAll(".route-card").forEach(function (card) {
+          card.classList.toggle("is-highlighted", card.id === "route-" + selectedRouteId);
+        });
+      }
+
+      function selectRoute(rid, openPopupCenter) {
+        selectedRouteId = rid;
+        updateStyles();
+        var entry = routeLayers[rid];
+        if (!entry) return;
+        map.fitBounds(entry.bounds, { padding: [36, 36] });
+        statusEl.textContent = "Geselecteerd: " + entry.route.title + " (" + fmtKm(entry.route.distance_km) + " · " + fmtHm(entry.route.elevation_m) + ")";
+        if (openPopupCenter && entry.polylines.length) {
+          var midPoly = entry.polylines[0];
+          var latlngs = midPoly.getLatLngs();
+          var midPt = latlngs[Math.floor(latlngs.length / 2)];
+          if (midPt) midPoly.openPopup(midPt);
+        }
+      }
+
+      function clearSelection() {
+        selectedRouteId = null;
+        map.closePopup();
+        updateStyles();
+        fitVisibleBounds();
+      }
+
+      function fitVisibleBounds() {
+        var b = L.latLngBounds([]);
+        var count = 0;
+        Object.keys(routeLayers).forEach(function (rid) {
+          var entry = routeLayers[rid];
+          if (activeFilter === "alle" || entry.route.category === activeFilter) {
+            b.extend(entry.bounds);
+            count++;
+          }
+        });
+        if (b.isValid()) map.fitBounds(b, { padding: [24, 24] });
+        statusEl.textContent = count === routes.length
+          ? "Alle " + count + " routes zichtbaar"
+          : count + " routes zichtbaar in deze categorie";
+      }
+
+      function applyDistanceFilter(filter) {
+        activeFilter = filter;
+        selectedRouteId = null;
+        map.closePopup();
+        document.querySelectorAll(".map-filter-btn").forEach(function (b) {
+          b.classList.toggle("is-active", b.getAttribute("data-filter") === filter);
+        });
+        updateStyles();
+        fitVisibleBounds();
+      }
+
+      document.querySelectorAll(".map-filter-btn").forEach(function (btn) {
+        btn.addEventListener("click", function () {
+          applyDistanceFilter(btn.getAttribute("data-filter"));
+        });
+      });
+
+      map.on("click", function () {
+        if (selectedRouteId) clearSelection();
+      });
+    })();
+  </script>
+</body>
+</html>
