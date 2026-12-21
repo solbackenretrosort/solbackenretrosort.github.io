@@ -416,6 +416,7 @@
     .guest-quotes cite{font-style:normal;font-size:.82rem;color:var(--text-muted)}
     @media(max-width:700px){.guest-quotes{grid-template-columns:1fr}}
 
+    .gpx-guest-pill{display:inline-flex;align-items:center;gap:.35rem;padding:.45rem .9rem;border-radius:999px;background:var(--sand);color:var(--sage);font-size:.86rem;font-weight:600;border:1px solid rgba(26,60,52,.12)}
     /* Lightbox modal */
     .lightbox {
       position: fixed;
@@ -530,7 +531,7 @@
       <h2 class="heading">Hier rijd je nog echt alleen</h2>
       <p>Finnskogen is voor veel fietsers nog een witte vlek op de kaart, en eerlijk gezegd vinden wij dat wel prima. Je rijdt hier urenlang over stille grindwegen, door een verrassend bergachtig landschap met klimmen waar je benen best even van mogen voelen. Daarna rol je weer omlaag naar een spiegelglad meer, een open heide of een donker sparrenbos. En onderweg is er altijd ruimte voor een pauze die je niet had gepland: een duik in een bosmeer, een schuilhutje met vuurplaats of een picknicktafel met uitzicht. Dat soort plekken kom je hier gewoon tegen.</p>
       <div class="gravel-intro-note">
-        <strong>Over de GPX-bestanden:</strong> we hebben 9 favoriete rondes tussen de 25 en 82 km voor je klaargezet. Uit privacyoverwegingen starten en eindigen de openbare tracks op de doorgaande bosweg in de buurt — als je bij Solbacken Retrosort verblijft, krijg je de exacte start vanaf de voordeur natuurlijk gewoon van ons mee.
+        <strong>GPX-routes voor onze gasten:</strong> verblijf je bij Solbacken Retrosort, dan krijg je bij aankomst alle 9 complete GPX-routes van ons, gewoon startend vanaf de voordeur. De kaart hieronder is een overzicht van de rondes in de regio. Uit privacyoverwegingen staan er geen openbare downloads of exacte startpunten op.
       </div>
       <div class="guest-quotes">
         <blockquote><p>&ldquo;Dit is zoals gravelbiken bedoeld is.&rdquo;</p><cite>— gast bij Solbacken Retrosort</cite></blockquote>
@@ -554,7 +555,7 @@
         <div class="route-pills-bar" id="route-pills"></div>
         <div id="gravel-map" aria-label="Interactieve kaart met 9 gravelroutes in Finnskogen"></div>
         <div class="map-caption">
-          <span>Tip: klik op een lijn om afstand, hoogtemeters en GPX-download te zien.</span>
+          <span>Tip: klik op een lijn voor afstand en hoogtemeters.</span>
           <span id="map-status">Alle 9 routes zichtbaar</span>
         </div>
       </div>
@@ -565,7 +566,7 @@
     <div class="container">
       <div class="section-header">
         <span class="eyebrow">9 routes op volgorde van afstand</span>
-        <h2>Kies je ronde &amp; download de GPX</h2>
+        <h2>Bekijk de 9 rondes door Finnskogen</h2>
         <p>Van een ontspannen rondje met zwemstop tot ruim 80 kilometer en meer dan duizend hoogtemeters. Alle foto's zijn onderweg tijdens deze ritten gemaakt.</p>
       </div>
       <div class="gravel-grid" id="routes-grid"></div>
@@ -586,7 +587,7 @@
         </div>
         <div class="tip-card">
           <h3>📡 Offline kaart downloaden</h3>
-          <p>Het mobiele bereik wisselt sterk tussen de heuvels en langs de Noorse grens. Zet de GPX-bestanden daarom vooraf offline op je fietscomputer, sporthorloge of telefoon (bijvoorbeeld via Komoot, Garmin of Wahoo).</p>
+          <p>Het mobiele bereik wisselt sterk tussen de heuvels en langs de Noorse grens. Als gast krijg je de GPX-bestanden van ons, zodat je ze vooraf offline kunt zetten in Komoot, Garmin of Wahoo.</p>
         </div>
         <div class="tip-card">
           <h3>🥪 Eten, drinken &amp; zwemspullen</h3>
@@ -677,7 +678,9 @@
 
       // Initialize Leaflet map (bounds derived dynamically from masked polylines)
       var map = L.map("gravel-map", {
-        scrollWheelZoom: false
+        scrollWheelZoom: false,
+        minZoom: 9,
+        maxZoom: 12
       });
 
       L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png", {
@@ -770,7 +773,6 @@
             '<div class="popup-title">' + route.title + '</div>' +
             '<div class="popup-stats">' + fmtKm(route.distance_km) + ' · ' + fmtHm(route.elevation_m) + '</div>' +
             '<div class="popup-actions">' +
-              '<a href="' + route.gpx + '" download>⬇ Download GPX</a>' +
               '<a href="#route-' + route.id + '">Details ↓</a>' +
             '</div>';
           poly.bindPopup(popupHtml);
@@ -843,7 +845,7 @@
             photosHtml +
             '<div class="route-card-actions">' +
               '<button type="button" class="btn btn-outline-dark btn-show-map" data-route-id="' + route.id + '">🗺️ Toon op kaart</button>' +
-              '<a href="' + route.gpx + '" download class="btn btn-primary">⬇ Download GPX</a>' +
+              '<span class="gpx-guest-pill">🏡 GPX inbegrepen bij verblijf</span>' +
             '</div>' +
           '</div>';
 
