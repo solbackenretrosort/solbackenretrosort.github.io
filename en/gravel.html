@@ -1,0 +1,1154 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Gravel Biking Sweden – 10 Routes in Finnskogen, Värmland | Solbacken Retrosort</title>
+<meta content="Gravel biking and bikepacking in Sweden from Solbacken Retrosort in Finnskogen, Värmland: 10 curated gravel routes across Sweden and Norway with GPX files — easy to combine with Mjølkevegen, Rallarvegen, Peer Gyntvegen, Jotunheimvegen or Kongens grusvei in our Eriba Puck." name="description"/>
+<link href="../css/style.css" rel="stylesheet"/>
+<link crossorigin="" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" rel="stylesheet"/>
+<script data-website-id="d94ad9f7-73d5-46c6-a115-e216a29fd0ab" defer="" src="https://cloud.umami.is/script.js"></script>
+<style>
+    /* Gravel page layout & interactive map */
+    .gravel-intro-note {
+      background: var(--sand);
+      border-left: 4px solid var(--sage);
+      border-radius: 10px;
+      padding: 1rem 1.25rem;
+      margin-top: 1.35rem;
+      text-align: left;
+      font-size: 0.94rem;
+      color: var(--slate);
+    }
+
+    .gravel-map-section {
+      padding-top: 0;
+      padding-bottom: 3.5rem;
+    }
+
+    .map-shell {
+      background: var(--white);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      overflow: hidden;
+      border: 1px solid rgba(26, 60, 52, 0.09);
+    }
+
+    .map-toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem 1.25rem;
+      padding: 1rem 1.25rem;
+      background: var(--sand);
+      border-bottom: 1px solid rgba(26, 60, 52, 0.08);
+    }
+
+    .map-toolbar-title {
+      font-size: 0.94rem;
+      font-weight: 600;
+      color: var(--forest);
+    }
+
+    .map-filter-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.45rem;
+    }
+
+    .map-filter-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+      padding: 0.34rem 0.78rem;
+      border-radius: 999px;
+      border: 1px solid rgba(26, 60, 52, 0.16);
+      background: var(--white);
+      color: var(--text);
+      font-family: var(--font);
+      font-size: 0.84rem;
+      font-weight: 500;
+      cursor: pointer;
+      transition: background 0.16s ease, border-color 0.16s ease, color 0.16s ease;
+    }
+
+    .map-filter-btn:hover {
+      border-color: var(--forest);
+    }
+
+    .map-filter-btn.is-active {
+      background: var(--forest);
+      color: var(--white);
+      border-color: var(--forest);
+    }
+
+    .route-pills-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.42rem;
+      padding: 0.85rem 1.25rem;
+      background: #fdfcf9;
+      border-bottom: 1px solid rgba(26, 60, 52, 0.08);
+    }
+
+    .route-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.42rem;
+      padding: 0.32rem 0.72rem;
+      border-radius: 999px;
+      border: 1px solid rgba(26, 60, 52, 0.14);
+      background: var(--white);
+      color: var(--text);
+      font-family: var(--font);
+      font-size: 0.81rem;
+      font-weight: 500;
+      cursor: pointer;
+      transition: all 0.16s ease;
+    }
+
+    .route-pill:hover {
+      border-color: var(--forest);
+      transform: translateY(-1px);
+    }
+
+    .route-pill.is-selected {
+      background: var(--forest);
+      color: var(--white);
+      border-color: var(--forest);
+    }
+
+    .route-pill.is-hidden {
+      display: none;
+    }
+
+    .route-dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      flex-shrink: 0;
+      border: 1.5px solid rgba(255, 255, 255, 0.85);
+      box-shadow: 0 0 0 1px rgba(0, 0, 0, 0.12);
+    }
+
+    .route-pill-km {
+      opacity: 0.75;
+      font-size: 0.76rem;
+    }
+
+    #gravel-map {
+      width: 100%;
+      height: 490px;
+      background: #e9efe9;
+    }
+
+    .map-caption {
+      padding: 0.75rem 1.25rem;
+      font-size: 0.84rem;
+      color: var(--text-muted);
+      background: var(--white);
+      border-top: 1px solid rgba(26, 60, 52, 0.08);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 0.5rem;
+    }
+
+    /* Leaflet popup */
+    .leaflet-popup-content {
+      margin: 12px 14px;
+      font-family: var(--font);
+      line-height: 1.45;
+      min-width: 210px;
+    }
+    .popup-badge {
+      display: inline-block;
+      padding: 2px 8px;
+      border-radius: 999px;
+      color: #fff;
+      font-size: 0.72rem;
+      font-weight: 600;
+      margin-bottom: 5px;
+    }
+    .popup-title {
+      font-size: 0.98rem;
+      font-weight: 700;
+      color: var(--forest);
+      margin-bottom: 4px;
+    }
+    .popup-stats {
+      font-size: 0.84rem;
+      color: var(--text-muted);
+      margin-bottom: 8px;
+    }
+    .popup-actions {
+      display: flex;
+      gap: 0.65rem;
+      font-size: 0.82rem;
+      font-weight: 600;
+    }
+    .popup-actions a {
+      color: var(--forest);
+    }
+    .popup-actions a:hover {
+      color: var(--terracotta-dark);
+    }
+
+    /* Route cards grid */
+    .gravel-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 1.75rem;
+    }
+
+    .route-card {
+      background: var(--white);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      border: 1px solid rgba(26, 60, 52, 0.08);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .route-card:hover {
+      transform: translateY(-2px);
+      box-shadow: var(--shadow-lg);
+    }
+
+    .route-card.is-highlighted {
+      outline: 2px solid var(--forest);
+      outline-offset: 2px;
+    }
+
+    .route-card-accent {
+      height: 6px;
+      width: 100%;
+    }
+
+    .route-card-body {
+      padding: 1.4rem 1.5rem 1.35rem;
+      display: flex;
+      flex-direction: column;
+      flex: 1;
+    }
+
+    .route-card-header {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 0.75rem;
+      margin-bottom: 0.75rem;
+    }
+
+    .route-card-title-wrap {
+      display: flex;
+      align-items: center;
+      gap: 0.65rem;
+    }
+
+    .route-num {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 30px;
+      height: 30px;
+      border-radius: 50%;
+      color: var(--white);
+      font-weight: 700;
+      font-size: 0.86rem;
+      flex-shrink: 0;
+    }
+
+    .route-card h3 {
+      font-size: 1.2rem;
+      color: var(--forest);
+      line-height: 1.25;
+      margin: 0;
+    }
+
+    .route-stats {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.4rem;
+      margin-bottom: 0.85rem;
+    }
+
+    .stat-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.28rem;
+      padding: 0.24rem 0.65rem;
+      border-radius: 999px;
+      font-size: 0.81rem;
+      font-weight: 600;
+      background: var(--sand);
+      color: var(--forest);
+    }
+
+    .stat-pill.is-norway {
+      background: rgba(37, 99, 235, 0.11);
+      color: #1d4ed8;
+    }
+
+    .route-desc {
+      font-size: 0.95rem;
+      color: var(--text);
+      margin-bottom: 1rem;
+      line-height: 1.6;
+    }
+
+    .route-photos {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 0.55rem;
+      margin-bottom: 1.1rem;
+    }
+
+    .route-photo-btn {
+      padding: 0;
+      border: none;
+      background: var(--sand);
+      border-radius: 9px;
+      overflow: hidden;
+      cursor: pointer;
+      aspect-ratio: 4 / 3;
+      position: relative;
+      display: block;
+    }
+
+    .route-photo-btn img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.25s ease;
+    }
+
+    .route-photo-btn:hover img {
+      transform: scale(1.05);
+    }
+
+    .route-no-photo-note {
+      background: var(--cream);
+      border: 1px dashed rgba(26, 60, 52, 0.18);
+      border-radius: 10px;
+      padding: 0.8rem 1rem;
+      font-size: 0.86rem;
+      color: var(--text-muted);
+      margin-bottom: 1.1rem;
+    }
+
+    .route-card-actions {
+      margin-top: auto;
+      padding-top: 0.95rem;
+      border-top: 1px solid rgba(26, 60, 52, 0.09);
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.65rem;
+      align-items: center;
+    }
+
+    .route-card-actions .btn {
+      padding: 0.52rem 1rem;
+      font-size: 0.88rem;
+      border-radius: 9px;
+    }
+
+    /* Practical tips grid */
+    .tips-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 1.5rem;
+    }
+
+    .tip-card {
+      background: var(--white);
+      border-radius: var(--radius);
+      padding: 1.5rem;
+      box-shadow: var(--shadow);
+      border: 1px solid rgba(26, 60, 52, 0.07);
+    }
+
+    .tip-card h3 {
+      font-size: 1.08rem;
+      color: var(--forest);
+      margin-bottom: 0.45rem;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .tip-card p {
+      font-size: 0.94rem;
+      color: var(--text-muted);
+      margin: 0;
+    }
+
+    .cta-banner {
+      background: linear-gradient(145deg, var(--forest-deep), var(--forest));
+      color: var(--white);
+      border-radius: var(--radius);
+      padding: 2.5rem 2.25rem;
+      text-align: center;
+      box-shadow: var(--shadow-lg);
+    }
+    .cta-banner h2 {
+      color: var(--white);
+      margin-bottom: 0.7rem;
+    }
+    .cta-banner p {
+      color: rgba(255, 255, 255, 0.88);
+      max-width: 640px;
+      margin: 0 auto 1.4rem;
+    }
+    .cta-banner .btn-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+      justify-content: center;
+    }
+    @media(max-width:700px){}
+
+    .gpx-guest-pill{display:inline-flex;align-items:center;gap:.35rem;padding:.45rem .9rem;border-radius:999px;background:var(--sand);color:var(--sage);font-size:.86rem;font-weight:600;border:1px solid rgba(26,60,52,.12)}
+    .gpx-unlock{background:var(--white);border:1px solid rgba(26,60,52,.1);border-left:4px solid var(--terracotta);border-radius:var(--radius);box-shadow:var(--shadow);padding:1.1rem 1.4rem;margin:0 auto 2rem;max-width:860px}
+    .gpx-unlock p{margin:0 0 .7rem;font-size:.95rem;color:var(--slate)}
+    .gpx-unlock-row{display:flex;gap:.6rem;flex-wrap:wrap}
+    .gpx-unlock input{flex:1;min-width:180px;padding:.55rem .9rem;border-radius:9px;border:1px solid rgba(26,60,52,.22);font:inherit;font-size:.95rem;background:var(--cream)}
+    .gpx-unlock input:focus{outline:2px solid var(--sage);outline-offset:1px}
+    .gpx-unlock-msg{font-size:.9rem;margin-top:.6rem;min-height:0}
+    .gpx-unlock-msg.is-error{color:#b42318}
+    .gpx-unlock-msg.is-ok{color:#1f7a4d;font-weight:600}
+    .gpx-unlock.is-unlocked{border-left-color:#2f9e63}
+    .btn-gpx-dl{background:#2f9e63;color:#fff!important;border:none;padding:.52rem 1rem;font-size:.88rem;border-radius:9px}
+    .btn-gpx-dl:hover{background:#25804f}
+    /* Lightbox modal */
+    .lightbox {
+      position: fixed;
+      inset: 0;
+      z-index: 2000;
+      background: rgba(12, 24, 20, 0.92);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 1.5rem;
+    }
+
+    .lightbox.is-open {
+      display: flex;
+    }
+
+    .lightbox-inner {
+      position: relative;
+      max-width: 980px;
+      width: 100%;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    .lightbox-img {
+      max-height: 78vh;
+      max-width: 100%;
+      border-radius: 10px;
+      box-shadow: 0 20px 60px rgba(0, 0, 0, 0.5);
+      object-fit: contain;
+    }
+
+    .lightbox-caption {
+      color: rgba(255, 255, 255, 0.92);
+      font-size: 0.95rem;
+      margin-top: 0.9rem;
+      text-align: center;
+    }
+
+    .lightbox-close,
+    .lightbox-prev,
+    .lightbox-next {
+      position: fixed;
+      background: rgba(255, 255, 255, 0.14);
+      color: #fff;
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      border-radius: 999px;
+      width: 44px;
+      height: 44px;
+      font-size: 1.35rem;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: background 0.15s ease;
+    }
+
+    .lightbox-close:hover,
+    .lightbox-prev:hover,
+    .lightbox-next:hover {
+      background: rgba(255, 255, 255, 0.28);
+    }
+
+    .lightbox-close { top: 1.25rem; right: 1.25rem; }
+    .lightbox-prev { left: 1.25rem; top: 50%; transform: translateY(-50%); }
+    .lightbox-next { right: 1.25rem; top: 50%; transform: translateY(-50%); }
+
+    .dropping-callout {
+      margin-top: 2.25rem;
+      background: linear-gradient(135deg, rgba(26, 60, 52, 0.06), rgba(196, 118, 78, 0.09));
+      border: 1px solid rgba(26, 60, 52, 0.14);
+      border-left: 5px solid var(--terracotta);
+      border-radius: 16px;
+      padding: 1.75rem 2rem;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1.25rem 2rem;
+    }
+    .dropping-callout-body { flex: 1 1 480px; }
+    .dropping-callout .eyebrow { margin-bottom: 0.35rem; }
+    .dropping-callout h3 { margin: 0 0 0.6rem; font-size: 1.45rem; color: var(--forest); }
+    .dropping-callout p { margin: 0; color: var(--slate); line-height: 1.65; }
+
+    @media (max-width: 900px) {
+      .gravel-grid,
+      .tips-grid {
+        grid-template-columns: 1fr;
+      }
+      #gravel-map {
+        height: 390px;
+      }
+    }
+    .guest-quotes {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1.35rem;
+      margin-top: 2rem;
+      text-align: left;
+      align-items: start;
+    }
+    .guest-quotes blockquote {
+      position: relative;
+      margin: 0;
+      padding: 1.5rem 1.35rem 1.25rem;
+      background: #fffdf8;
+      border: 1px solid rgba(196, 118, 78, 0.24);
+      border-radius: 18px 18px 18px 4px;
+      box-shadow: 0 8px 22px rgba(26, 60, 52, 0.07);
+      transition: transform 0.25s ease, box-shadow 0.25s ease;
+    }
+    .guest-quotes blockquote::before {
+      content: "“";
+      position: absolute;
+      top: -0.35rem;
+      left: 0.9rem;
+      font-family: Georgia, serif;
+      font-size: 3.1rem;
+      line-height: 1;
+      color: var(--terracotta);
+      opacity: 0.35;
+      pointer-events: none;
+    }
+    .guest-quotes blockquote:nth-child(1) { transform: rotate(-1.3deg); }
+    .guest-quotes blockquote:nth-child(2) { transform: rotate(1.1deg) translateY(6px); background: #f8fbf8; border-color: rgba(26, 60, 52, 0.18); }
+    .guest-quotes blockquote:nth-child(3) { transform: rotate(-0.9deg) translateY(2px); background: #fff8f2; border-color: rgba(196, 118, 78, 0.34); }
+    .guest-quotes blockquote:hover {
+      transform: rotate(0deg) translateY(-3px);
+      box-shadow: 0 12px 26px rgba(26, 60, 52, 0.12);
+    }
+    .guest-quotes blockquote p {
+      margin: 0 0 0.7rem;
+      font-size: 0.96rem;
+      line-height: 1.55;
+      font-style: italic;
+      color: var(--forest);
+      position: relative;
+      z-index: 1;
+    }
+    .guest-quotes cite {
+      display: block;
+      font-style: normal;
+      font-size: 0.82rem;
+      font-weight: 600;
+      color: var(--terracotta);
+      letter-spacing: 0.01em;
+    }
+    @media (max-width: 900px) {
+      .guest-quotes { grid-template-columns: 1fr; }
+      .guest-quotes blockquote:nth-child(n) { transform: none; }
+    }
+    .course-tag {
+      font-family: Georgia, serif;
+      font-style: italic;
+      font-size: 0.8rem;
+      letter-spacing: 0.03em;
+      color: var(--terracotta);
+      background: rgba(196, 118, 78, 0.11);
+      border: 1px solid rgba(196, 118, 78, 0.28);
+      border-radius: 999px;
+      padding: 0.22rem 0.68rem;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+  </style>
+  <link rel="canonical" href="https://solbackenretrosort.github.io/en/gravel.html">
+  <link rel="alternate" hreflang="nl" href="https://solbackenretrosort.github.io/gravel.html">
+  <link rel="alternate" hreflang="en" href="https://solbackenretrosort.github.io/en/gravel.html">
+  <link rel="alternate" hreflang="de" href="https://solbackenretrosort.github.io/de/gravel.html">
+  <link rel="alternate" hreflang="da" href="https://solbackenretrosort.github.io/da/gravel.html">
+  <link rel="alternate" hreflang="fr" href="https://solbackenretrosort.github.io/fr/gravel.html">
+  <link rel="alternate" hreflang="sv" href="https://solbackenretrosort.github.io/sv/gravel.html">
+  <link rel="alternate" hreflang="no" href="https://solbackenretrosort.github.io/no/gravel.html">
+  <link rel="alternate" hreflang="x-default" href="https://solbackenretrosort.github.io/gravel.html">
+</head>
+<body>
+<header class="header">
+<div class="nav-container">
+<a class="logo notranslate" href="index.html" translate="no">
+<div class="logo-mark">🏡</div>
+<div>Solbacken <span>Retrosort</span></div>
+</a>
+<button aria-expanded="false" aria-label="Menu" class="menu-toggle">☰</button>
+<ul class="nav-links">
+<li><a href="index.html">Home</a></li>
+<li><a href="het-huisje.html">The Cottage</a></li>
+<li><a href="seizoenen.html">Seasons</a></li>
+<li><a href="natuur-finnskogen.html">Finnskogen</a></li>
+<li><a class="active" href="gravel.html">Gravel Biking</a></li>
+<li><a href="omgeving-uitstapjes.html">Day Trips</a></li>
+<li><a href="retraite-avontuur.html">Retreat &amp; Puck</a></li>
+<li><a href="wie-zijn-wij.html">About Us</a></li>
+<li><a class="btn btn-accent btn-sm" href="contact.html">Contact</a></li>
+</ul>
+<div class="lang-switcher notranslate" translate="no"></div>
+</div>
+</header>
+<section class="page-hero" style="background-image: linear-gradient(160deg, rgba(15,42,36,0.74), rgba(26,60,52,0.52)), url('../images/gravelbiken-bos.jpg');">
+<div class="hero-badge">Finnskogen · Sweden &amp; Norway</div>
+<h1>Gravel routes from Solbacken</h1>
+<p>An undiscovered gravel paradise, right from the front door. No traffic, just the crunch of your tires and the peace of the forest.</p>
+    <div class="hero-buttons"><a href="contact.html" class="btn btn-accent hero-cta-contact">Availability &amp; contact</a></div>
+</section>
+<section class="section" style="padding-bottom: 2rem;">
+<div class="container container-narrow text-center">
+<span class="eyebrow">Drove &amp; selected myself</span>
+<h2 class="heading">Here you really drive alone</h2>
+<p>Finnskogen is still a blank spot on the map for many cyclists, and to be honest, we think that's fine. You drive here for hours on quiet gravel roads, through a surprising mountainous landscape with climbs where you can feel your legs for a while. Then you roll down again to a mirror-smooth lake, an open heath, the typical swamp areas in the valleys or a great diversity of forests. And along the way there is always room for a break that you had not planned: a dip in a forest lake, a shelter with a fire pit or a picnic table with a view. You just come across places like that here.</p>
+<p style="margin-top: 1rem;">The possibilities are endless here. We have tried to make a nice selection in the menu below, but know that much more can be ordered outside the menu. All routes can of course also be combined for the mileage eaters and driven in the opposite direction. This only gives an impression of what is possible, but it does prevent you from entering one of the many dead-end gravel paths — not very natural in itself, but there are riders who really just want to take a lap ;-)</p>
+<p style="margin-top: 0.9rem;">And for the competitive riders: so little has been cycled here that, if you are a bit determined or create a segment yourself (there are very few here), you can take home a lot of medals and crowns.</p>
+<div class="gravel-intro-note">
+<strong>GPX routes for our guests:</strong> If you stay at Solbacken Retrosort, you will receive all 10 complete GPX routes from us upon arrival, simply starting from the front door. The map below gives you a nice impression of the routes in the region.
+      </div>
+<div class="guest-quotes">
+<blockquote><p>“This is what gravel biking is meant to be.”</p><cite>— guest at Solbacken Retrosort</cite></blockquote>
+<blockquote><p>“Even though I rode the Maratona dles Dolomites and the Marmotte this year, the best day on the bike was here in Finnskogen with you.”</p><cite>— guest at Solbacken Retrosort</cite></blockquote>
+<blockquote class="is-host"><p>“I heard a grown man shout 'Yippee!!' here during one of his first rides, in the middle of a beautiful winding descent.”</p><cite>—Ric, host</cite></blockquote>
+</div>
+</div>
+</section>
+<section class="section gravel-map-section" id="gravel-kaart">
+<div class="container">
+<div class="map-shell">
+<div class="map-toolbar">
+<div class="map-toolbar-title">🗺️ Interactive gravel map — click on a route on the map or choose below</div>
+<div aria-label="Filter by distance" class="map-filter-group" role="group">
+<button class="map-filter-btn is-active" data-filter="alle" type="button">All 10 routes</button>
+<button class="map-filter-btn" data-filter="kort" type="button">Short (&lt; 35 km)</button>
+<button class="map-filter-btn" data-filter="middel" type="button">Medium (40–57 km)</button>
+<button class="map-filter-btn" data-filter="lang" type="button">Long (63–82 km)</button>
+</div>
+</div>
+<div class="route-pills-bar" id="route-pills"></div>
+<div aria-label="Interactive map with 10 gravel routes in Finnskogen" id="gravel-map"></div>
+<div class="map-caption">
+<span>Tip: click on a line for distance and elevation.</span>
+<span id="map-status">All 10 routes visible</span>
+</div>
+</div>
+</div>
+</section>
+<section class="section section-sand" id="alle-routes">
+<div class="container">
+<div class="section-header">
+<span class="eyebrow">🍽️ The gravel menu</span>
+<h2>The 10-course gravel menu of Finnskogen</h2>
+<p>We have built up our 10 favorite routes like a real menu — from a light Aperitif to start with, to hearty main courses and of course Dessert. Just choose what you fancy that day, or ask the chef for something off the menu. All photos were taken along the way during these rides.</p>
+</div>
+<form autocomplete="off" class="gpx-unlock" id="gpx-unlock">
+<p>🔑 Are you staying at Solbacken Retrosort? Enter your guest code to download all 10 full GPX routes from the front door.</p>
+<div class="gpx-unlock-row">
+<input aria-label="Guest code" autocapitalize="off" id="gpx-code" placeholder="Guest code" spellcheck="false" type="text"/>
+<button class="btn btn-primary btn-sm" id="gpx-unlock-btn" type="submit">Unlock</button>
+</div>
+<div aria-live="polite" class="gpx-unlock-msg" id="gpx-unlock-msg" role="status"></div>
+</form>
+<div class="gravel-grid" id="routes-grid"></div>
+</div>
+</section>
+<section class="section">
+<div class="container">
+<div class="section-header">
+<span class="eyebrow">Well prepared for the road</span>
+<h2>Practical tips for gravel biking in Finnskogen</h2>
+<p>The roads are surprisingly easy to drive, but you are really in the Swedish wilderness. With a few simple things in mind, you can cycle even more relaxed.</p>
+</div>
+<div class="tips-grid">
+<div class="tip-card">
+<h3>🔧 Bike shed &amp; basic tools</h3>
+<p>Are you bringing your own (gravel) bike? It is neatly parked in our <strong>bike shed</strong>. There too <strong>basic tools</strong> ready for some fine-tuning or a small repair after a long day.</p>
+</div>
+<div class="tip-card">
+<h3>🚴 Rent a bike from us</h3>
+<p>Didn't bring your own bicycle? No problem. You can purchase one of our all-round bicycles from us <strong>Canyon</strong> rent: a <strong>Canyon Grand Canyon</strong> immediately <strong>1x11 XT trim</strong>. Just let us know when you book and it will be ready.</p>
+</div>
+<div class="tip-card">
+<h3>🚲 Tires &amp; equipment</h3>
+<p>Of <strong>40 to 45 mm gravel tires</strong> with a light profile you are in the right place. Most forest roads are hard-packed gravel, but occasionally you come across looser gravel or a few stones. Riding tubeless or taking an extra inner tube and pump is smart.</p>
+</div>
+<div class="tip-card">
+<h3>📶 Good 5G coverage &amp; offline navigation</h3>
+<p>You can drive here all alone through nature for hours, but thanks to the Swedish infrastructure you can get to almost anywhere <strong>5G range</strong>. If you unexpectedly need help, simply call us. However, it is best if you transfer the GPX files you receive from us to your cycle computer, sports watch or telephone in advance (for example via Komoot, Garmin or Wahoo) - this also saves battery life while on the road.</p>
+</div>
+<div class="tip-card">
+<h3>🥪 Food, drinks &amp; swimming gear</h3>
+<p>You will not encounter a supermarket or bakery on most routes along the way. Take plenty of water and snacks with you — and on sunny days a small towel, because a refreshing dip in a forest lake halfway is almost impossible to resist.</p>
+</div>
+<div class="tip-card">
+<h3>🦌 Game &amp; forestry traffic</h3>
+<p>The peace and quiet is magical, but you share the roads with moose, deer and occasionally a large timber truck. Stay right in confusing bends and give forestry traffic plenty of space.</p>
+</div>
+</div>
+<div class="dropping-callout">
+<div class="dropping-callout-body">
+<span class="eyebrow">On request · Extra adventure</span>
+<h3>🧭 Gravel Dropping — find your own way back</h3>
+<p>Fancy something really special? We organize one on request <strong>gravel dropping</strong>: we drop you and your bike (alone or as a group) at a location of your choice, after which you can find your own way back - of course on gravel as much as possible. This can be done as a day trip, with an overnight stay along the way, or through the night in the high summer months: it doesn't really get dark here.</p>
+</div>
+<a class="btn btn-primary btn-sm" href="contact.html">Ask about the possibilities</a>
+</div>
+<div class="dropping-callout" style="margin-top: 1.25rem; border-left-color: var(--forest);">
+<div class="dropping-callout-body">
+<span class="eyebrow">Combine · Reservations are a plus</span>
+<h3>🚐 Got a taste for it? Further on the road with our Puck</h3>
+<p>Have you really got the hang of it, or do you want to combine your stay in Finnskogen with well-known Norwegian gravel classics such as the <strong>Mjølkevegen</strong>, <strong>Rallarvegen</strong>, <strong>Peer Gyntvegen</strong>, <strong>Jotunheimvegen</strong> or <strong>Kongens grusvei</strong> along the border? That is ideal to do with our <strong>Eriba Puck with bicycle carrier</strong>. This way you can bikepack through Sweden and Norway without carrying a tent, and still spend the night everywhere in a warm, comfortable bed. Reservations in advance are a plus.</p>
+</div>
+<a class="btn btn-primary btn-sm" href="retraite-avontuur.html">Check out the Eriba Puck</a>
+</div>
+</div>
+</section>
+<section class="section section-sand">
+<div class="container">
+<div class="cta-banner">
+<h2>Taking the gravel bike to Solbacken Retrosort?</h2>
+<p>After a long day on the forest roads, the warm sauna, a peaceful garden and a wonderful bed await you. Please feel free to contact us if you have any questions about routes, bicycle storage or available weeks.</p>
+<div class="btn-group">
+<a class="btn btn-accent" href="contact.html">Please contact us</a>
+<a class="btn btn-outline" href="het-huisje.html">View the house</a>
+</div>
+</div>
+</div>
+</section>
+<footer class="footer">
+<div class="footer-grid">
+<div>
+<h4>Solbacken Retrosort</h4>
+<p>1950s retro holiday home with luxury in the heart of Finnskogen, Värmland, Sweden — a stone's throw from the Norwegian border.</p>
+<p class="mt-1">Hospitably received by <strong>Ric &amp; Tessel</strong>.</p>
+</div>
+<div>
+<h4>Discover</h4>
+<ul>
+<li><a href="het-huisje.html">The house &amp; layout</a></li>
+<li><a href="seizoenen.html">The four seasons</a></li>
+<li><a href="natuur-finnskogen.html">Nature, Finnskogen &amp; Finnskogsleden</a></li>
+<li><a href="gravel.html">Gravel routes in Finnskogen</a></li>
+<li><a href="retraite-avontuur.html">Retreat, remote work &amp; Eriba Puck</a></li>
+<li><a href="prijzen.html">Prices &amp; conditions</a></li>
+<li><a href="wie-zijn-wij.html">Who are we</a></li>
+<li><a href="omgeving-uitstapjes.html">Day trips &amp; tips in the area</a></li>
+</ul>
+</div>
+<div>
+<h4>Contact &amp; Sister site</h4>
+<ul>
+<li>E-mail: <a href="mailto:solbackenretrosort@icloud.com">solbackenretrosort@icloud.com</a></li>
+<li>WhatsApp: <a href="https://wa.me/31655686561" rel="noopener noreferrer" target="_blank">06 55686561</a></li>
+<li class="mt-1"><a href="https://nordicmicroadventures.github.io/" rel="noopener noreferrer" target="_blank">Nordic Micro Adventures →</a></li>
+<li><a href="https://nordicmicroadventures.github.io/routes.html" rel="noopener noreferrer" target="_blank">Inspiration routes through Scandinavia →</a></li>
+</ul>
+</div>
+</div>
+<div class="footer-bottom">
+<div>© Solbacken Retrosort · Finnskogen, Värmland, Sweden</div>
+<div>Luxury 1950s holiday home · All four seasons</div>
+</div>
+</footer>
+<!-- Lightbox modal for Strava photos -->
+<div aria-label="Large format photo" aria-modal="true" class="lightbox" id="lightbox" role="dialog">
+<button aria-label="Close" class="lightbox-close" id="lightbox-close" type="button">×</button>
+<button aria-label="Previous photo" class="lightbox-prev" id="lightbox-prev" type="button">‹</button>
+<div class="lightbox-inner">
+<img alt="" class="lightbox-img" id="lightbox-img" src=""/>
+<div class="lightbox-caption" id="lightbox-caption"></div>
+</div>
+<button aria-label="Next photo" class="lightbox-next" id="lightbox-next" type="button">›</button>
+</div>
+<script src="../js/main.js"></script>
+<script crossorigin="" src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+<script src="../js/gravel-routes-en.js"></script>
+<script>
+    (function () {
+      var routes = window.GRAVEL_ROUTES || [];
+      if (!routes.length) return;
+
+      function fmtKm(v) {
+        return v.toFixed(1).replace(".", ",") + " km";
+      }
+      function fmtHm(v) {
+        return v.toString().replace(/\B(?=(\d{3})+(?!\d))/g, ".") + " m elev.";
+      }
+
+      // Initialize Leaflet map (bounds derived dynamically from masked polylines)
+      var map = L.map("gravel-map", {
+        scrollWheelZoom: false,
+        minZoom: 9,
+        maxZoom: 12
+      });
+
+      L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png", {
+        attribution: '&copy; <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener noreferrer">OpenStreetMap</a>'
+      }).addTo(map);
+
+      var routeLayers = {};
+      var allBounds = L.latLngBounds([]);
+      var activeFilter = "alle";
+      var selectedRouteId = null;
+
+      var pillsContainer = document.getElementById("route-pills");
+      var gridContainer = document.getElementById("routes-grid");
+      var statusEl = document.getElementById("map-status");
+
+      // Lightbox state
+      var lightboxEl = document.getElementById("lightbox");
+      var lbImg = document.getElementById("lightbox-img");
+      var lbCaption = document.getElementById("lightbox-caption");
+      var lbPhotos = [];
+      var lbIndex = 0;
+
+      function openLightbox(photos, idx) {
+        lbPhotos = photos;
+        lbIndex = idx;
+        renderLightbox();
+        lightboxEl.classList.add("is-open");
+        document.body.style.overflow = "hidden";
+      }
+
+      function renderLightbox() {
+        var item = lbPhotos[lbIndex];
+        if (!item) return;
+        lbImg.src = item.src;
+        lbImg.alt = item.alt;
+        lbCaption.textContent = item.alt + " (" + (lbIndex + 1) + " / " + lbPhotos.length + ")";
+      }
+
+      function closeLightbox() {
+        lightboxEl.classList.remove("is-open");
+        document.body.style.overflow = "";
+      }
+
+      document.getElementById("lightbox-close").addEventListener("click", closeLightbox);
+      document.getElementById("lightbox-prev").addEventListener("click", function () {
+        lbIndex = (lbIndex - 1 + lbPhotos.length) % lbPhotos.length;
+        renderLightbox();
+      });
+      document.getElementById("lightbox-next").addEventListener("click", function () {
+        lbIndex = (lbIndex + 1) % lbPhotos.length;
+        renderLightbox();
+      });
+      lightboxEl.addEventListener("click", function (e) {
+        if (e.target === lightboxEl) closeLightbox();
+      });
+      document.addEventListener("keydown", function (e) {
+        if (!lightboxEl.classList.contains("is-open")) return;
+        if (e.key === "Escape") closeLightbox();
+        if (e.key === "ArrowLeft") {
+          lbIndex = (lbIndex - 1 + lbPhotos.length) % lbPhotos.length;
+          renderLightbox();
+        }
+        if (e.key === "ArrowRight") {
+          lbIndex = (lbIndex + 1) % lbPhotos.length;
+          renderLightbox();
+        }
+      });
+
+      // Build map layers, selector pills, and route cards
+      routes.forEach(function (route, index) {
+        var num = index + 1;
+        var group = L.featureGroup();
+        var polylines = [];
+
+        route.segments.forEach(function (seg) {
+          var poly = L.polyline(seg, {
+            color: route.color,
+            weight: 3.8,
+            opacity: 0.88,
+            lineJoin: "round",
+            lineCap: "round"
+          });
+          poly.on("click", function (e) {
+            L.DomEvent.stopPropagation(e);
+            selectRoute(route.id, false);
+            poly.openPopup(e.latlng);
+          });
+          var popupHtml =
+            '<span class="popup-badge" style="background:' + route.color + ';">#' + num + ' · ' + route.direction + ' · ' + route.country + '</span>' +
+            '<div class="popup-title">' + route.title + '</div>' +
+            '<div class="popup-stats">' + fmtKm(route.distance_km) + ' · ' + fmtHm(route.elevation_m) + '</div>' +
+            '<div class="popup-actions">' +
+              '<a href="#route-' + route.id + '">Details ↓</a>' +
+            '</div>';
+          poly.bindPopup(popupHtml);
+          poly.addTo(group);
+          polylines.push(poly);
+        });
+
+        group.addTo(map);
+        var bounds = group.getBounds();
+        allBounds.extend(bounds);
+
+        routeLayers[route.id] = {
+          route: route,
+          group: group,
+          polylines: polylines,
+          bounds: bounds
+        };
+
+        // Route pill button
+        var pill = document.createElement("button");
+        pill.type = "button";
+        pill.className = "route-pill";
+        pill.setAttribute("data-route-id", route.id);
+        pill.setAttribute("data-category", route.category);
+        pill.innerHTML =
+          '<span class="route-dot" style="background:' + route.color + ';"></span>' +
+          '<span>' + num + '. ' + route.title + '</span>' +
+          '<span class="route-pill-km">' + fmtKm(route.distance_km) + '</span>';
+        pill.addEventListener("click", function () {
+          if (selectedRouteId === route.id) {
+            clearSelection();
+          } else {
+            selectRoute(route.id, true);
+          }
+        });
+        pillsContainer.appendChild(pill);
+
+        // Route card
+        var card = document.createElement("article");
+        card.className = "route-card";
+        card.id = "route-" + route.id;
+
+        var photosHtml = "";
+        if (route.photos && route.photos.length) {
+          photosHtml = '<div class="route-photos">' + route.photos.map(function (ph, pIdx) {
+            return '<button type="button" class="route-photo-btn" data-route-idx="' + index + '" data-photo-idx="' + pIdx + '" aria-label="Enlarge photo: ' + ph.alt.replace(/"/g, "&quot;") + '">' +
+              '<img src="' + ph.src + '" alt="' + ph.alt.replace(/"/g, "&quot;") + '" loading="lazy">' +
+              '</button>';
+          }).join("") + '</div>';
+        } else {
+          photosHtml = '<div class="route-no-photo-note">📷 We haven’t added photos from this ride yet — it’s no less worth cycling.</div>';
+        }
+
+        card.innerHTML =
+          '<div class="route-card-accent" style="background:' + route.color + ';"></div>' +
+          '<div class="route-card-body">' +
+            '<div class="route-card-header">' +
+              '<div class="route-card-title-wrap">' +
+                '<span class="route-num" style="background:' + route.color + ';">' + num + '</span>' +
+                '<h3>' + route.title + '</h3>' +
+              '</div>' +
+              '<span class="course-tag">Course ' + num + '</span>' +
+            '</div>' +
+            '<div class="route-stats">' +
+              '<span class="stat-pill">📏 ' + fmtKm(route.distance_km) + '</span>' +
+              '<span class="stat-pill">⛰️ ' + fmtHm(route.elevation_m) + '</span>' +
+              '<span class="stat-pill">🧭 ' + route.direction + '</span>' +
+              '<span class="stat-pill' + (route.norway ? ' is-norway' : '') + '">' + (route.norway ? '🇸🇪🇳🇴 ' : '🇸🇪 ') + route.country + '</span>' +
+            '</div>' +
+            '<p class="route-desc">' + route.description + '</p>' +
+            photosHtml +
+            '<div class="route-card-actions">' +
+              '<button type="button" class="btn btn-outline-dark btn-show-map" data-route-id="' + route.id + '">🗺️ Show on map</button>' +
+              '<span class="gpx-guest-pill" data-slug="' + route.id + '">🏡 GPX included with stay</span>' +
+            '</div>' +
+          '</div>';
+
+        gridContainer.appendChild(card);
+      });
+
+      map.fitBounds(allBounds, { padding: [24, 24] });
+
+      // Wire photo lightbox buttons
+      gridContainer.addEventListener("click", function (e) {
+        var photoBtn = e.target.closest(".route-photo-btn");
+        if (photoBtn) {
+          var rIdx = parseInt(photoBtn.getAttribute("data-route-idx"), 10);
+          var pIdx = parseInt(photoBtn.getAttribute("data-photo-idx"), 10);
+          openLightbox(routes[rIdx].photos, pIdx);
+          return;
+        }
+        var mapBtn = e.target.closest(".btn-show-map");
+        if (mapBtn) {
+          var rid = mapBtn.getAttribute("data-route-id");
+          // Ensure route is visible under filter
+          if (activeFilter !== "alle" && routeLayers[rid].route.category !== activeFilter) {
+            applyDistanceFilter("alle");
+          }
+          selectRoute(rid, true);
+          document.getElementById("gravel-kaart").scrollIntoView({ behavior: "smooth", block: "start" });
+        }
+      });
+
+      function updateStyles() {
+        Object.keys(routeLayers).forEach(function (rid) {
+          var entry = routeLayers[rid];
+          var visible = (activeFilter === "alle" || entry.route.category === activeFilter);
+          if (visible) {
+            if (!map.hasLayer(entry.group)) entry.group.addTo(map);
+          } else {
+            if (map.hasLayer(entry.group)) map.removeLayer(entry.group);
+          }
+
+          var isSelected = (selectedRouteId === rid);
+          entry.polylines.forEach(function (poly) {
+            if (!selectedRouteId) {
+              poly.setStyle({ weight: 3.8, opacity: 0.88 });
+            } else if (isSelected) {
+              poly.setStyle({ weight: 5.8, opacity: 1 });
+              poly.bringToFront();
+            } else {
+              poly.setStyle({ weight: 2.5, opacity: 0.25 });
+            }
+          });
+        });
+
+        document.querySelectorAll(".route-pill").forEach(function (pill) {
+          var rid = pill.getAttribute("data-route-id");
+          var cat = pill.getAttribute("data-category");
+          pill.classList.toggle("is-selected", rid === selectedRouteId);
+          pill.classList.toggle("is-hidden", activeFilter !== "alle" && cat !== activeFilter);
+        });
+
+        document.querySelectorAll(".route-card").forEach(function (card) {
+          card.classList.toggle("is-highlighted", card.id === "route-" + selectedRouteId);
+        });
+      }
+
+      function selectRoute(rid, openPopupCenter) {
+        selectedRouteId = rid;
+        updateStyles();
+        var entry = routeLayers[rid];
+        if (!entry) return;
+        map.fitBounds(entry.bounds, { padding: [36, 36] });
+        statusEl.textContent = "Selected: " + entry.route.title + " (" + fmtKm(entry.route.distance_km) + " · " + fmtHm(entry.route.elevation_m) + ")";
+        if (openPopupCenter && entry.polylines.length) {
+          var midPoly = entry.polylines[0];
+          var latlngs = midPoly.getLatLngs();
+          var midPt = latlngs[Math.floor(latlngs.length / 2)];
+          if (midPt) midPoly.openPopup(midPt);
+        }
+      }
+
+      function clearSelection() {
+        selectedRouteId = null;
+        map.closePopup();
+        updateStyles();
+        fitVisibleBounds();
+      }
+
+      function fitVisibleBounds() {
+        var b = L.latLngBounds([]);
+        var count = 0;
+        Object.keys(routeLayers).forEach(function (rid) {
+          var entry = routeLayers[rid];
+          if (activeFilter === "alle" || entry.route.category === activeFilter) {
+            b.extend(entry.bounds);
+            count++;
+          }
+        });
+        if (b.isValid()) map.fitBounds(b, { padding: [24, 24] });
+        statusEl.textContent = count === routes.length
+          ? "All " + count + " routes visible"
+          : count + " routes visible in this category";
+      }
+
+      function applyDistanceFilter(filter) {
+        activeFilter = filter;
+        selectedRouteId = null;
+        map.closePopup();
+        document.querySelectorAll(".map-filter-btn").forEach(function (b) {
+          b.classList.toggle("is-active", b.getAttribute("data-filter") === filter);
+        });
+        updateStyles();
+        fitVisibleBounds();
+      }
+
+      document.querySelectorAll(".map-filter-btn").forEach(function (btn) {
+        btn.addEventListener("click", function () {
+          applyDistanceFilter(btn.getAttribute("data-filter"));
+        });
+      });
+
+      map.on("click", function () {
+        if (selectedRouteId) clearSelection();
+      });
+    })();
+  </script>
+<script>
+    (function () {
+      var form = document.getElementById("gpx-unlock");
+      var input = document.getElementById("gpx-code");
+      var msg = document.getElementById("gpx-unlock-msg");
+      var btn = document.getElementById("gpx-unlock-btn");
+      function b64(s) { var bin = atob(s), u = new Uint8Array(bin.length); for (var i = 0; i < bin.length; i++) u[i] = bin.charCodeAt(i); return u; }
+      function download(name, xml) {
+        var url = URL.createObjectURL(new Blob([xml], { type: "application/gpx+xml" }));
+        var a = document.createElement("a"); a.href = url; a.download = name;
+        document.body.appendChild(a); a.click(); a.remove();
+        setTimeout(function () { URL.revokeObjectURL(url); }, 1000);
+      }
+      form.addEventListener("submit", async function (e) {
+        e.preventDefault();
+        var code = input.value.trim().toLowerCase();
+        if (!code) return;
+        btn.disabled = true; msg.className = "gpx-unlock-msg"; msg.textContent = "Checking\u2026";
+        try {
+          var enc = await (await fetch("../js/gravel-gpx.enc.json", { cache: "no-store" })).json();
+          var base = await crypto.subtle.importKey("raw", new TextEncoder().encode(code), "PBKDF2", false, ["deriveKey"]);
+          var key = await crypto.subtle.deriveKey({ name: "PBKDF2", salt: b64(enc.salt), iterations: enc.iter, hash: "SHA-256" }, base, { name: "AES-GCM", length: 256 }, false, ["decrypt"]);
+          var plain = await crypto.subtle.decrypt({ name: "AES-GCM", iv: b64(enc.iv) }, key, b64(enc.data));
+          var files = JSON.parse(new TextDecoder().decode(plain));
+          window.__gpxUnlocked = files;
+          document.querySelectorAll(".gpx-guest-pill").forEach(function (pill) {
+            var name = pill.getAttribute("data-slug") + ".gpx";
+            if (!files[name]) return;
+            var b = document.createElement("button");
+            b.type = "button"; b.className = "btn btn-gpx-dl"; b.textContent = "\u2193 Download GPX";
+            b.setAttribute("data-file", name);
+            b.addEventListener("click", function () { download(name, files[name]); });
+            pill.replaceWith(b);
+          });
+          form.classList.add("is-unlocked");
+          msg.className = "gpx-unlock-msg is-ok";
+          msg.textContent = "Unlocked! You can now download all 10 full GPX routes starting right from the front door.";
+          input.disabled = true;
+        } catch (err) {
+          msg.className = "gpx-unlock-msg is-error";
+          msg.textContent = "That code isn\u2019t right \u2014 please check the code and try again.";
+          btn.disabled = false;
+        }
+      });
+    })();
+  </script>
+<script defer="" src="../js/translate.js"></script>
+<a class="wa-float" href="https://wa.me/31655686561" target="_blank" rel="noopener noreferrer" aria-label="Send a WhatsApp message to Ric &amp; Tessel"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" focusable="false"><path fill="currentColor" d="M17.47 14.38c-.3-.15-1.75-.86-2.02-.96-.27-.1-.47-.15-.67.15-.2.3-.77.96-.94 1.16-.17.2-.35.22-.65.07-.3-.15-1.25-.46-2.38-1.47-.88-.78-1.47-1.75-1.64-2.05-.17-.3-.02-.46.13-.6.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.08-.15-.67-1.61-.92-2.2-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.8.37-.27.3-1.04 1.02-1.04 2.48s1.07 2.88 1.21 3.08c.15.2 2.1 3.2 5.08 4.49.71.31 1.26.49 1.7.63.71.23 1.36.2 1.87.12.57-.09 1.75-.72 2-1.41.25-.7.25-1.29.17-1.41-.07-.13-.27-.2-.57-.35zM12.05 21.5h-.01a9.4 9.4 0 0 1-4.8-1.31l-.34-.2-3.57.94.95-3.48-.22-.36a9.4 9.4 0 0 1-1.44-5.02c0-5.2 4.24-9.43 9.44-9.43 2.52 0 4.89.98 6.67 2.77a9.37 9.37 0 0 1 2.76 6.67c0 5.2-4.24 9.43-9.44 9.43zm8.03-17.46A11.27 11.27 0 0 0 12.05.72C5.79.72.7 5.8.7 12.06c0 2 .52 3.95 1.52 5.67L.6 23.28l5.68-1.49a11.3 11.3 0 0 0 5.77 1.47h.01c6.25 0 11.34-5.08 11.34-11.34 0-3.03-1.18-5.88-3.32-8.02z"/></svg><span class="wa-float-label">WhatsApp us</span></a>
+</body>
+</html>
