@@ -1,0 +1,911 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Excursions &amp; bonnes adresses au Värmland et Finnskogen – Solbacken Retrosort</title>
+<meta content="Nos excursions préférées autour de Solbacken Retrosort à Finnskogen, Värmland : cascades, équitation, musées en plein air, fika suédois, restaurants, Sunne Sommarland et sports d’hiver." name="description"/>
+<link href="../css/style.css" rel="stylesheet"/>
+<link crossorigin="" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" rel="stylesheet"/>
+<script data-website-id="d94ad9f7-73d5-46c6-a115-e216a29fd0ab" defer="" src="https://cloud.umami.is/script.js"></script>
+<style>
+    /* Card layout & subtle link footer */
+    .cards-3 .card {
+      display: flex;
+      flex-direction: column;
+    }
+    .cards-3 .card .pills {
+      margin-top: 0.9rem;
+    }
+    .card-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.45rem 0.75rem;
+      margin-top: auto;
+      padding-top: 0.85rem;
+      border-top: 1px solid rgba(26, 60, 52, 0.09);
+      font-size: 0.84rem;
+      line-height: 1.4;
+    }
+    .card-links a {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.25rem;
+      color: var(--forest);
+      font-weight: 500;
+      padding: 0.15rem 0;
+      border-bottom: 1px solid transparent;
+      transition: color 0.18s ease, border-color 0.18s ease;
+    }
+    .card-links a:hover {
+      color: var(--terracotta-dark);
+      border-bottom-color: var(--terracotta);
+    }
+    .card-links a.link-web {
+      color: var(--sage);
+    }
+    .card-links a.link-web:hover {
+      color: var(--terracotta-dark);
+    }
+
+    /* Interactive regional overview map */
+    .map-section {
+      padding-top: 0;
+      padding-bottom: 3.5rem;
+    }
+    .map-shell {
+      background: var(--white);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      overflow: hidden;
+      border: 1px solid rgba(26, 60, 52, 0.09);
+    }
+    .map-toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem 1.25rem;
+      padding: 1rem 1.25rem;
+      background: var(--sand);
+      border-bottom: 1px solid rgba(26, 60, 52, 0.08);
+    }
+    .map-toolbar-title {
+      font-size: 0.92rem;
+      font-weight: 600;
+      color: var(--forest);
+    }
+    .map-legend {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.45rem;
+    }
+    .map-filter-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      padding: 0.32rem 0.72rem;
+      border-radius: 999px;
+      border: 1px solid rgba(26, 60, 52, 0.14);
+      background: var(--white);
+      color: var(--text);
+      font-family: var(--font);
+      font-size: 0.82rem;
+      font-weight: 500;
+      cursor: pointer;
+      transition: background 0.16s ease, border-color 0.16s ease, color 0.16s ease;
+    }
+    .map-filter-btn:hover {
+      border-color: var(--forest);
+    }
+    .map-filter-btn.is-active {
+      background: var(--forest);
+      color: var(--white);
+      border-color: var(--forest);
+    }
+    .legend-dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      display: inline-block;
+      flex-shrink: 0;
+      border: 1.5px solid rgba(255, 255, 255, 0.85);
+      box-shadow: 0 0 0 1px rgba(0, 0, 0, 0.15);
+    }
+    #regio-kaart {
+      width: 100%;
+      height: 470px;
+      background: #e9efe9;
+      z-index: 1;
+    }
+    .map-caption {
+      padding: 0.75rem 1.25rem;
+      font-size: 0.85rem;
+      color: var(--text-muted);
+      background: var(--cream);
+      border-top: 1px solid rgba(26, 60, 52, 0.08);
+    }
+
+    /* Leaflet popup styling */
+    .leaflet-popup-content-wrapper {
+      border-radius: 10px;
+      box-shadow: 0 10px 28px rgba(26, 60, 52, 0.18);
+    }
+    .leaflet-popup-content {
+      margin: 12px 14px;
+      font-family: var(--font);
+      font-size: 0.88rem;
+      line-height: 1.45;
+      color: var(--text);
+      min-width: 195px;
+    }
+    .popup-cat {
+      display: inline-block;
+      font-size: 0.72rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--white);
+      padding: 0.12rem 0.5rem;
+      border-radius: 999px;
+      margin-bottom: 0.35rem;
+    }
+    .popup-title {
+      font-size: 0.98rem;
+      font-weight: 700;
+      color: var(--forest);
+      margin-bottom: 0.25rem;
+    }
+    .popup-tip {
+      margin: 0 0 0.55rem 0;
+      color: var(--text-muted);
+    }
+    .popup-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.65rem;
+      padding-top: 0.45rem;
+      border-top: 1px solid rgba(26, 60, 52, 0.1);
+      font-size: 0.82rem;
+      font-weight: 600;
+    }
+    .popup-links a {
+      color: var(--forest);
+    }
+    .popup-links a:hover {
+      color: var(--terracotta-dark);
+    }
+    @media (max-width: 680px) {
+      #regio-kaart { height: 370px; }
+    }
+  </style>
+  <link rel="canonical" href="https://solbackenretrosort.github.io/fr/omgeving-uitstapjes.html">
+  <link rel="alternate" hreflang="nl" href="https://solbackenretrosort.github.io/omgeving-uitstapjes.html">
+  <link rel="alternate" hreflang="en" href="https://solbackenretrosort.github.io/en/omgeving-uitstapjes.html">
+  <link rel="alternate" hreflang="de" href="https://solbackenretrosort.github.io/de/omgeving-uitstapjes.html">
+  <link rel="alternate" hreflang="da" href="https://solbackenretrosort.github.io/da/omgeving-uitstapjes.html">
+  <link rel="alternate" hreflang="fr" href="https://solbackenretrosort.github.io/fr/omgeving-uitstapjes.html">
+  <link rel="alternate" hreflang="sv" href="https://solbackenretrosort.github.io/sv/omgeving-uitstapjes.html">
+  <link rel="alternate" hreflang="no" href="https://solbackenretrosort.github.io/no/omgeving-uitstapjes.html">
+  <link rel="alternate" hreflang="x-default" href="https://solbackenretrosort.github.io/omgeving-uitstapjes.html">
+</head>
+<body>
+<header class="header">
+<div class="nav-container">
+<a class="logo notranslate" href="index.html" translate="no">
+<div class="logo-mark">🏡</div>
+<div>Solbacken <span>Retrosort</span></div>
+</a>
+<button aria-expanded="false" aria-label="Menu" class="menu-toggle">☰</button>
+<ul class="nav-links">
+<li><a href="index.html">Accueil</a></li>
+<li><a href="het-huisje.html">La maison</a></li>
+<li><a href="seizoenen.html">Saisons</a></li>
+<li><a href="natuur-finnskogen.html">Finnskogen</a></li>
+<li><a href="gravel.html">Gravel</a></li>
+<li><a class="active" href="omgeving-uitstapjes.html">Excursions</a></li>
+<li><a href="retraite-avontuur.html">Retraite &amp; Puck</a></li>
+<li><a href="wie-zijn-wij.html">À propos</a></li>
+<li><a class="btn btn-accent btn-sm" href="contact.html">Contact</a></li>
+</ul>
+<div class="lang-switcher notranslate" translate="no"></div>
+</div>
+</header>
+<section class="page-hero" style="background-image: linear-gradient(160deg, rgba(15,42,36,0.72), rgba(26,60,52,0.52)), url('../images/herfst-spiegelmeer.jpg');">
+<div class="hero-badge">À partir du Solbacken · Finnskogen et au-delà</div>
+<h1>Excursions d'une journée et conseils dans la région</h1>
+<p>Notre propre liste d’endroits que nous aimons visiter. Des cascades et des balades à cheval en passant par le fika, le loppis, un dîner des années 50 et une bonne pizza.</p>
+</section>
+<section class="section" style="padding-bottom: 2.2rem;">
+<div class="container container-narrow text-center">
+<span class="eyebrow">De nous, pour vous</span>
+<h2 class="heading">Où nous allons nous-mêmes</h2>
+<p>Il y a plus à faire ici que vous ne le pensez. Au fil des années, nous avons conservé une longue liste de lieux que nous trouvons amusants, beaux ou simplement utiles. Vous trouverez ci-dessous les meilleures, par type de sortie, avec des liens directs vers Google Maps et les sites Web. Beaucoup se trouvent à moins d'une demi-heure de route, certains sont à une journée.</p>
+<p><em>Concernant ces temps de conduite : n'hésitez pas à les calculer généreusement. Les limites de vitesse sur les routes forestières sinueuses ne sont pas élevées ici, il y a beaucoup à voir le long du chemin et un élan peut facilement traverser la route. Alors allez-y doucement, la conduite automobile fait partie des vacances ici.</em></p>
+<p>Vous ne savez pas si quelque chose est ouvert ou vous voulez savoir ce que nous aimons le plus par ce temps ? N'hésitez pas à nous le demander.</p>
+</div>
+</section>
+<section class="section map-section">
+<div class="container">
+<div class="map-shell">
+<div class="map-toolbar">
+<div class="map-toolbar-title">🗺️ Carte générale de la région</div>
+<div aria-label="Filtrer par catégorie" class="map-legend" role="group">
+<button class="map-filter-btn is-active" data-cat="alle" type="button">Tout</button>
+<button class="map-filter-btn" data-cat="natuur" type="button"><span class="legend-dot" style="background:#2d6a4f;"></span>Nature</button>
+<button class="map-filter-btn" data-cat="actief" type="button"><span class="legend-dot" style="background:#c87a4b;"></span>Actif</button>
+<button class="map-filter-btn" data-cat="cultuur" type="button"><span class="legend-dot" style="background:#7f5539;"></span>Culture</button>
+<button class="map-filter-btn" data-cat="eten" type="button"><span class="legend-dot" style="background:#d49a1a;"></span>Nourriture et fika</button>
+<button class="map-filter-btn" data-cat="winter" type="button"><span class="legend-dot" style="background:#2b7a9b;"></span>Hiver</button>
+<button class="map-filter-btn" data-cat="wellness" type="button"><span class="legend-dot" style="background:#7c5295;"></span>Détendu</button>
+<button class="map-filter-btn" data-cat="praktisch" type="button"><span class="legend-dot" style="background:#4a5568;"></span>Pratique</button>
+</div>
+</div>
+<div aria-label="Carte interactive avec excursions d'une journée dans le Nord Värmland et Finnskogen" id="regio-kaart"></div>
+<div class="map-caption">Cliquez sur un point coloré pour un petit conseil, un itinéraire Google Maps et un site Web. De Fulufjället au nord à Sunne, Kongsvinger et Oslo au sud.</div>
+</div>
+</div>
+</section>
+<section class="section section-alt">
+<div class="container">
+<div class="section-header">
+<span class="eyebrow">Nature</span>
+<h2>Cascades, vues et élans</h2>
+<p>Prenez simplement la voiture, enfilez des chaussures de marche et partez.</p>
+</div>
+<div class="cards-3">
+<div class="card">
+<div class="card-icon">💧</div>
+<h3>Cascade Brattfallet</h3>
+<p>Une des plus belles cascades du Värmland, avec quelques belles balades autour. Apportez un thermos de café. Facile à combiner avec le Moose Park ou l'équitation au Ekshärad.</p>
+<div class="pills"><span class="pill">Env. 1h15</span><span class="pill">Belle demi-journée</span></div>
+<div class="card-links">
+<a href="https://www.google.com/maps/search/?api=1&amp;query=Brattfallet%20Hagfors%20Sweden" rel="noopener noreferrer" target="_blank">📍Google Maps</a>
+</div>
+</div>
+<div class="card">
+<div class="card-icon">🌉</div>
+<h3>Fämtfallet et le pont suspendu</h3>
+<p>Le long du Fämtleden, vous arrivez à une cascade fraîche et à un pont suspendu bancal. Les enfants adorent ça.</p>
+<div class="pills"><span class="pill">Env. 40 minutes</span><span class="pill">Belle promenade</span></div>
+<div class="card-links">
+<a href="https://www.google.com/maps/search/?api=1&amp;query=F%C3%A4mtfallet%20Torsby%20Sweden" rel="noopener noreferrer" target="_blank">📍Google Maps</a>
+</div>
+</div>
+<div class="card">
+<div class="card-icon">🌊</div>
+<h3>Digerfallet &amp; Fjätfallen</h3>
+<p>Deux cascades moins connues, donc on les a souvent pour soi. Surtout au printemps avec beaucoup d'eau de fonte.</p>
+<div class="pills"><span class="pill">Env. 30 à 50 minutes</span><span class="pill">Agréable à combiner</span></div>
+<div class="card-links">
+<a href="https://www.google.com/maps/search/?api=1&amp;query=Digerfallet%20V%C3%A4rmland%20Sweden" rel="noopener noreferrer" target="_blank">📍 Digerfallet</a>
+<a href="https://www.google.com/maps/search/?api=1&amp;query=Fj%C3%A4tfallen%20Dalarna%20Sweden" rel="noopener noreferrer" target="_blank">📍 Fjätfallen</a>
+</div>
+</div>
+<div class="card">
+<div class="card-icon">🔭</div>
+<h3>Ivana &amp; Granberget</h3>
+<p>Autour de la réserve naturelle d'Ivana, vous traversez une vieille forêt. Montez ensuite à la tour d'observation du Granberget pour une vue panoramique sur les forêts. Agréable à combiner avec un arrêt au Långflons Shopping.</p>
+<div class="pills"><span class="pill">Env. 50 minutes</span></div>
+<div class="card-links">
+<a href="https://www.google.com/maps/search/?api=1&amp;query=Ivana%20naturreservat%20Torsby%20Sweden" rel="noopener noreferrer" target="_blank">📍Ivana</a>
+<a href="https://www.google.com/maps/search/?api=1&amp;query=Granberget%20H%C3%B6ljes%20Sweden" rel="noopener noreferrer" target="_blank">📍 Granberget</a>
+</div>
+</div>
+<div class="card">
+<div class="card-icon">🫎</div>
+<h3>Värmlands Moose Park</h3>
+<p>Êtes-vous sûr de voir un élan? Ici, ça marche toujours. Amusez-vous avec les enfants et vous apprendrez toutes sortes de choses sur le roi de la forêt. Facile à combiner avec Brattfallet ou à rouler avec Our Little Farm.</p>
+<div class="pills"><span class="pill">Env. 1h30</span><span class="pill">S'amuser avec les enfants</span></div>
+<div class="card-links">
+<a href="https://www.google.com/maps/search/?api=1&amp;query=V%C3%A4rmlands%20Moose%20Park%20Eksh%C3%A4rad%20Sweden" rel="noopener noreferrer" target="_blank">📍Google Maps</a>
+<a class="link-web" href="https://moose-world.se/" rel="noopener noreferrer" target="_blank">🌐 Site Internet</a>
+</div>
+</div>
+<div class="card">
+<div class="card-icon">⛰️</div>
+<h3>Fulufjället</h3>
+<p>Parc national avec Njupeskär, la plus haute cascade de Suède. Une vraie journée, mais qui vaut chaque kilomètre.</p>
+<div class="pills"><span class="pill">Env. 3 heures</span></div>
+<div class="card-links">
+<a href="https://www.google.com/maps/search/?api=1&amp;query=Fulufj%C3%A4llet%20National%20Park%20Njupesk%C3%A4r%20Sweden" rel="noopener noreferrer" target="_blank">📍Google Maps</a>
+<a class="link-web" href="https://www.sverigesnationalparker.se/en/parks/fulufjallet-national-park/" rel="noopener noreferrer" target="_blank">🌐 Site Internet</a>
+</div>
+</div>
+</div>
+</div>
+</section>
+<section class="section">
+<div class="container">
+<div class="section-header">
+<span class="eyebrow">Printemps, été et automne</span>
+<h2>Activement sur la route</h2>
+<p>Pour quand vous ne pouvez pas rester assis (ou que vos enfants ne le peuvent pas).</p>
+</div>
+<div class="cards-3">
+<div class="card">
+<div class="card-icon">🚵</div>
+<h3>Vélo gravel et marche depuis la maison</h3>
+<p>Vous n'êtes même pas obligé de prendre la voiture. Depuis la porte, ou à quelques minutes en voiture, il y a des routes de gravier tranquilles, des sentiers forestiers et des tronçons de la Finnskogsleden où vous ne verrez parfois personne pendant des heures.</p>
+<div class="pills"><span class="pill">De la porte</span></div>
+<div class="card-links">
+<a class="link-web" href="gravel.html">🚴 Voir 9 itinéraires gravel &amp; GPX →</a>
+<a href="https://www.google.com/maps/search/?api=1&amp;query=Finnskogsleden%20V%C3%A4rmland%20Sweden" rel="noopener noreferrer" target="_blank">📍 Finnskogsleden</a>
+</div>
+</div>
+<div class="card">
+<div class="card-icon">💦</div>
+<h3>Sunne Sommarland et jour Sunne</h3>
+<p>Un véritable parc aquatique d'été au Sunne, avec des toboggans, une rivière artificielle et de nombreux jeux aquatiques pour les enfants et les casse-cou. Idéal pour une journée d'excursion - et sur le chemin aller-retour le long de la E45, vous pourrez facilement rejoindre le restaurant américain.</p>
+<div class="pills"><span class="pill">Env. 1h15</span><span class="pill">Été</span></div>
+<div class="card-links">
+<a href="https://www.google.com/maps/search/?api=1&amp;query=Sunne%20Sommarland%20Sunne%20Sweden" rel="noopener noreferrer" target="_blank">📍Google Maps</a>
+<a class="link-web" href="https://www.sunnesommarland.se/" rel="noopener noreferrer" target="_blank">🌐 Site Internet</a>
+</div>
+</div>
+<div class="card">
+<div class="card-icon">🧗</div>
+<h3>Parc d'escalade au Flisa</h3>
+<p>Juste de l'autre côté de la frontière norvégienne, au Flisa, se trouve un joli parc d'escalade (<em>Finnskogen Klatrepark</em>). Pour ceux qui ont envie d’action supplémentaire à la cime des arbres. Agréable à combiner avec le musée Norsk Skogfinsk à Svullrya.</p>
+<div class="pills"><span class="pill">Env. 35 minutes</span><span class="pill">Juste de l'autre côté de la frontière</span></div>
+<div class="card-links">
+<a href="https://www.google.com/maps/search/?api=1&amp;query=Finnskogen%20Klatrepark%20Flisa%20Norway" rel="noopener noreferrer" target="_blank">📍Google Maps</a>
+</div>
+</div>
+<div class="card">
+<div class="card-icon">🐴</div>
+<h3>Équitation à l'occidentale</h3>
+<p>Abeille <em>Our Little Farm Équitation</em> Au Ekshärad, vous traversez la forêt à la manière occidentale. Aussi pour les débutants, il suffit de prendre rendez-vous à l'avance.</p>
+<div class="pills"><span class="pill">Env. 1h15</span><span class="pill">Pour réserver</span></div>
+<div class="card-links">
+<a href="https://www.google.com/maps/search/?api=1&amp;query=Our%20Little%20Farm%20Eksh%C3%A4rad%20Sweden" rel="noopener noreferrer" target="_blank">📍Google Maps</a>
+<a class="link-web" href="https://www.ourlittlefarm.se/" rel="noopener noreferrer" target="_blank">🌐 Site Internet</a>
+</div>
+</div>
+<div class="card">
+<div class="card-icon">🏖️</div>
+<h3>Natation, SUPing et bateaux</h3>
+<p>Nos lieux de baignade préférés: les jetées autour de Kindsjön, <em>Kollsberg Badplats</em> et <em>Älgsjövelden</em>. Abeille <em>Camping Fristad</em> vous pouvez faire du SUP, et ils ont des glaces faites maison et des poulets et des canards se promènent.</p>
+<div class="pills"><span class="pill">Env. 5 à 45 minutes</span></div>
+<div class="card-links">
+<a href="https://www.google.com/maps/search/?api=1&amp;query=Kollsberg%20Badplats%20Torsby%20Sweden" rel="noopener noreferrer" target="_blank">📍Kollsberg</a>
+<a href="https://www.google.com/maps/search/?api=1&amp;query=Camping%20Fristad%20Torsby%20Sweden" rel="noopener noreferrer" target="_blank">📍Camping Fristad</a>
+</div>
+</div>
+<div class="card">
+<div class="card-icon">🛶</div>
+<h3>Canoë et rafting sur le Klarälven</h3>
+<p>Construisez votre propre radeau et descendez la rivière pendant quelques jours, ou louez un canoë pour un après-midi. Par exemple à <em>Vildmark et Värmland</em>, <em>Klaralvenkanot</em> ou <em>Expérience en canoë en Suède</em> autour des Sysslebäck et Likenäs. Facile à combiner avec une glace chez Naturpralinen.</p>
+<div class="pills"><span class="pill">Env. 30 à 35 minutes</span><span class="pill">Été</span></div>
+<div class="card-links">
+<a href="https://www.google.com/maps/search/?api=1&amp;query=Klar%C3%A4lven%20kanot%20Syssleb%C3%A4ck%20Sweden" rel="noopener noreferrer" target="_blank">📍Google Maps</a>
+<a class="link-web" href="https://www.vildmark.se/en/" rel="noopener noreferrer" target="_blank">🌐 Vildmark sur Värmland</a>
+</div>
+</div>
+<div class="card">
+<div class="card-icon">⛷️</div>
+<h3>Torsby Skidtunnel</h3>
+<p>Skier en intérieur, même en plein été. Il y a des itinéraires de VTT et de randonnée à l'extérieur, donc il y en a pour tous les goûts. Facile à combiner avec un plongeon dans Torsbybadet ou du fika chez Wienerkonditoriet.</p>
+<div class="pills"><span class="pill">Env. 45 minutes</span></div>
+<div class="card-links">
+<a href="https://www.google.com/maps/search/?api=1&amp;query=Torsby%20Skidtunnel%20Torsby%20Sweden" rel="noopener noreferrer" target="_blank">📍Google Maps</a>
+<a class="link-web" href="https://skidtunnel.se/" rel="noopener noreferrer" target="_blank">🌐 Site Internet</a>
+</div>
+</div>
+<div class="card">
+<div class="card-icon">🔥</div>
+<h3>Pique-nique et grillades</h3>
+<p>Partout le long des lacs et des ruisseaux, vous trouverez des foyers avec un banc et souvent même du bois. Ajoutez quelques saucisses et votre déjeuner est prêt.</p>
+<div class="pills"><span class="pill">À partir d'env. 5 minutes</span></div>
+<div class="card-links">
+<a href="https://www.google.com/maps/search/?api=1&amp;query=Rastplats%20grillplats%20Torsby%20Sweden" rel="noopener noreferrer" target="_blank">📍 Foyers à proximité</a>
+</div>
+</div>
+<div class="card">
+<div class="card-icon">🏍️</div>
+<h3>Safari en quad</h3>
+<p>Partez en quad dans la forêt, sur des sentiers boueux et des collines. Cool, riant et à seulement 20 minutes en voiture de la maison.</p>
+<div class="pills"><span class="pill">Env. 20 minutes</span></div>
+<div class="card-links">
+<a href="https://www.google.com/maps/search/?api=1&amp;query=Quad%20Safari%20Sweden%20S%C3%B6dra%20Finnskoga%20Sweden" rel="noopener noreferrer" target="_blank">📍Google Maps</a>
+<a class="link-web" href="https://www.sqsafari.com/" rel="noopener noreferrer" target="_blank">🌐 Site Internet</a>
+</div>
+</div></div>
+</div>
+</section>
+<section class="section section-alt">
+<div class="container">
+<div class="section-header">
+<span class="eyebrow">Culture et histoire</span>
+<h2>Musées en plein air, bunkers et vieilles églises</h2>
+<p>L'histoire des Finlandais des forêts et de la région frontalière se retrouve partout.</p>
+</div>
+<div class="cards-3">
+<div class="card">
+<div class="card-icon">🛖</div>
+<h3>Le Rökstuga, à 4 minutes !</h3>
+<p>À seulement 4 minutes de la maison se trouve une véritable cabane fumeurs historique Finnskogen. Pas de trou de fumée dans le toit, mais une belle image de la façon dont vivaient ici les Finlandais des forêts. Il suffit d'entrer et vous comprendrez immédiatement d'où vient le nom Finnskogen.</p>
+<div class="pills"><span class="pill">Env. 4 minutes</span></div>
+<div class="card-links">
+<a href="https://www.google.com/maps/search/?api=1&amp;query=R%C3%B6kstuga%20Finnskogen%20Torsby%20Sweden" rel="noopener noreferrer" target="_blank">📍Google Maps</a>
+</div>
+</div>
+<div class="card">
+<div class="card-icon">🏚️</div>
+<h3>Svullrya et le musée norvégien de Skogfinsk</h3>
+<p>Juste de l'autre côté de la frontière norvégienne se trouve le charmant village de Svullrya, avec au milieu le musée en plein air du norvégien Finnskogen. Vous vous promenez entre les fumoirs et les vieilles fermes et écoutez de belles histoires sur la façon dont vivaient les Finlandais des forêts. Puis un gâteau en terrasse, et si l'envie vous prend de rejouer sur le parcours de disc golf gratuit : les Frisbees sont juste dans une boîte aux lettres. Facile à combiner avec le parc d'escalade du Flisa ou du Finnskogtoppen SPA.</p>
+<div class="pills"><span class="pill">Env. 35 minutes</span><span class="pill">Juste de l'autre côté de la frontière</span></div>
+<div class="card-links">
+<a href="https://www.google.com/maps/search/?api=1&amp;query=Norsk%20Skogfinsk%20Museum%20Svullrya%20Norway" rel="noopener noreferrer" target="_blank">📍Google Maps</a>
+<a class="link-web" href="https://skogfinskmuseum.no/" rel="noopener noreferrer" target="_blank">🌐 Site Internet</a>
+</div>
+</div>
+<div class="card">
+<div class="card-icon">🏡</div>
+<h3>Musée Kollsberg et Utmarks</h3>
+<p><em>Hembygdsgården Kollsberg</em> est un petit musée en plein air, il <em>Musée Utmarks</em> à Ransby raconte le travail dans la forêt et dans les champs dans le passé.</p>
+<div class="pills"><span class="pill">Env. 45 minutes</span></div>
+<div class="card-links">
+<a href="https://www.google.com/maps/search/?api=1&amp;query=Hembygdsg%C3%A5rden%20Kollsberg%20Torsby%20Sweden" rel="noopener noreferrer" target="_blank">📍Kollsberg</a>
+<a class="link-web" href="https://www.visitvarmland.com/torsby/en/culture-history/houses-cultural-environments/hembygdsgarden-kollsberg-torsby" rel="noopener noreferrer" target="_blank">🌐Informations</a>
+<a href="https://www.google.com/maps/search/?api=1&amp;query=Utmarksmuseet%20Ransby%20Sweden" rel="noopener noreferrer" target="_blank">📍Musée Utmarks</a>
+<a class="link-web" href="https://www.visitvarmland.com/torsby/en/culture-history/art/the-utmarksmuseum-in-ransby" rel="noopener noreferrer" target="_blank">🌐Informations</a>
+</div>
+</div>
+<div class="card">
+<div class="card-icon">⚙️</div>
+<h3>Röjdåfors Kvarn et Ransbysätern</h3>
+<p>Un ancien moulin à eau et un aumônier d'été avec des maisons en bois. Petit, calme et très atmosphérique.</p>
+<div class="pills"><span class="pill">Env. 25 à 50 minutes</span><span class="pill">Bonne collation</span></div>
+<div class="card-links">
+<a href="https://www.google.com/maps/search/?api=1&amp;query=R%C3%B6jd%C3%A5fors%20Kvarn%20Torsby%20Sweden" rel="noopener noreferrer" target="_blank">📍Röjdåfors Kvarn</a>
+<a href="https://www.google.com/maps/search/?api=1&amp;query=Ransbys%C3%A4tern%20Torsby%20Sweden" rel="noopener noreferrer" target="_blank">📍Ransbysätern</a>
+</div>
+</div>
+<div class="card">
+<div class="card-icon">🪖</div>
+<h3>Bunkers dans la montagne</h3>
+<p>Abeille <em>Skans 174 Kroksjön</em> vous entrez dans un véritable bunker dans la montagne, construit pour garder la frontière. Il appartient à toute une ligne de bunkers défensifs le long de la frontière (comme <em>Chance 173</em> et <em>176</em>) que vous pouvez tous rechercher. Super amusant à retrouver avec le géocaching !</p>
+<div class="pills"><span class="pill">Env. 20 à 40 minutes</span><span class="pill">Apportez une lampe de poche</span><span class="pill">Géocachette</span></div>
+<div class="card-links">
+<a href="https://www.google.com/maps/search/?api=1&amp;query=Skans%20174%20Kroksj%C3%B6n%20V%C3%A4rmland%20Sweden" rel="noopener noreferrer" target="_blank">📍Google Maps</a>
+</div>
+</div>
+<div class="card">
+<div class="card-icon">⛪</div>
+<h3>Vieilles églises en bois</h3>
+<p><em>Ekshärads Kyrka</em>, <em>Nyskoga kyrka</em> et <em>Sodra Finnskoga kyrka</em>: magnifiquement situé, et souvent juste ouvert pour jeter un coup d'œil à l'intérieur.</p>
+<div class="pills"><span class="pill">Env. 15 mn à 1h15</span><span class="pill">Prenez-le en déplacement</span></div>
+<div class="card-links">
+<a href="https://www.google.com/maps/search/?api=1&amp;query=Eksh%C3%A4rads%20kyrka%20Sweden" rel="noopener noreferrer" target="_blank">📍 Ekshärad</a>
+<a href="https://www.google.com/maps/search/?api=1&amp;query=S%C3%B6dra%20Finnskoga%20kyrka%20Bograngen%20Sweden" rel="noopener noreferrer" target="_blank">📍 Södra Finnskoga</a>
+</div>
+</div>
+</div>
+</div>
+</section>
+<section class="section">
+<div class="container">
+<div class="section-header">
+<span class="eyebrow">Villages et gastronomie</span>
+<h2>Fika, loppis et bonne bouffe</h2>
+<p>Parce qu'une journée sans gâteau (ou sans bon burger) ne compte pas.</p>
+</div>
+<div class="cards-3">
+<div class="card">
+<div class="card-icon">🍫</div>
+<h3>Chocolaterie à Sysslebäck</h3>
+<p>Abeille <em>Chocolats naturels</em> ils fabriquent du chocolat et des bonbons faits à la main. Il y a aussi des glaces, une terrasse et un loppis à l'étage. Fortement recommandé en saison. Facile à combiner avec du shopping chez Stora Coop Sysslebäck ou un plongeon dans Sysslebäcksbadet.</p>
+<div class="pills"><span class="pill">Env. 30 minutes</span></div>
+<div class="card-links">
+<a href="https://www.google.com/maps/search/?api=1&amp;query=Naturpralinen%20Syssleb%C3%A4ck%20Sweden" rel="noopener noreferrer" target="_blank">📍Google Maps</a>
+<a class="link-web" href="https://naturpralinen.se/" rel="noopener noreferrer" target="_blank">🌐 Site Internet</a>
+</div>
+</div>
+<div class="card">
+<div class="card-icon">🍔</div>
+<h3>Diner 45 le long de l'E45</h3>
+<p>Un peu plus loin sur la E45 vers Sunne <em>Diner 45</em>: diner complètement américain des années 1950, avec burgers, milkshakes et chrome. Super amusant à combiner avec une journée au Sunne ou au Sunne Sommarland.</p>
+<div class="pills"><span class="pill">Env. 1 heure</span><span class="pill">Le long de la E45</span></div>
+<div class="card-links">
+<a href="https://www.google.com/maps/search/?api=1&amp;query=Diner%2045%20St%C3%B6pafors%20Sunne%20Sweden" rel="noopener noreferrer" target="_blank">📍Google Maps</a>
+<a class="link-web" href="https://diner45.com/" rel="noopener noreferrer" target="_blank">🌐 Site Internet</a>
+</div>
+</div>
+<div class="card">
+<div class="card-icon">🍕</div>
+<h3>Manger au restaurant ou acheter quelque chose</h3>
+<p>Vous n'avez pas envie de cuisiner ? Prenez une pizza <em>Pizzeria Sysslebäcks</em> ou dans Torsby, allez à <em>Sibylle</em> — un véritable fast-food suédois. Soyez plus loin <em>Zolboos Sushi &amp; Poke Bowl</em> et <em>Yakoyak / Sunny's Place</em> adresses permanentes.</p>
+<div class="pills"><span class="pill">Env. 30 / 45 minutes</span><span class="pill">Soirée paresseuse</span></div>
+<div class="card-links">
+<a href="https://www.google.com/maps/search/?api=1&amp;query=Syssleb%C3%A4cks%20Pizzeria%20Syssleb%C3%A4ck%20Sweden" rel="noopener noreferrer" target="_blank">📍Pizzeria</a>
+<a class="link-web" href="https://www.sysslebackpizzeria.se/" rel="noopener noreferrer" target="_blank">🌐Menu</a>
+<a href="https://www.google.com/maps/search/?api=1&amp;query=Sibylla%20Tingshusgatan%204%20Torsby%20Sweden" rel="noopener noreferrer" target="_blank">📍Sibylle See More</a>
+<a class="link-web" href="https://www.sibylla.se/" rel="noopener noreferrer" target="_blank">🌐Sibylle See More</a>
+<a href="https://www.google.com/maps/search/?api=1&amp;query=Zolboos%20Sushi%20Torsby%20Sweden" rel="noopener noreferrer" target="_blank">📍 Sushis</a>
+</div>
+</div>
+<div class="card">
+<div class="card-icon">☕</div>
+<h3>Fika en Torsby</h3>
+<p>Abeille <em>Konditorite de Vienne</em> mangez votre vrai kanelbullar suédois et votre gâteau. Ajoutez du café et le tour est joué. Facile à combiner avec le Torsbybadet ou le Skid Tunnel.</p>
+<div class="pills"><span class="pill">Env. 45 minutes</span></div>
+<div class="card-links">
+<a href="https://www.google.com/maps/search/?api=1&amp;query=Wienerkonditoriet%20Torsby%20Sweden" rel="noopener noreferrer" target="_blank">📍Google Maps</a>
+</div>
+</div>
+<div class="card">
+<div class="card-icon">🥩</div>
+<h3>Viande de ferme de Bekkola</h3>
+<p>Abeille <em>Bekkola</em>, une ferme biologique, vous pouvez obtenir de la belle viande pour le brasero. Délicieusement local et ça vaut vraiment le coup.</p>
+<div class="pills"><span class="pill">Env. 30 à 50 minutes</span><span class="pill">A emporter</span></div>
+<div class="card-links">
+<a href="https://www.google.com/maps/search/?api=1&amp;query=Bekkola%20g%C3%A5rd%20Torsby%20Sweden" rel="noopener noreferrer" target="_blank">📍Google Maps</a>
+</div>
+</div>
+<div class="card">
+<div class="card-icon">🏙️</div>
+<h3>Kongsfinger</h3>
+<p>Ville norvégienne chaleureuse au bord de la rivière, avec boutiques, restaurants et ancienne forteresse. Merveilleux par beau temps et une escale parfaite sur la route vers ou depuis l'aéroport d'Oslo Gardermoen.</p>
+<div class="pills"><span class="pill">Env. 1h15</span><span class="pill">Sur la route vers l’aéroport d’Oslo</span></div>
+<div class="card-links">
+<a href="https://www.google.com/maps/search/?api=1&amp;query=Kongsvinger%20Norway" rel="noopener noreferrer" target="_blank">📍Google Maps</a>
+</div>
+</div>
+<div class="card">
+<div class="card-icon">🏙️</div>
+<h3>Oslo – la plus belle ville du Nord</h3>
+<p>C'est à notre avis la plus belle ville du Nord — et pour être honnête : elle vaut effectivement un city trip de quelques jours. Promenez-vous le long du fjord et de l'opéra, visitez un musée ou une terrasse et combinez-le facilement avec votre voyage aller ou retour (via l'aéroport d'Oslo ou en voiture via Kongsvinger).</p>
+<div class="pills"><span class="pill">Env. 2h30</span><span class="pill">City trip de quelques jours</span></div>
+<div class="card-links">
+<a href="https://www.google.com/maps/search/?api=1&amp;query=Oslo%20Norway" rel="noopener noreferrer" target="_blank">📍Google Maps</a>
+</div>
+</div>
+<div class="card">
+<div class="card-icon">🧺</div>
+<h3>Loppis et seconde main</h3>
+<p>La Suède est le pays des Loppis. <em>Östregårds antique &amp; loppmarknad</em> est énorme (uniquement le dimanche !). En outre: <em>Fensbols Folkets Hus</em>, <em>Lilla Stationsboden</em> et <em>Röda Corset d'occasion</em>.</p>
+<div class="pills"><span class="pill">Env. 20 minutes à 1 heure</span><span class="pill">Chasse au trésor</span></div>
+<div class="card-links">
+<a href="https://www.google.com/maps/search/?api=1&amp;query=Fensbols%20Folkets%20Hus%20Torsby%20Sweden" rel="noopener noreferrer" target="_blank">📍Fensbol</a>
+<a href="https://www.google.com/maps/search/?api=1&amp;query=R%C3%B6da%20Korset%20Second%20Hand%20Torsby%20Sweden" rel="noopener noreferrer" target="_blank">📍Corset Röda</a>
+</div>
+</div>
+<div class="card">
+<div class="card-icon">🍬</div>
+<h3>Langflons Shopping</h3>
+<p>Centre commercial couvert juste à la frontière, avec un magasin de sport et un gigantesque magasin de bonbons. Vous êtes prévenu. Sur la route vers Sälen et Fulufjället.</p>
+<div class="pills"><span class="pill">Env. 1h15</span></div>
+<div class="card-links">
+<a href="https://www.google.com/maps/search/?api=1&amp;query=L%C3%A5ngflon%20Shoppingcenter%20H%C3%B6ljes%20Sweden" rel="noopener noreferrer" target="_blank">📍Google Maps</a>
+<a class="link-web" href="https://langflonshoppingcenter.se/" rel="noopener noreferrer" target="_blank">🌐 Site Internet</a>
+</div>
+</div>
+</div>
+</div>
+</section>
+<section class="section section-alt">
+<div class="container">
+<div class="section-header">
+<span class="eyebrow">Hiver</span>
+<h2>Plaisir de la neige</h2>
+<p>Quand tout est blanc, ça devient vraiment amusant.</p>
+</div>
+<div class="cards-3">
+<div class="card">
+<div class="card-icon">🎿</div>
+<h3>Ski et snowboard</h3>
+<p>Les skieurs et snowboarders peuvent se faire plaisir : <em>Branäs</em>, <em>Hovfjället</em> et <em>Langberget</em> sont faciles à faire, avec des pistes, des parcs et de belles descentes. Envie de quelque chose de grand ? Alors c'est <em>SkiStar Lindfalls</em> une belle excursion d'une journée à Sälen.</p>
+<div class="pills"><span class="pill">Env. 45 minutes à 2 heures</span></div>
+<div class="card-links">
+<a href="https://www.google.com/maps/search/?api=1&amp;query=Bran%C3%A4s%20skidanl%C3%A4ggning%20Sweden" rel="noopener noreferrer" target="_blank">📍 Branäs</a>
+<a class="link-web" href="https://www.branas.se/" rel="noopener noreferrer" target="_blank">🌐 Branäs</a>
+<a class="link-web" href="https://hovfjallet.se/" rel="noopener noreferrer" target="_blank">🌐Hovfjället</a>
+<a class="link-web" href="https://langberget.se/" rel="noopener noreferrer" target="_blank">🌐 Longue Montagne</a>
+<a class="link-web" href="https://www.skistar.com/en/ski-destinations/salen/" rel="noopener noreferrer" target="_blank">🌐 Vente</a>
+</div>
+</div>
+<div class="card">
+<div class="card-icon">🐕</div>
+<h3>Visites de Husky (Hundspann)</h3>
+<p>Avec un traîneau derrière une équipe de chiens enthousiastes à travers la neige. Abeille <em>Chien</em> (même avant le Branäs), vous partez dans la forêt enneigée avec votre propre équipe : silencieux, rapide et vraiment inoubliable. Facile à combiner avec un après-midi de ski en Branäs.</p>
+<div class="pills"><span class="pill">Env. 25 minutes</span><span class="pill">Faire une réservation</span></div>
+<div class="card-links">
+<a href="https://www.google.com/maps/search/?api=1&amp;query=Hundspann%20Bran%C3%A4s%20Sweden" rel="noopener noreferrer" target="_blank">📍Hundspann</a>
+<a class="link-web" href="https://hundspannbranas.se/english-new" rel="noopener noreferrer" target="_blank">🌐 Site Internet</a>
+</div>
+</div>
+<div class="card">
+<div class="card-icon">⛷️</div>
+<h3>Ski de fond au Mattila</h3>
+<p>Beaux sentiers bien entretenus en forêt. Idéal aussi si vous l'essayez pour la première fois. Chargez votre voiture sur les poteaux de 11 kW en cours de route.</p>
+<div class="pills"><span class="pill">Env. 20 minutes</span></div>
+<div class="card-links">
+<a href="https://www.google.com/maps/search/?api=1&amp;query=Mattila%20%C3%96stmark%20Torsby%20Sweden" rel="noopener noreferrer" target="_blank">📍Google Maps</a>
+<a class="link-web" href="https://mattila.se/" rel="noopener noreferrer" target="_blank">🌐 Site Internet</a>
+</div>
+</div>
+<div class="card">
+<div class="card-icon">🛷</div>
+<h3>Motoneige et équitation sur glace</h3>
+<p><strong>Motoneige:</strong> abeille <em>Atelier automobile Värmland</em> vous pouvez louer une motoneige. Attention : il s'agit uniquement de location, vous voyagez donc à votre guise (et à vos risques et périls). <strong>Conduite sur glace :</strong> abeille <em>Anttila</em> vous conduisez une voiture sur la glace, dans le cadre d'un parcours encadré. Consultez leur site Web pour les dates et les détails.</p>
+<div class="pills"><span class="pill">Env. 30 à 50 minutes</span><span class="pill">Seulement en hiver</span></div>
+<div class="card-links">
+<a href="https://www.google.com/maps/search/?api=1&amp;query=Motorshopen%20V%C3%A4rmland%20Torsby%20Sweden" rel="noopener noreferrer" target="_blank">📍 Achats moto</a>
+<a href="https://www.google.com/maps/search/?api=1&amp;query=Anttila%20Finnskogen%20Sweden" rel="noopener noreferrer" target="_blank">📍Attila</a>
+</div>
+</div>
+</div>
+</div>
+</section>
+<section class="section">
+<div class="container">
+<div class="section-header">
+<span class="eyebrow">Rien pendant un moment</span>
+<h2>Relaxant et agréable par tous les temps</h2>
+<p>Bien aussi : une journée sans rien faire du tout.</p>
+</div>
+<div class="cards-3">
+<div class="card">
+<div class="card-icon">💆</div>
+<h3>Massages à domicile</h3>
+<p><em>Finnskogen Santé (Jeanette Kühner)</em> vient juste à la maison. Assurez-vous de réserver à l'avance.</p>
+<div class="pills"><span class="pill">Juste à la maison</span><span class="pill">Sur rendez-vous</span></div>
+<div class="card-links">
+<a href="https://www.google.com/maps/search/?api=1&amp;query=Finnskogen%20Healthcare%20Jeanette%20K%C3%BChner%20Syssleb%C3%A4ck%20Sweden" rel="noopener noreferrer" target="_blank">📍Google Maps</a>
+</div>
+</div>
+<div class="card">
+<div class="card-icon">🧖</div>
+<h3>Finnskogtoppen SPA</h3>
+<p>Hôtel spa et bien-être juste de l'autre côté de la frontière en Norvège. Merveilleux après une journée dans le froid. Agréable à combiner avec Svullrya et le musée norvégien de Skogfinsk.</p>
+<div class="pills"><span class="pill">Env. 50 minutes</span></div>
+<div class="card-links">
+<a href="https://www.google.com/maps/search/?api=1&amp;query=Finnskogtoppen%20SPA%20Velta%20Grue%20Norway" rel="noopener noreferrer" target="_blank">📍Google Maps</a>
+<a class="link-web" href="https://finnskogtoppen.no/" rel="noopener noreferrer" target="_blank">🌐 Site Internet</a>
+</div>
+</div>
+<div class="card">
+<div class="card-icon">🏊</div>
+<h3>Deux piscines avec sauna</h3>
+<p>Tous deux dans la commune de Torsby, mais pas l'un à côté de l'autre. <em>Sysslebäcksbadet</em> Le Sysslebäck est un peu plus petit, mais propre et agréable, avec sauna. <em>Torsbybadet</em> Le Torsby vient d'être entièrement rénové : plus grand, avec un bassin de 25 mètres, des bassins ludiques, un toboggan rapide et un sauna. Agréable par tous les temps et merveilleux pour se réchauffer dans le sauna après une journée dehors. Le Torsbybadet peut facilement être combiné avec du fika chez Wienerkonditoriet, le Sysslebäcksbadet avec une glace chez Naturpralinen.</p>
+<div class="pills"><span class="pill">Env. 30 / 45 minutes</span><span class="pill">Incl. sauna</span><span class="pill">Agréable par tous les temps</span></div>
+<div class="card-links">
+<a href="https://www.google.com/maps/search/?api=1&amp;query=Syssleb%C3%A4cksbadet%20Syssleb%C3%A4ck%20Sweden" rel="noopener noreferrer" target="_blank">📍 Sysslebäck</a>
+<a class="link-web" href="https://torsby.se/upplevagora/idrottmotionochfriluftsliv/simhallarbadhus/sysslebacksbadet.4.108f9ad3156b3ea512042593.html" rel="noopener noreferrer" target="_blank">🌐Informations</a>
+<a href="https://www.google.com/maps/search/?api=1&amp;query=TorsbyBadet%20Torsby%20Sweden" rel="noopener noreferrer" target="_blank">📍 Torsby</a>
+<a class="link-web" href="https://torsby.se/upplevagora/idrottmotionochfriluftsliv/simhallarbadhus/torsbybadet.4.108f9ad3156b3ea51204259d.html" rel="noopener noreferrer" target="_blank">🌐Informations</a>
+</div>
+</div>
+<div class="card">
+<div class="card-icon">🎳</div>
+<h3>Bowling, cinéma et musique</h3>
+<p>Quilles à <em>Sunne Krog &amp; Bowling</em> ou <em>Salle de quilles Hagfors</em>. Film à <em>Bio Nordvärmland</em> (également en anglais) ou <em>Biographe Stjärnan</em>, et de la musique live dans le <em>Uddeholmsladan</em>.</p>
+<div class="pills"><span class="pill">Env. 30 mn–1h15</span><span class="pill">Soirée</span></div>
+<div class="card-links">
+<a href="https://www.google.com/maps/search/?api=1&amp;query=Sunne%20Krog%20Bowling%20Sunne%20Sweden" rel="noopener noreferrer" target="_blank">📍Billard</a>
+<a class="link-web" href="https://www.sunnebowling.se/" rel="noopener noreferrer" target="_blank">🌐 Quilles Sunne</a>
+<a href="https://www.google.com/maps/search/?api=1&amp;query=Bio%20Nordv%C3%A4rmland%20Syssleb%C3%A4ck%20Sweden" rel="noopener noreferrer" target="_blank">📍Cinéma</a>
+<a class="link-web" href="https://www.varmland.bio/bio-nordvarmland/" rel="noopener noreferrer" target="_blank">🌐Biographie</a>
+</div>
+</div>
+</div>
+</div>
+</section>
+<section class="section section-alt">
+<div class="container">
+<div class="section-header">
+<span class="eyebrow">Pratique</span>
+<h2>Pratiquement à proximité</h2>
+<p>Pas passionnant, mais bon à savoir.</p>
+</div>
+<div class="cards-3">
+<div class="card">
+<div class="card-icon">🛒</div>
+<h3>Épiceries</h3>
+<p>Pour un message rapide, rendez-vous sur <em>ICA Nära Bograngen</em>. Vous effectuez des achats supplémentaires <em>Stora Coop Sysslebäck</em>, ou à <em>Stora Coop</em> et <em>Supermarché ICA Toria</em> dans Torsby.</p>
+<div class="pills"><span class="pill">Env. 20 / 30 / 45 minutes</span></div>
+<div class="card-links">
+<a href="https://www.google.com/maps/search/?api=1&amp;query=ICA%20N%C3%A4ra%20Bograngen%20Sweden" rel="noopener noreferrer" target="_blank">📍ICA Bograngen</a>
+<a href="https://www.google.com/maps/search/?api=1&amp;query=Stora%20Coop%20Torsby%20Sweden" rel="noopener noreferrer" target="_blank">📍 Stora Coop Torsby</a>
+<a href="https://www.google.com/maps/search/?api=1&amp;query=Stora%20Coop%20Syssleb%C3%A4ck%20Sweden" rel="noopener noreferrer" target="_blank">📍 Stora Coop Sysslebäck</a>
+</div>
+</div>
+<div class="card">
+<div class="card-icon">⚡</div>
+<h3>Recharge électrique</h3>
+<p>Chargeurs rapides inclus <em>Stora Coop Sysslebäck</em>, le <em>Tesla Supercharger</em> à Stora Coop dans Torsby, <em>Recharger</em>chargeurs dans la région et trois poteaux de 11 kW sur les sentiers Mattila. Chargement et achats en une seule fois, de manière simple et agréable.</p>
+<div class="pills"><span class="pill">Env. 30 / 45 minutes</span></div>
+<div class="card-links">
+<a href="https://www.google.com/maps/search/?api=1&amp;query=Tesla%20Supercharger%20Torsby%20Sweden" rel="noopener noreferrer" target="_blank">📍Superchargeur Torsby</a>
+<a href="https://www.google.com/maps/search/?api=1&amp;query=Mattila%20Torsby%20Sweden" rel="noopener noreferrer" target="_blank">📍 Mattila</a>
+</div>
+</div>
+<div class="card">
+<div class="card-icon">🏥</div>
+<h3>Argent et médecin</h3>
+<p>Un guichet automatique se trouve au Sysslebäck. Pour des questions médicales, vous pouvez contacter : <em>Centrale électrique Likenäs</em>.</p>
+<div class="pills"><span class="pill">Env. 30 à 35 minutes</span><span class="pill">Bon à savoir</span></div>
+<div class="card-links">
+<a href="https://www.google.com/maps/search/?api=1&amp;query=Syssleb%C3%A4ck%20Sweden" rel="noopener noreferrer" target="_blank">📍 Sysslebäck</a>
+<a href="https://www.google.com/maps/search/?api=1&amp;query=V%C3%A5rdcentralen%20Liken%C3%A4s%20Sweden" rel="noopener noreferrer" target="_blank">📍Vardcentralen Likenäs</a>
+</div>
+</div>
+<div class="card">
+<div class="card-icon">✈️</div>
+<h3>Aéroport Torsby</h3>
+<p><em>Platines anti-mouches Torsby</em> propose des vols quotidiens vers Stockholm. Étonnamment abordable, et dans un si petit avion à hélices, le vol en lui-même est une expérience. Facile à combiner avec les achats ou la recharge au Stora Coop Torsby.</p>
+<div class="pills"><span class="pill">Env. 45 minutes</span><span class="pill">Tous les jours à Stockholm</span></div>
+<div class="card-links">
+<a href="https://www.google.com/maps/search/?api=1&amp;query=Torsby%20Flygplats%20Sweden" rel="noopener noreferrer" target="_blank">📍Google Maps</a>
+<a class="link-web" href="https://torsbyflygplats.se/" rel="noopener noreferrer" target="_blank">🌐 Site Internet</a>
+</div>
+</div>
+</div>
+<div class="btn-row center mt-3">
+<a class="btn btn-primary" href="natuur-finnskogen.html">En savoir plus sur le Finnskogen</a>
+<a class="btn btn-accent" href="contact.html">Demandez-nous des conseils</a>
+</div>
+</div>
+</section>
+<footer class="footer">
+<div class="footer-grid">
+<div>
+<h4>Solbacken Retrosort</h4>
+<p>Maison de vacances rétro des années 1950 avec luxe au cœur de Finnskogen, Värmland, Suède, à deux pas de la frontière norvégienne.</p>
+<p class="mt-1">Accueilli avec hospitalité par <strong>Ric &amp; Tessel</strong>.</p>
+</div>
+<div>
+<h4>Découvrir</h4>
+<ul>
+<li><a href="het-huisje.html">La maison et l'aménagement</a></li>
+<li><a href="seizoenen.html">Les quatre saisons</a></li>
+<li><a href="natuur-finnskogen.html">Nature, Finnskogen et Finnskogsleden</a></li>
+<li><a href="gravel.html">Itinéraires de gravier dans Finnskogen</a></li>
+<li><a href="retraite-avontuur.html">Retraite, travail à distance et Eriba Puck</a></li>
+<li><a href="prijzen.html">Tarifs et conditions</a></li>
+<li><a href="wie-zijn-wij.html">Qui sommes-nous</a></li>
+<li><a href="omgeving-uitstapjes.html">Excursions d'une journée et conseils dans la région</a></li>
+</ul>
+</div>
+<div>
+<h4>Site contact &amp; sœur</h4>
+<ul>
+<li>E-mail: <a href="mailto:solbackenretrosort@icloud.com">solbackenretrosort@icloud.com</a></li>
+<li>WhatsApp : <a href="https://wa.me/31655686561" rel="noopener noreferrer" target="_blank">06 55686561</a></li>
+<li class="mt-1"><a href="https://nordicmicroadventures.github.io/" rel="noopener noreferrer" target="_blank">Nordic Micro Adventures →</a></li>
+<li><a href="https://nordicmicroadventures.github.io/routes.html" rel="noopener noreferrer" target="_blank">Routes d'inspiration à travers la Scandinavie →</a></li>
+</ul>
+</div>
+</div>
+<div class="footer-bottom">
+<div>© Solbacken Retrosort · Finnskogen, Värmland, Suède</div>
+<div>Maison de vacances de luxe des années 1950 · Toutes les quatre saisons</div>
+</div>
+</footer>
+<script src="../js/main.js"></script>
+<script crossorigin="" src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+<script>
+    (function () {
+      if (typeof L === "undefined") return;
+
+      var categories = {
+        natuur:    { label: "Nature",         color: "#2d6a4f" },
+        actief:    { label: "Actif",         color: "#c87a4b" },
+        cultuur:   { label: "Culture",        color: "#7f5539" },
+        eten:      { label: "Restauration & fika",    color: "#d49a1a" },
+        winter:    { label: "Hiver",         color: "#2b7a9b" },
+        wellness:  { label: "D\u00e9tente",     color: "#7c5295" },
+        praktisch: { label: "Pratique",      color: "#4a5568" }
+      };
+
+      var spots = [
+        // Natuur
+        { name: "Waterval Brattfallet", cat: "natuur", lat: 60.29370, lon: 13.46904, tip: "Une des plus belles cascades du Värmland avec de belles balades.", gm: "Brattfallet Hagfors Sweden" },
+        { name: "Fämtfallet & hangbrug", cat: "natuur", lat: 60.52721, lon: 13.14044, tip: "Cascade fraîche et pont suspendu bancal le long du Fämtleden.", gm: "Fämtfallet Torsby Sweden" },
+        { name: "Granberget (Höljes)", cat: "natuur", lat: 60.90175, lon: 12.59608, tip: "Tour d'observation avec vue panoramique sur les forêts sans fin.", gm: "Granberget Höljes Sweden" },
+        { name: "Värmlands Moose Park", cat: "natuur", lat: 60.10987, lon: 13.44834, tip: "Certainement repérer l'orignal - super avec les enfants.", gm: "Värmlands Moose Park Ekshärad Sweden", web: "https://moose-world.se/" },
+        { name: "Fulufjället (Njupeskär)", cat: "natuur", lat: 61.63398, lon: 12.68421, tip: "Parc national avec la plus haute cascade de Suède (excursion d'une journée).", gm: "Fulufjället National Park Njupeskär Sweden", web: "https://www.sverigesnationalparker.se/en/parks/fulufjallet-national-park/" },
+
+        // Actief
+        { name: "Sunne Sommarland", cat: "actief", lat: 59.82420, lon: 13.13980, tip: "Grand parc aquatique d'été en Sunne — joliment combiné avec le Diner 45.", gm: "Sunne Sommarland Sunne Sweden", web: "https://www.sunnesommarland.se/" },
+        { name: "Quad Safari", cat: "actief", lat: 60.67920, lon: 12.63906, tip: "Partez en quad dans la forêt, à environ 20 minutes de route.", gm: "Quad Safari Sweden Södra Finnskoga Sweden", web: "https://www.sqsafari.com/" },
+        { name: "Klimpark bij Flisa", cat: "actief", lat: 60.66139, lon: 12.21208, tip: "De l'action supplémentaire à la cime des arbres, juste de l'autre côté de la frontière norvégienne.", gm: "Finnskogen Klatrepark Flisa Norway" },
+        { name: "Sysslebäcksbadet", cat: "wellness", lat: 60.73043, lon: 12.87117, tip: "Piscine intérieure plus petite, propre et agréable avec sauna.", gm: "Sysslebäcksbadet Sysslebäck Sweden", web: "https://torsby.se/upplevagora/idrottmotionochfriluftsliv/simhallarbadhus/sysslebacksbadet.4.108f9ad3156b3ea512042593.html" },
+        { name: "Torsbybadet", cat: "wellness", lat: 60.14116, lon: 13.00367, tip: "Tout juste rénové : bassin de 25 mètres, bassins ludiques, toboggan rapide et sauna.", gm: "TorsbyBadet Torsby Sweden", web: "https://torsby.se/upplevagora/idrottmotionochfriluftsliv/simhallarbadhus/torsbybadet.4.108f9ad3156b3ea51204259d.html" },
+        { name: "Our Little Farm (Paardrijden)", cat: "actief", lat: 60.16964, lon: 13.50586, tip: "Équitation de style occidental à travers les bois au Ekshärad.", gm: "Our Little Farm Ekshärad Sweden", web: "https://www.ourlittlefarm.se/" },
+        { name: "Klarälven kanoën & vlotten", cat: "actief", lat: 60.61489, lon: 13.04004, tip: "Louez un canoë ou construisez votre propre radeau en rondins sur le Klarälven.", gm: "Klarälven kanot Likenäs Sweden", web: "https://www.vildmark.se/en/" },
+        { name: "Torsby Skidtunnel", cat: "actief", lat: 60.14802, lon: 12.99319, tip: "Ski de fond en salle, également en été, avec itinéraires VTT extérieurs.", gm: "Torsby Skidtunnel Torsby Sweden", web: "https://skidtunnel.se/" },
+
+        // Cultuur
+        { name: "Norsk Skogfinsk Museum (Svullrya)", cat: "cultuur", lat: 60.41659, lon: 12.39660, tip: "Musée en plein air sur les Finlandais des forêts, terrasse et disc golf gratuit.", gm: "Norsk Skogfinsk Museum Svullrya Norway", web: "https://skogfinskmuseum.no/" },
+        { name: "Hembygdsgården Kollsberg", cat: "cultuur", lat: 60.13218, lon: 13.02112, tip: "Petit musée en plein air atmosphérique au Torsby.", gm: "Hembygdsgården Kollsberg Torsby Sweden", web: "https://www.visitvarmland.com/torsby/en/culture-history/houses-cultural-environments/hembygdsgarden-kollsberg-torsby" },
+        { name: "Utmarksmuseet (Ransby)", cat: "cultuur", lat: 60.68054, lon: 12.93862, tip: "Musée sur la vie ancienne en forêt et dans les champs.", gm: "Utmarksmuseet Ransby Sweden", web: "https://www.visitvarmland.com/torsby/en/culture-history/art/the-utmarksmuseum-in-ransby" },
+        { name: "Röjdåfors Kvarn", cat: "cultuur", lat: 60.38874, lon: 12.65256, tip: "Ancien moulin à eau dans un endroit calme et photogénique.", gm: "Röjdåfors Kvarn Torsby Sweden" },
+        { name: "Ekshärads kyrka", cat: "cultuur", lat: 60.17257, lon: 13.49766, tip: "Belle église historique en bois, agréable à saisir en cours de route.", gm: "Ekshärads kyrka Sweden" },
+
+        // Eten & fika
+        { name: "Naturpralinen & Sysslebäcks Pizzeria", cat: "eten", lat: 60.73300, lon: 12.87800, tip: "Chocolat et loppis faits à la main chez Naturpralinen et commandez une pizza au Sysslebäck.", gm: "Naturpralinen Sysslebäck Sweden", web: "https://naturpralinen.se/" },
+        { name: "Diner 45 (langs de E45)", cat: "eten", lat: 59.96047, lon: 13.10609, tip: "Véritable dîner américain des années 1950 vers le Sunne — haut de la journée au Sunne.", gm: "Diner 45 Stöpafors Sunne Sweden", web: "https://diner45.com/" },
+        { name: "Sibylla & Wienerkonditoriet Torsby", cat: "eten", lat: 60.13683, lon: 13.00920, tip: "Du vrai fast food suédois chez Sibylla et du kanelbullar au Wienerkonditoriet.", gm: "Sibylla Tingshusgatan 4 Torsby Sweden", web: "https://www.sibylla.se/" },
+        { name: "Kongsvinger", cat: "eten", lat: 60.18991, lon: 12.21604, tip: "Ville norvégienne confortable avec une forteresse, agréable par beau temps et comme escale à l'aéroport d'Oslo.", gm: "Kongsvinger Norway" },
+      { name: "Oslo", cat: "eten", lat: 59.91390, lon: 10.75220, tip: "La plus belle ville du Nord – qui vaut vraiment un city trip de quelques jours !", gm: "Oslo Norway" },
+        { name: "Långflon Shoppingcenter", cat: "eten", lat: 61.04541, lon: 12.59419, tip: "Centre commercial couvert à la frontière avec un immense magasin de bonbons.", gm: "Långflon Shoppingcenter Höljes Sweden", web: "https://langflonshoppingcenter.se/" },
+
+        // Winter
+        { name: "Branäs", cat: "winter", lat: 60.66107, lon: 12.96322, tip: "Domaine skiable prisé et familial à proximité.", gm: "Branäs skidanläggning Sweden", web: "https://www.branas.se/" },
+        { name: "Hovfjället", cat: "winter", lat: 60.29246, lon: 12.96714, tip: "Domaine skiable bien aménagé avec des pistes et de beaux sentiers.", gm: "Hovfjället Torsby Sweden", web: "https://hovfjallet.se/" },
+        { name: "Långberget", cat: "winter", lat: 60.81805, lon: 12.88029, tip: "Connu pour son ski de fond enneigé et ses vues.", gm: "Långberget Sysslebäck Sweden", web: "https://langberget.se/" },
+        { name: "SkiStar Lindvallen (Sälen)", cat: "winter", lat: 61.15428, lon: 13.18650, tip: "Grand domaine skiable, idéal pour une excursion d'une journée en hiver.", gm: "SkiStar Lindvallen Sälen Sweden", web: "https://www.skistar.com/en/ski-destinations/salen/" },
+        { name: "Mattila (langlaufen)", cat: "winter", lat: 60.41625, lon: 12.69595, tip: "Sentiers bien entretenus en forêt, à proximité (et chargeurs 11 kW).", gm: "Mattila Östmark Torsby Sweden", web: "https://mattila.se/" },
+
+        // Ontspannen
+        { name: "Finnskogtoppen SPA", cat: "wellness", lat: 60.41718, lon: 12.15706, tip: "Hôtel spa et bien-être juste de l'autre côté de la frontière norvégienne.", gm: "Finnskogtoppen SPA Velta Grue Norway", web: "https://finnskogtoppen.no/" },
+
+        // Praktisch
+        { name: "ICA Nära Bograngen", cat: "praktisch", lat: 60.70291, lon: 12.59342, tip: "Supermarché de village pratique pour des courses rapides.", gm: "ICA Nära Bograngen Sweden" },
+        { name: "Stora Coop Sysslebäck & snelladers", cat: "praktisch", lat: 60.73150, lon: 12.87050, tip: "Des courses plus volumineuses et une recharge rapide dans le Sysslebäck.", gm: "Stora Coop Sysslebäck Sweden" },
+        { name: "Torsby Flygplats", cat: "praktisch", lat: 60.15760, lon: 12.99130, tip: "Quotidiennement avec un petit avion à hélice vers Stockholm.", gm: "Torsby Flygplats Sweden", web: "https://torsbyflygplats.se/" },
+        { name: "Stora Coop & Tesla Supercharger Torsby", cat: "praktisch", lat: 60.13088, lon: 12.99820, tip: "Grandes courses et recharge rapide dans le Torsby.", gm: "Stora Coop Torsby Sweden" }
+      ];
+
+      var map = L.map("regio-kaart", {
+        center: [60.65, 12.85],
+        zoom: 7.5,
+        zoomSnap: 0.5,
+        minZoom: 7,
+        maxZoom: 15,
+        scrollWheelZoom: false
+      });
+
+      L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png", {
+        attribution: '&copy; <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener noreferrer">OpenStreetMap</a>'
+      }).addTo(map);
+
+      var markerEntries = spots.map(function (s) {
+        var meta = categories[s.cat];
+        var gmUrl = "https://www.google.com/maps/search/?api=1&query=" + encodeURIComponent(s.gm);
+        var webLink = s.web ? '<a href="' + s.web + '" target="_blank" rel="noopener noreferrer">🌐 Site web</a>' : "";
+        var popupHtml =
+          '<span class="popup-cat" style="background:' + meta.color + ';">' + meta.label + '</span>' +
+          '<div class="popup-title">' + s.name + '</div>' +
+          '<p class="popup-tip">' + s.tip + '</p>' +
+          '<div class="popup-links">' +
+            '<a href="' + gmUrl + '" target="_blank" rel="noopener noreferrer">📍 Google Maps</a>' +
+            webLink +
+          '</div>';
+
+        var marker = L.circleMarker([s.lat, s.lon], {
+          radius: 8,
+          fillColor: meta.color,
+          color: "#ffffff",
+          weight: 2.5,
+          opacity: 1,
+          fillOpacity: 0.92
+        }).bindPopup(popupHtml);
+
+        marker.addTo(map);
+        return { cat: s.cat, marker: marker };
+      });
+
+      var buttons = document.querySelectorAll(".map-filter-btn");
+      buttons.forEach(function (btn) {
+        btn.addEventListener("click", function () {
+          var chosen = btn.getAttribute("data-cat");
+          buttons.forEach(function (b) { b.classList.remove("is-active"); });
+          btn.classList.add("is-active");
+          markerEntries.forEach(function (entry) {
+            if (chosen === "alle" || entry.cat === chosen) {
+              if (!map.hasLayer(entry.marker)) entry.marker.addTo(map);
+            } else {
+              if (map.hasLayer(entry.marker)) map.removeLayer(entry.marker);
+            }
+          });
+        });
+      });
+    })();
+  </script>
+<script defer="" src="../js/translate.js"></script>
+<a class="wa-float" href="https://wa.me/31655686561" target="_blank" rel="noopener noreferrer" aria-label="Envoyer un message WhatsApp à Ric &amp; Tessel"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" focusable="false"><path fill="currentColor" d="M17.47 14.38c-.3-.15-1.75-.86-2.02-.96-.27-.1-.47-.15-.67.15-.2.3-.77.96-.94 1.16-.17.2-.35.22-.65.07-.3-.15-1.25-.46-2.38-1.47-.88-.78-1.47-1.75-1.64-2.05-.17-.3-.02-.46.13-.6.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.08-.15-.67-1.61-.92-2.2-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.8.37-.27.3-1.04 1.02-1.04 2.48s1.07 2.88 1.21 3.08c.15.2 2.1 3.2 5.08 4.49.71.31 1.26.49 1.7.63.71.23 1.36.2 1.87.12.57-.09 1.75-.72 2-1.41.25-.7.25-1.29.17-1.41-.07-.13-.27-.2-.57-.35zM12.05 21.5h-.01a9.4 9.4 0 0 1-4.8-1.31l-.34-.2-3.57.94.95-3.48-.22-.36a9.4 9.4 0 0 1-1.44-5.02c0-5.2 4.24-9.43 9.44-9.43 2.52 0 4.89.98 6.67 2.77a9.37 9.37 0 0 1 2.76 6.67c0 5.2-4.24 9.43-9.44 9.43zm8.03-17.46A11.27 11.27 0 0 0 12.05.72C5.79.72.7 5.8.7 12.06c0 2 .52 3.95 1.52 5.67L.6 23.28l5.68-1.49a11.3 11.3 0 0 0 5.77 1.47h.01c6.25 0 11.34-5.08 11.34-11.34 0-3.03-1.18-5.88-3.32-8.02z"/></svg><span class="wa-float-label">WhatsApp</span></a>
+</body>
+</html>
