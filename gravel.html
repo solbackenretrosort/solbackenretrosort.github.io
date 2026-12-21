@@ -576,6 +576,19 @@
       .guest-quotes { grid-template-columns: 1fr; }
       .guest-quotes blockquote:nth-child(n) { transform: none; }
     }
+    .course-tag {
+      font-family: Georgia, serif;
+      font-style: italic;
+      font-size: 0.8rem;
+      letter-spacing: 0.03em;
+      color: var(--terracotta);
+      background: rgba(196, 118, 78, 0.11);
+      border: 1px solid rgba(196, 118, 78, 0.28);
+      border-radius: 999px;
+      padding: 0.22rem 0.68rem;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
   </style>
 </head>
 <body>
@@ -611,7 +624,7 @@
     <div class="container container-narrow text-center">
       <span class="eyebrow">Zelf gereden &amp; uitgezocht</span>
       <h2 class="heading">Hier rijd je nog echt alleen</h2>
-      <p>Finnskogen is voor veel fietsers nog een witte vlek op de kaart, en eerlijk gezegd vinden wij dat wel prima. Je rijdt hier urenlang over stille gravelwegen, door een verrassend bergachtig landschap met klimmen waar je benen best even van mogen voelen. Daarna rol je weer omlaag naar een spiegelglad meer, een open heide of een donker sparrenbos. En onderweg is er altijd ruimte voor een pauze die je niet had gepland: een duik in een bosmeer, een schuilhutje met vuurplaats of een picknicktafel met uitzicht. Dat soort plekken kom je hier gewoon tegen.</p>
+      <p>Finnskogen is voor veel fietsers nog een witte vlek op de kaart, en eerlijk gezegd vinden wij dat wel prima. Je rijdt hier urenlang over stille gravelwegen, door een verrassend bergachtig landschap met klimmen waar je je benen best even mag voelen. Daarna rol je weer omlaag naar een spiegelglad meer, een open heide, de typerende moerasgedeelten in de valleien of een grote diversiteit aan bossen. En onderweg is er altijd ruimte voor een pauze die je niet had gepland: een duik in een bosmeer, een schuilhutje met vuurplaats of een picknicktafel met uitzicht. Dat soort plekken kom je hier gewoon tegen.</p>
       <p style="margin-top: 1rem;">De mogelijkheden zijn hier eindeloos. We hebben geprobeerd een mooie selectie te maken in het onderstaande menu, maar weet dat er nog veel meer buiten de kaart om besteld kan worden. Alle routes zijn natuurlijk ook te combineren voor de kilometervreters én in tegenovergestelde richting te rijden. Dit geeft dus slechts een indruk van wat er mogelijk is, maar voorkomt wél dat je een van de vele doodlopende gravelpaden inrijdt — op zich niet erg natuurlijk, maar er zijn riders die echt alleen een rondje willen maken ;-)</p>
       <p style="margin-top: 0.9rem;">En voor de competitieve riders: er is hier nog zo weinig gefietst dat je, als je een beetje doortrapt of zelf een segment aanmaakt (er zijn er hier nog maar heel weinig), heel wat medailles en kroontjes mee naar huis kunt nemen.</p>
       <div class="gravel-intro-note">
@@ -650,9 +663,9 @@
   <section class="section section-sand" id="alle-routes">
     <div class="container">
       <div class="section-header">
-        <span class="eyebrow">Het 10-gangen gravelmenu</span>
-        <h2>Bekijk de 10 routes door Finnskogen</h2>
-        <p>Van een ontspannen rondje met zwemstop tot ruim 80 kilometer en meer dan duizend hoogtemeters. Alle foto's zijn onderweg tijdens deze ritten gemaakt.</p>
+        <span class="eyebrow">🍽️ De gravelmenukaart</span>
+        <h2>Het 10-gangen gravelmenu van Finnskogen</h2>
+        <p>We hebben onze 10 favoriete routes als een echte menukaart opgebouwd — van een licht Aperitief om in te komen tot stevige hoofdgerechten en natuurlijk Het Toetje. Kies gewoon waar je die dag trek in hebt, of vraag de chef naar iets buiten de kaart. Alle foto's zijn onderweg tijdens deze ritten gemaakt.</p>
       </div>
       <form class="gpx-unlock" id="gpx-unlock" autocomplete="off">
         <p>🔑 Verblijf je bij Solbacken Retrosort? Vul je gastcode in om alle 10 volledige GPX-routes vanaf de voordeur te downloaden.</p>
@@ -951,6 +964,7 @@
                 '<span class="route-num" style="background:' + route.color + ';">' + num + '</span>' +
                 '<h3>' + route.title + '</h3>' +
               '</div>' +
+              '<span class="course-tag">Gang ' + num + '</span>' +
             '</div>' +
             '<div class="route-stats">' +
               '<span class="stat-pill">📏 ' + fmtKm(route.distance_km) + '</span>' +
