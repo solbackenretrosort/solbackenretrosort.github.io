@@ -666,3 +666,13 @@ font[style] { background: none !important; box-shadow: none !important; }
   .nav-container { gap: 0.6rem; }
 }
 
+
+/* Contact CTA's */
+.header .nav-links a.btn-accent{background:var(--terracotta);color:#fff !important;border:none;box-shadow:0 2px 8px rgba(0,0,0,.12)}
+.header .nav-links a.btn-accent:hover,.header .nav-links a.btn-accent.active,.header .nav-links a.btn-accent:focus-visible{background:var(--terracotta-dark);color:#fff !important}
+.page-hero .hero-buttons{margin-top:1.5rem;justify-content:center}
+.wa-float{position:fixed;right:20px;bottom:20px;z-index:900;display:inline-flex;align-items:center;gap:.5rem;padding:.6rem 1.05rem .6rem .8rem;border-radius:999px;background:#25a35a;color:#fff !important;text-decoration:none;font-weight:600;font-size:.95rem;line-height:1;box-shadow:0 6px 18px rgba(15,42,36,.25);transition:transform .2s,box-shadow .2s,background .2s}
+.wa-float:hover,.wa-float:focus-visible{background:#1e8a4c;transform:translateY(-2px);box-shadow:0 10px 24px rgba(15,42,36,.3)}
+.wa-float svg{flex:0 0 auto}
+body:has(.is-open[class*="lightbox"]) .wa-float,body:has(#lightbox.is-open) .wa-float{display:none}
+@media (max-width:600px){.wa-float{padding:0;width:52px;height:52px;justify-content:center;right:16px;bottom:16px}.wa-float-label{display:none}}
