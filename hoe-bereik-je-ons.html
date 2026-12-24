@@ -77,6 +77,14 @@
     .reis-aankomst figure { margin:0; background:var(--white); border-radius:var(--radius); overflow:hidden; box-shadow:var(--shadow); }
     .reis-aankomst img { width:100%; aspect-ratio:4/3; object-fit:cover; display:block; }
     .reis-aankomst figcaption { padding:.8rem 1.1rem 1rem; color:var(--text-muted); font-size:.93rem; }
+    .reis-budget-badge { display:inline-block; background:#3d6b5a; color:#fff; font-size:.74rem; font-weight:700; letter-spacing:.06em; text-transform:uppercase; padding:.22rem .7rem; border-radius:999px; margin-bottom:.7rem; }
+    .reis-variatie.v-budget { border-top-color:#3d6b5a; background:linear-gradient(#fff, #f4f8f5); }
+    .reis-variatie.v-fred { border-top-color:#3f6f8f; }
+    .reis-city { border-top:3px solid #c87a4b; }
+    .reis-city .card-icon { font-size:1.6rem; }
+    .reis-city-tip { max-width:760px; margin:1.8rem auto 0; text-align:center; color:var(--forest); font-size:1.05rem; font-style:italic; }
+    .reis-vlieginfo { margin-top:1.2rem; padding:1rem 1.2rem; background:rgba(93,77,140,.07); border-left:4px solid #5d4d8c; border-radius:0 12px 12px 0; color:var(--text); font-size:.97rem; line-height:1.6; }
+    .reis-vlieginfo strong { color:var(--forest); }
     @media (max-width: 900px) {
       .reis-fav, .reis-overzicht { grid-template-columns:1fr; }
       .reis-overzicht-kaart { max-width:560px; margin:0 auto; }
@@ -132,6 +140,7 @@
       <nav class="reis-jumps" aria-label="Op deze pagina">
         <a href="#favoriet">Onze favoriet</a>
         <a href="#kaart">Overzichtskaart</a>
+        <a href="#citytrips">Citytrip onderweg</a>
         <a href="#andere-routes">Andere routes</a>
         <a href="#vliegen">Vliegen op Oslo</a>
         <a href="#vergelijken">Vergelijken</a>
@@ -147,6 +156,7 @@
           <h2 class="heading">We hebben het onderweg eigenlijk allemaal al eens geprobeerd</h2>
           <p>Sinds we naar het noorden reizen, hebben we zo'n beetje elke route naar Finnskogen een keer gedaan. Met de nachtboot, met korte overtochten tussendoor, helemaal over de bruggen en ook met het vliegtuig naar Oslo. Elke keer leerden we weer iets: waar je lekker eet aan boord, waar de rit begint te trekken en hoe je het meest uitgerust aankomt.</p>
           <p>Eén ding weten we inmiddels zeker: er is niet één goede manier. Het hangt af van hoeveel tijd je hebt, of je graag rijdt en of je onderweg nog ergens wilt stoppen. Daarom zetten we hieronder alles voor je op een rij, te beginnen met de route die wij zelf het liefst nemen.</p>
+          <p>En wat we onderweg steeds meer zijn gaan waarderen: op bijna elke route liggen prachtige steden. Hamburg, Kopenhagen, Göteborg en Oslo. Heb je een dag of twee extra, dan kun je er op de heenweg of op de terugweg makkelijk een kleine citytrip van maken. Even drukte, terrasjes en musea, en daarna de rust van de bossen. Die combinatie vinden wij eigenlijk ideaal.</p>
         </div>
         <div class="split-media">
           <img src="images/winter-bospad-licht.jpg" alt="Besneeuwde bosweg in Finnskogen in het lage winterlicht">
@@ -196,14 +206,14 @@
       </div>
       <div class="reis-overzicht">
         <div class="reis-overzicht-kaart">
-          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 800" role="img" aria-labelledby="map-overzicht" font-family="Segoe UI, system-ui, -apple-system, sans-serif" class="reis-map"><title id="map-overzicht">Overzichtskaart van de routes naar Finnskogen</title><desc>Vanuit Nederland naar Finnskogen in Noord-Värmland: met de boot van Kiel naar Göteborg, over de bruggen, via Travemünde of Frederikshavn, of vliegend op Oslo.</desc><rect width="600" height="800" rx="0" fill="#d6e3e8"/><path d="M142.2,668.5 L175.2,670.5 L182.6,694.8 L172.7,760.8 L162.6,787.9 L138.8,787.9 L145.4,863.3 L123.6,846.5 L98.4,815.0 L61.6,830.0 L32.5,824.3 L53.0,804.5 L87.8,698.6 L142.2,668.5 Z" fill="#ece5d3" stroke="#bdb39c" stroke-width="1" stroke-linejoin="round"/><path d="M32.5,824.3 L61.6,830.0 L98.4,815.0 L123.6,846.5 L145.4,863.3 L140.9,912.0 L130.6,914.7 L126.3,955.1 L91.5,922.3 L71.1,927.9 L43.4,893.9 L24.9,865.0 L6.4,863.8 L0.7,838.5 L32.5,824.3 Z" fill="#e9e3d4" stroke="#bdb39c" stroke-width="1" stroke-linejoin="round"/><path d="M295.1,562.4 L295.8,590.2 L335.9,607.0 L335.5,632.6 L375.9,619.1 L398.3,599.3 L443.1,627.8 L461.9,650.7 L471.2,687.3 L460.1,706.5 L474.5,732.2 L484.4,770.7 L481.3,795.5 L497.5,841.5 L479.8,849.0 L469.3,840.8 L459.4,854.5 L430.8,868.4 L416.1,886.3 L387.2,902.0 L394.2,923.4 L398.4,953.8 L418.6,971.1 L441.1,1002.0 L427.1,1035.2 L412.8,1044.4 L418.4,1091.3 L414.7,1103.5 L402.3,1088.8 L383.3,1086.6 L354.9,1099.5 L319.8,1096.4 L314.2,1115.4 L294.0,1095.4 L282.1,1099.4 L239.5,1077.4 L231.3,1093.0 L197.5,1092.5 L202.6,1041.2 L222.6,991.9 L165.4,978.7 L146.6,959.8 L148.9,928.2 L140.9,912.0 L145.4,863.3 L138.8,787.9 L162.6,787.9 L172.7,760.8 L182.6,694.8 L175.2,670.5 L182.9,655.2 L216.2,651.3 L223.5,667.2 L250.5,631.7 L241.4,604.7 L239.6,563.9 L269.6,573.4 L295.1,562.4 Z" fill="#e9e3d4" stroke="#bdb39c" stroke-width="1" stroke-linejoin="round"/><path d="M405.1,517.3 L381.2,575.6 L339.6,534.9 L334.1,505.0 L392.4,481.2 L405.1,517.3 Z" fill="#e9e3d4" stroke="#bdb39c" stroke-width="1" stroke-linejoin="round"/><path d="M334.4,456.2 L324.7,483.3 L312.9,475.5 L284.3,527.4 L295.1,562.4 L269.6,573.4 L239.6,563.9 L223.5,523.9 L222.3,450.3 L228.9,430.9 L240.3,409.3 L275.3,404.8 L289.3,384.9 L321.2,364.6 L319.9,401.7 L308.1,425.1 L312.9,445.3 L334.4,456.2 Z" fill="#e9e3d4" stroke="#bdb39c" stroke-width="1" stroke-linejoin="round"/><path d="M782.3,-210.9 L743.8,-160.7 L750.0,-116.6 L686.8,-58.7 L610.0,3.2 L581.1,104.6 L609.4,155.4 L647.4,195.3 L610.9,276.5 L569.6,293.4 L554.4,414.2 L531.8,481.7 L483.6,474.7 L461.1,531.8 L415.1,535.2 L402.5,467.1 L369.2,385.4 L339.0,283.6 L356.5,242.1 L389.6,192.7 L402.7,108.1 L377.3,71.6 L374.9,-24.0 L400.7,-91.6 L440.1,-90.3 L454.0,-118.9 L439.5,-143.5 L501.2,-244.8 L567.2,-375.8 L605.3,-375.6 L615.8,-415.7 L690.7,-404.1 L696.6,-451.5 L721.2,-454.4 L774.2,-419.2 L836.2,-370.2 L837.3,-259.3 L850.7,-231.3 L782.3,-210.9 Z" fill="#e3e6d6" stroke="#bdb39c" stroke-width="1" stroke-linejoin="round"/><path d="M578.8,389.4 L584.7,393.7 L553.7,476.3 L551.1,449.1 L578.8,389.4 Z" fill="#e3e6d6" stroke="#bdb39c" stroke-width="1" stroke-linejoin="round"/><path d="M1020.1,-604.2 L1144.4,-551.5 L1093.2,-532.2 L1136.7,-487.0 L1069.1,-458.1 L1037.0,-451.5 L1053.8,-502.0 L1002.8,-530.6 L941.1,-506.2 L921.7,-453.4 L883.8,-421.6 L841.1,-439.0 L789.2,-435.4 L745.0,-473.5 L721.2,-454.4 L696.6,-451.5 L690.7,-404.1 L615.8,-415.7 L605.3,-375.6 L567.2,-375.8 L501.2,-244.8 L439.5,-143.5 L454.0,-118.9 L440.1,-90.3 L400.7,-91.6 L374.9,-24.0 L377.3,71.6 L402.7,108.1 L389.6,192.7 L356.5,242.1 L339.0,283.6 L312.3,239.4 L233.9,322.6 L180.9,339.5 L125.9,302.9 L111.7,225.4 L99.2,59.3 L135.8,13.0 L240.7,-47.5 L319.1,-121.8 L391.9,-222.1 L487.4,-361.2 L663.1,-505.7 L750.3,-537.2 L815.7,-533.3 L876.2,-593.0 L948.7,-589.8 L1020.1,-604.2 Z" fill="#e3e6d6" stroke="#bdb39c" stroke-width="1" stroke-linejoin="round"/><path d="M497.5,841.5 L481.3,795.5 L484.4,770.7 L474.5,732.2 L460.1,706.5 L471.2,687.3 L461.9,650.7 L489.0,629.5 L551.1,596.3 L601.1,571.9 L640.8,584.1 L643.8,601.6 L682.1,602.5 L731.0,610.7 L804.1,609.6 L824.5,617.3 L834.0,639.5 L835.8,671.4 L846.8,698.7 L846.5,727.4 L822.7,742.1 L835.0,775.5 L835.7,807.6 L855.7,870.4 L851.5,890.6 L831.7,899.0 L795.7,958.9 L805.9,991.2 L797.2,987.0 L759.5,959.4 L730.9,969.5 L712.1,962.1 L688.6,977.6 L668.6,952.0 L652.2,961.8 L631.7,922.0 L602.2,917.7 L598.4,895.1 L571.1,887.1 L565.2,905.7 L543.6,890.8 L546.1,871.0 L516.4,864.7 L497.5,841.5 Z" fill="#e9e3d4" stroke="#bdb39c" stroke-width="1" stroke-linejoin="round"/><text x="270.4" y="752.0" font-size="13" font-weight="600" text-anchor="middle" fill="#8d8571" letter-spacing="2">DUITSLAND</text><text x="260.4" y="478.4" font-size="13" font-weight="600" text-anchor="middle" fill="#8d8571" letter-spacing="2">DENEMARKEN</text><text x="477.0" y="294.8" font-size="13" font-weight="600" text-anchor="middle" fill="#8d8571" letter-spacing="2">ZWEDEN</text><text x="226.6" y="136.4" font-size="13" font-weight="600" text-anchor="middle" fill="#8d8571" letter-spacing="2">NOORWEGEN</text><text x="151.1" y="719.6" font-size="13" font-weight="600" text-anchor="middle" fill="#8d8571" letter-spacing="2">NEDERLAND</text><path d="M113.4,768.6 L175.0,755.6 L218.7,683.6 L274.3,575.6 L290.2,532.4 L306.1,536.0 L333.9,536.0 L361.8,532.4 L379.6,516.6 L400.3,513.7 L410.2,518.0 L417.4,518.0 L421.4,446.0 L441.2,366.8 L429.3,280.4 L413.4,201.2 L406.7,160.9" fill="none" stroke="#3d6b5a" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" opacity="1"/><path d="M113.4,768.6 L198.8,748.4 L278.3,690.8 L332.7,636.1" fill="none" stroke="#b8862c" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" opacity="1"/><path d="M332.7,636.1 Q385.6,597.2 417.4,518.0" fill="none" stroke="#b8862c" stroke-width="3" stroke-linecap="round" stroke-dasharray="2 6"/><path d="M113.4,768.6 L171.0,719.6 L230.6,597.2 L266.4,503.6 L294.2,431.6 L319.6,385.5" fill="none" stroke="#3f6f8f" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" opacity="1"/><path d="M319.6,385.5 Q349.8,384.8 376.5,366.1" fill="none" stroke="#3f6f8f" stroke-width="2.5" stroke-linecap="round" stroke-dasharray="2 6"/><path d="M113.4,768.6 L163.1,762.8 L202.8,712.4 L242.5,698.0 L294.2,665.6 L303.7,610.2" fill="none" stroke="#9e3b2e" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round" opacity="1"/><path d="M303.7,610.2 Q367.7,489.2 376.5,366.1" fill="none" stroke="#9e3b2e" stroke-width="4.5" stroke-linecap="round" stroke-dasharray="3 8"/><path d="M376.5,366.1 L389.6,302.0 L401.5,230.0 L406.7,160.9" fill="none" stroke="#9e3b2e" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round" opacity="1"/><path d="M89.9,754.9 Q71.7,417.2 341.9,187.5" fill="none" stroke="#5d4d8c" stroke-width="2.5" stroke-linecap="round" stroke-dasharray="6 5"/><path d="M341.9,187.5 L361.8,183.2 L383.6,179.6 L406.7,160.9" fill="none" stroke="#5d4d8c" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" opacity="1"/><g transform="translate(153.1,467.6) rotate(32)"><path d="M0.0,-10.0 L2.8,-2.5 L10.0,0.0 L10.0,2.2 L2.8,1.2 L2.0,7.5 L4.5,10.0 L-4.5,10.0 L-2.0,7.5 L-2.8,1.2 L-10.0,-2.2 L-10.0,0.0 L-2.8,-2.5 Z" fill="#5d4d8c" stroke="#fff" stroke-width="1"/></g><circle cx="113.4" cy="768.6" r="4.5" fill="#fff" stroke="#1a3c34" stroke-width="2.5"/><circle cx="303.7" cy="610.2" r="4.5" fill="#fff" stroke="#1a3c34" stroke-width="2.5"/><circle cx="376.5" cy="366.1" r="4.5" fill="#fff" stroke="#1a3c34" stroke-width="2.5"/><circle cx="328.0" cy="207.7" r="4.5" fill="#fff" stroke="#1a3c34" stroke-width="2.5"/><circle cx="417.4" cy="518.0" r="4.5" fill="#fff" stroke="#1a3c34" stroke-width="2.5"/><circle cx="400.3" cy="512.2" r="4.5" fill="#fff" stroke="#1a3c34" stroke-width="2.5"/><circle cx="332.7" cy="636.1" r="4.5" fill="#fff" stroke="#1a3c34" stroke-width="2.5"/><text x="102.4" y="774.6" font-size="15" font-weight="600" text-anchor="end" fill="#1a3c34" paint-order="stroke" stroke="#f6f1e6" stroke-width="3.5" stroke-linejoin="round">Nederland</text><text x="293.7" y="616.2" font-size="15" font-weight="600" text-anchor="end" fill="#1a3c34" paint-order="stroke" stroke="#f6f1e6" stroke-width="3.5" stroke-linejoin="round">Kiel</text><text x="386.5" y="372.1" font-size="15" font-weight="600" text-anchor="start" fill="#1a3c34" paint-order="stroke" stroke="#f6f1e6" stroke-width="3.5" stroke-linejoin="round">Göteborg</text><text x="318.0" y="213.7" font-size="15" font-weight="600" text-anchor="end" fill="#1a3c34" paint-order="stroke" stroke="#f6f1e6" stroke-width="3.5" stroke-linejoin="round">Oslo</text><text x="427.4" y="532.0" font-size="15" font-weight="600" text-anchor="start" fill="#1a3c34" paint-order="stroke" stroke="#f6f1e6" stroke-width="3.5" stroke-linejoin="round">Malmö</text><text x="390.3" y="505.2" font-size="15" font-weight="600" text-anchor="end" fill="#1a3c34" paint-order="stroke" stroke="#f6f1e6" stroke-width="3.5" stroke-linejoin="round">Kopenhagen</text><text x="342.7" y="644.1" font-size="15" font-weight="600" text-anchor="start" fill="#1a3c34" paint-order="stroke" stroke="#f6f1e6" stroke-width="3.5" stroke-linejoin="round">Travemünde</text><circle cx="406.7" cy="160.9" r="8.2" fill="#9e3b2e" stroke="#fff" stroke-width="3"/><text x="419.7" y="158.9" font-size="15" font-weight="700" text-anchor="start" fill="#1a3c34" paint-order="stroke" stroke="#f6f1e6" stroke-width="3.5" stroke-linejoin="round">Finnskogen /</text><text x="419.7" y="177.9" font-size="15" font-weight="700" text-anchor="start" fill="#1a3c34" paint-order="stroke" stroke="#f6f1e6" stroke-width="3.5" stroke-linejoin="round">Noord-Värmland</text></svg>
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 800" role="img" aria-labelledby="map-overzicht" font-family="Segoe UI, system-ui, -apple-system, sans-serif" class="reis-map"><title id="map-overzicht">Overzichtskaart van de routes naar Finnskogen</title><desc>Vanuit Nederland naar Finnskogen in Noord-Värmland: met de boot van Kiel naar Göteborg, over de bruggen, via Travemünde of Frederikshavn, of vliegend op Oslo.</desc><rect width="600" height="800" rx="0" fill="#d6e3e8"/><path d="M142.2,668.5 L175.2,670.5 L182.6,694.8 L172.7,760.8 L162.6,787.9 L138.8,787.9 L145.4,863.3 L123.6,846.5 L98.4,815.0 L61.6,830.0 L32.5,824.3 L53.0,804.5 L87.8,698.6 L142.2,668.5 Z" fill="#ece5d3" stroke="#bdb39c" stroke-width="1" stroke-linejoin="round"/><path d="M32.5,824.3 L61.6,830.0 L98.4,815.0 L123.6,846.5 L145.4,863.3 L140.9,912.0 L130.6,914.7 L126.3,955.1 L91.5,922.3 L71.1,927.9 L43.4,893.9 L24.9,865.0 L6.4,863.8 L0.7,838.5 L32.5,824.3 Z" fill="#e9e3d4" stroke="#bdb39c" stroke-width="1" stroke-linejoin="round"/><path d="M295.1,562.4 L295.8,590.2 L335.9,607.0 L335.5,632.6 L375.9,619.1 L398.3,599.3 L443.1,627.8 L461.9,650.7 L471.2,687.3 L460.1,706.5 L474.5,732.2 L484.4,770.7 L481.3,795.5 L497.5,841.5 L479.8,849.0 L469.3,840.8 L459.4,854.5 L430.8,868.4 L416.1,886.3 L387.2,902.0 L394.2,923.4 L398.4,953.8 L418.6,971.1 L441.1,1002.0 L427.1,1035.2 L412.8,1044.4 L418.4,1091.3 L414.7,1103.5 L402.3,1088.8 L383.3,1086.6 L354.9,1099.5 L319.8,1096.4 L314.2,1115.4 L294.0,1095.4 L282.1,1099.4 L239.5,1077.4 L231.3,1093.0 L197.5,1092.5 L202.6,1041.2 L222.6,991.9 L165.4,978.7 L146.6,959.8 L148.9,928.2 L140.9,912.0 L145.4,863.3 L138.8,787.9 L162.6,787.9 L172.7,760.8 L182.6,694.8 L175.2,670.5 L182.9,655.2 L216.2,651.3 L223.5,667.2 L250.5,631.7 L241.4,604.7 L239.6,563.9 L269.6,573.4 L295.1,562.4 Z" fill="#e9e3d4" stroke="#bdb39c" stroke-width="1" stroke-linejoin="round"/><path d="M405.1,517.3 L381.2,575.6 L339.6,534.9 L334.1,505.0 L392.4,481.2 L405.1,517.3 Z" fill="#e9e3d4" stroke="#bdb39c" stroke-width="1" stroke-linejoin="round"/><path d="M334.4,456.2 L324.7,483.3 L312.9,475.5 L284.3,527.4 L295.1,562.4 L269.6,573.4 L239.6,563.9 L223.5,523.9 L222.3,450.3 L228.9,430.9 L240.3,409.3 L275.3,404.8 L289.3,384.9 L321.2,364.6 L319.9,401.7 L308.1,425.1 L312.9,445.3 L334.4,456.2 Z" fill="#e9e3d4" stroke="#bdb39c" stroke-width="1" stroke-linejoin="round"/><path d="M782.3,-210.9 L743.8,-160.7 L750.0,-116.6 L686.8,-58.7 L610.0,3.2 L581.1,104.6 L609.4,155.4 L647.4,195.3 L610.9,276.5 L569.6,293.4 L554.4,414.2 L531.8,481.7 L483.6,474.7 L461.1,531.8 L415.1,535.2 L402.5,467.1 L369.2,385.4 L339.0,283.6 L356.5,242.1 L389.6,192.7 L402.7,108.1 L377.3,71.6 L374.9,-24.0 L400.7,-91.6 L440.1,-90.3 L454.0,-118.9 L439.5,-143.5 L501.2,-244.8 L567.2,-375.8 L605.3,-375.6 L615.8,-415.7 L690.7,-404.1 L696.6,-451.5 L721.2,-454.4 L774.2,-419.2 L836.2,-370.2 L837.3,-259.3 L850.7,-231.3 L782.3,-210.9 Z" fill="#e3e6d6" stroke="#bdb39c" stroke-width="1" stroke-linejoin="round"/><path d="M578.8,389.4 L584.7,393.7 L553.7,476.3 L551.1,449.1 L578.8,389.4 Z" fill="#e3e6d6" stroke="#bdb39c" stroke-width="1" stroke-linejoin="round"/><path d="M1020.1,-604.2 L1144.4,-551.5 L1093.2,-532.2 L1136.7,-487.0 L1069.1,-458.1 L1037.0,-451.5 L1053.8,-502.0 L1002.8,-530.6 L941.1,-506.2 L921.7,-453.4 L883.8,-421.6 L841.1,-439.0 L789.2,-435.4 L745.0,-473.5 L721.2,-454.4 L696.6,-451.5 L690.7,-404.1 L615.8,-415.7 L605.3,-375.6 L567.2,-375.8 L501.2,-244.8 L439.5,-143.5 L454.0,-118.9 L440.1,-90.3 L400.7,-91.6 L374.9,-24.0 L377.3,71.6 L402.7,108.1 L389.6,192.7 L356.5,242.1 L339.0,283.6 L312.3,239.4 L233.9,322.6 L180.9,339.5 L125.9,302.9 L111.7,225.4 L99.2,59.3 L135.8,13.0 L240.7,-47.5 L319.1,-121.8 L391.9,-222.1 L487.4,-361.2 L663.1,-505.7 L750.3,-537.2 L815.7,-533.3 L876.2,-593.0 L948.7,-589.8 L1020.1,-604.2 Z" fill="#e3e6d6" stroke="#bdb39c" stroke-width="1" stroke-linejoin="round"/><path d="M497.5,841.5 L481.3,795.5 L484.4,770.7 L474.5,732.2 L460.1,706.5 L471.2,687.3 L461.9,650.7 L489.0,629.5 L551.1,596.3 L601.1,571.9 L640.8,584.1 L643.8,601.6 L682.1,602.5 L731.0,610.7 L804.1,609.6 L824.5,617.3 L834.0,639.5 L835.8,671.4 L846.8,698.7 L846.5,727.4 L822.7,742.1 L835.0,775.5 L835.7,807.6 L855.7,870.4 L851.5,890.6 L831.7,899.0 L795.7,958.9 L805.9,991.2 L797.2,987.0 L759.5,959.4 L730.9,969.5 L712.1,962.1 L688.6,977.6 L668.6,952.0 L652.2,961.8 L631.7,922.0 L602.2,917.7 L598.4,895.1 L571.1,887.1 L565.2,905.7 L543.6,890.8 L546.1,871.0 L516.4,864.7 L497.5,841.5 Z" fill="#e9e3d4" stroke="#bdb39c" stroke-width="1" stroke-linejoin="round"/><text x="270.4" y="752.0" font-size="13" font-weight="600" text-anchor="middle" fill="#8d8571" letter-spacing="2">DUITSLAND</text><text x="260.4" y="478.4" font-size="13" font-weight="600" text-anchor="middle" fill="#8d8571" letter-spacing="2">DENEMARKEN</text><text x="477.0" y="294.8" font-size="13" font-weight="600" text-anchor="middle" fill="#8d8571" letter-spacing="2">ZWEDEN</text><text x="226.6" y="136.4" font-size="13" font-weight="600" text-anchor="middle" fill="#8d8571" letter-spacing="2">NOORWEGEN</text><text x="151.1" y="719.6" font-size="13" font-weight="600" text-anchor="middle" fill="#8d8571" letter-spacing="2">NEDERLAND</text><path d="M113.4,768.6 L175.0,755.6 L218.7,683.6 L274.3,575.6 L290.2,532.4 L306.1,536.0 L333.9,536.0 L361.8,532.4 L379.6,516.6 L400.3,513.7 L410.2,518.0 L417.4,518.0 L421.4,446.0 L441.2,366.8 L429.3,280.4 L413.4,201.2 L406.7,160.9" fill="none" stroke="#3d6b5a" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" opacity="1"/><path d="M113.4,768.6 L198.8,748.4 L278.3,690.8 L332.7,636.1" fill="none" stroke="#b8862c" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" opacity="1"/><path d="M332.7,636.1 Q385.6,597.2 417.4,518.0" fill="none" stroke="#b8862c" stroke-width="3" stroke-linecap="round" stroke-dasharray="2 6"/><path d="M113.4,768.6 L171.0,719.6 L230.6,597.2 L266.4,503.6 L294.2,431.6 L319.6,385.5" fill="none" stroke="#3f6f8f" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" opacity="1"/><path d="M319.6,385.5 Q349.8,384.8 376.5,366.1" fill="none" stroke="#3f6f8f" stroke-width="2.5" stroke-linecap="round" stroke-dasharray="2 6"/><path d="M113.4,768.6 L163.1,762.8 L202.8,712.4 L242.5,698.0 L294.2,665.6 L303.7,610.2" fill="none" stroke="#9e3b2e" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round" opacity="1"/><path d="M303.7,610.2 Q367.7,489.2 376.5,366.1" fill="none" stroke="#9e3b2e" stroke-width="4.5" stroke-linecap="round" stroke-dasharray="3 8"/><path d="M376.5,366.1 L389.6,302.0 L401.5,230.0 L406.7,160.9" fill="none" stroke="#9e3b2e" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round" opacity="1"/><path d="M89.9,754.9 Q71.7,417.2 341.9,187.5" fill="none" stroke="#5d4d8c" stroke-width="2.5" stroke-linecap="round" stroke-dasharray="6 5"/><path d="M341.9,187.5 L361.8,183.2 L383.6,179.6 L406.7,160.9" fill="none" stroke="#5d4d8c" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" opacity="1"/><g transform="translate(153.1,467.6) rotate(32)"><path d="M0.0,-10.0 L2.8,-2.5 L10.0,0.0 L10.0,2.2 L2.8,1.2 L2.0,7.5 L4.5,10.0 L-4.5,10.0 L-2.0,7.5 L-2.8,1.2 L-10.0,-2.2 L-10.0,0.0 L-2.8,-2.5 Z" fill="#5d4d8c" stroke="#fff" stroke-width="1"/></g><circle cx="113.4" cy="768.6" r="4.5" fill="#fff" stroke="#1a3c34" stroke-width="2.5"/><circle cx="303.7" cy="610.2" r="4.5" fill="#fff" stroke="#1a3c34" stroke-width="2.5"/><circle cx="376.5" cy="366.1" r="4.5" fill="#fff" stroke="#1a3c34" stroke-width="2.5"/><circle cx="328.0" cy="207.7" r="4.5" fill="#fff" stroke="#1a3c34" stroke-width="2.5"/><circle cx="417.4" cy="518.0" r="4.5" fill="#fff" stroke="#1a3c34" stroke-width="2.5"/><circle cx="400.3" cy="512.2" r="4.5" fill="#fff" stroke="#1a3c34" stroke-width="2.5"/><circle cx="332.7" cy="636.1" r="4.5" fill="#fff" stroke="#1a3c34" stroke-width="2.5"/><text x="102.4" y="774.6" font-size="15" font-weight="600" text-anchor="end" fill="#1a3c34" paint-order="stroke" stroke="#f6f1e6" stroke-width="3.5" stroke-linejoin="round">Nederland</text><text x="293.7" y="616.2" font-size="15" font-weight="600" text-anchor="end" fill="#1a3c34" paint-order="stroke" stroke="#f6f1e6" stroke-width="3.5" stroke-linejoin="round">Kiel</text><text x="386.5" y="372.1" font-size="15" font-weight="600" text-anchor="start" fill="#1a3c34" paint-order="stroke" stroke="#f6f1e6" stroke-width="3.5" stroke-linejoin="round">Göteborg</text><text x="318.0" y="213.7" font-size="15" font-weight="600" text-anchor="end" fill="#1a3c34" paint-order="stroke" stroke="#f6f1e6" stroke-width="3.5" stroke-linejoin="round">Oslo</text><text x="427.4" y="532.0" font-size="15" font-weight="600" text-anchor="start" fill="#1a3c34" paint-order="stroke" stroke="#f6f1e6" stroke-width="3.5" stroke-linejoin="round">Malmö</text><text x="390.3" y="505.2" font-size="15" font-weight="600" text-anchor="end" fill="#1a3c34" paint-order="stroke" stroke="#f6f1e6" stroke-width="3.5" stroke-linejoin="round">Kopenhagen</text><text x="342.7" y="644.1" font-size="15" font-weight="600" text-anchor="start" fill="#1a3c34" paint-order="stroke" stroke="#f6f1e6" stroke-width="3.5" stroke-linejoin="round">Travemünde</text><circle cx="406.7" cy="160.9" r="8.2" fill="#9e3b2e" stroke="#fff" stroke-width="3"/><text x="419.7" y="158.9" font-size="15" font-weight="700" text-anchor="start" fill="#1a3c34" paint-order="stroke" stroke="#f6f1e6" stroke-width="3.5" stroke-linejoin="round">Finnskogen /</text><text x="419.7" y="177.9" font-size="15" font-weight="700" text-anchor="start" fill="#1a3c34" paint-order="stroke" stroke="#f6f1e6" stroke-width="3.5" stroke-linejoin="round">Noord-Värmland</text><circle cx="297.9" cy="665.7" r="3.8" fill="#fff" stroke="#1a3c34" stroke-width="2.2"/><circle cx="381.5" cy="626.5" r="3.8" fill="#fff" stroke="#1a3c34" stroke-width="2.2"/><circle cx="319.4" cy="385.6" r="3.8" fill="#fff" stroke="#1a3c34" stroke-width="2.2"/><text x="289" y="671" text-anchor="end" font-size="14" font-weight="600" fill="#1a3c34" paint-order="stroke" stroke="#f6f1e6" stroke-width="3.5" stroke-linejoin="round">Hamburg</text><text x="390" y="624" text-anchor="start" font-size="14" font-weight="600" fill="#1a3c34" paint-order="stroke" stroke="#f6f1e6" stroke-width="3.5" stroke-linejoin="round">Rostock</text><text x="311" y="381" text-anchor="end" font-size="14" font-weight="600" fill="#1a3c34" paint-order="stroke" stroke="#f6f1e6" stroke-width="3.5" stroke-linejoin="round">Frederikshavn</text></svg>
         </div>
         <div>
           <ul class="reis-legenda">
             <li><span class="lijn" style="border-color:#9e3b2e"></span><span><strong>Kiel–Göteborg (Stena Line)</strong> — onze favoriet. Gestippeld is de nachtboot.</span></li>
             <li><span class="lijn" style="border-color:#3d6b5a"></span><span><strong>Over de bruggen</strong> — via Storebælt en Øresund, zonder boot.</span></li>
             <li><span class="lijn stippel" style="border-color:#b8862c"></span><span><strong>Travemünde–Malmö / Trelleborg</strong> — nacht- of dagboot naar Zuid-Zweden.</span></li>
-            <li><span class="lijn" style="border-color:#3f6f8f"></span><span><strong>Via Jutland</strong> — bijvoorbeeld Frederikshavn–Göteborg.</span></li>
+            <li><span class="lijn" style="border-color:#3f6f8f"></span><span><strong>Via Jutland</strong> — met de Stena Line van Frederikshavn naar Göteborg.</span></li>
             <li><span class="lijn stippel" style="border-color:#5d4d8c"></span><span><strong>Vliegen op Oslo</strong> — en dan met de huurauto naar het oosten.</span></li>
           </ul>
           <div class="info-box mt-2">
@@ -212,6 +222,39 @@
           </div>
         </div>
       </div>
+    </div>
+  </section>
+
+  <section class="section section-alt" id="citytrips">
+    <div class="container">
+      <div class="section-header">
+        <span class="eyebrow">Onderweg</span>
+        <h2>Een citytrip erbij, op de heen- of terugweg</h2>
+        <p>Waarom zou de reis alleen maar reizen zijn? Op de verschillende routes liggen vier fijne steden, en met een extra nachtje of twee maak je van de rit naar het noorden meteen een klein stedentripje.</p>
+      </div>
+      <div class="cards-4 reis-cities">
+        <div class="card reis-city">
+          <span class="card-icon">⚓</span>
+          <h3>Hamburg</h3>
+          <p>Je komt er bijna vanzelf langs op weg naar Kiel, Travemünde of Rostock. De haven, de Speicherstadt en een avondje aan de Elbe zijn een mooie start van de reis, of een fijne afsluiter op de terugweg.</p>
+        </div>
+        <div class="card reis-city">
+          <span class="card-icon">🚲</span>
+          <h3>Kopenhagen</h3>
+          <p>Wie over de bruggen of via de korte overtochten reist, komt dwars door Denemarken en vlak langs Kopenhagen. Even de fiets pakken, langs Nyhavn slenteren en daarna de Øresund over naar Zweden.</p>
+        </div>
+        <div class="card reis-city">
+          <span class="card-icon">🌊</span>
+          <h3>Göteborg</h3>
+          <p>Hier kom je aan met de nachtboot uit Kiel of met de boot uit Frederikshavn. Blijf een nachtje hangen voor de oude wijken en de haven, en rijd de volgende dag uitgerust het laatste stuk naar Finnskogen.</p>
+        </div>
+        <div class="card reis-city">
+          <span class="card-icon">🏙️</span>
+          <h3>Oslo</h3>
+          <p>Vlieg je op Oslo, of kom je via Noorwegen? Dan ligt de Noorse hoofdstad gewoon op je route. Een dagje of nachtje erbij, en daarna in een paar uur naar het oosten, de bossen in.</p>
+        </div>
+      </div>
+      <p class="reis-city-tip">Een nachtje stad en daarna de stilte van Finnskogen: wat ons betreft een heerlijke combinatie.</p>
     </div>
   </section>
 
@@ -229,12 +272,12 @@
         <div class="kaart-body">
           <span class="eyebrow">Op de kaart</span>
           <h3>Bruggen &amp; andere overtochten</h3>
-          <p>Vier alternatieven voor onze favoriete nachtboot, elk met een eigen ritme.</p>
+          <p>Naast onze favoriete nachtboot zijn er nog allerlei andere manieren, van de budgetroute via Rostock tot de oversteek vanuit Frederikshavn. Elk met een eigen ritme.</p>
           <ul class="reis-legenda">
             <li><span class="lijn" style="border-color:#3d6b5a"></span><span>Helemaal over de bruggen</span></li>
             <li><span class="lijn" style="border-color:#b8862c"></span><span>Korte overtochten via Puttgarden–Rødby</span></li>
             <li><span class="lijn stippel" style="border-color:#3f6f8f"></span><span>Travemünde–Malmö / Trelleborg</span></li>
-            <li><span class="lijn" style="border-color:#5d4d8c"></span><span>Via Jutland en Frederikshavn–Göteborg</span></li>
+            <li><span class="lijn" style="border-color:#5d4d8c"></span><span>Via Jutland en Frederikshavn–Göteborg (Stena Line)</span></li>
           </ul>
         </div>
       </div>
@@ -257,11 +300,24 @@
           <p>Vanuit Travemünde, vlak bij Lübeck, varen Finnlines naar Malmö en TT-Line naar Trelleborg. Er zijn nachtboten en dagboten, dus je kunt kiezen wat bij je schema past. Praktisch, en je komt direct in het zuiden van Zweden aan, vanwaar je noordwaarts verder rijdt.</p>
           <div class="pills"><span class="pill">Finnlines · Malmö</span><span class="pill">TT-Line · Trelleborg</span></div>
         </div>
+        <div class="card reis-variatie v-budget">
+          <span class="card-icon">🚢</span>
+          <span class="reis-budget-badge" style="margin-left:.5rem; vertical-align:.35rem;">Budgetroute</span>
+          <h3>Rostock–Trelleborg met Stena Line</h3>
+          <p>Wil je vooral voordelig reizen? Dan is de Stena Line van Rostock naar Trelleborg een goede keus. De overtocht duurt zo'n zes uur, dus je kunt hem overdag doen of 's nachts varen. En de rit vanaf Trelleborg is echt de moeite waard: je komt langs Malmö en Lund, en daarna rijd je de hele Zweedse westkust omhoog, door Halland en Bohuslän. Mooi om ergens onderweg even een strand op te zoeken, voordat je het binnenland in gaat richting Värmland.</p>
+          <div class="pills"><span class="pill">Budgetroute</span><span class="pill">Langs Malmö &amp; Lund</span><span class="pill">Westkust &amp; strand</span></div>
+        </div>
+        <div class="card reis-variatie v-fred">
+          <span class="card-icon">⛴️</span>
+          <h3>Frederikshavn–Göteborg met Stena Line</h3>
+          <p>Ook een fijne: door Duitsland en Jutland omhoog naar Frederikshavn, helemaal in het noorden van Denemarken, en daar met de Stena Line de korte oversteek naar Göteborg. Je bent maar een paar uur op zee, en daarna volg je vanaf Göteborg hetzelfde laatste stuk van ongeveer 380 kilometer naar Solbacken als bij onze favoriet.</p>
+          <div class="pills"><span class="pill">Stena Line</span><span class="pill">Korte overtocht</span><span class="pill">Aankomst in Göteborg</span></div>
+        </div>
         <div class="card reis-variatie v-purple">
           <span class="card-icon">🧭</span>
-          <h3>Via Denemarken of Noorwegen</h3>
-          <p>Ook een mooie: door Jutland omhoog en van Frederikshavn naar Göteborg. Of vanuit Hirtshals naar Larvik, Kristiansand of Oslo, en dan door Zuid-Noorwegen zo de grens over Finnskogen in. Er vaart ook een boot van Kiel naar Oslo. Vooral de route door Zuid-Noorwegen is een prachtige, wat avontuurlijkere variant.</p>
-          <div class="pills"><span class="pill">Frederikshavn–Göteborg</span><span class="pill">Hirtshals–Larvik / Kristiansand / Oslo</span><span class="pill">Kiel–Oslo</span></div>
+          <h3>Via Noorwegen</h3>
+          <p>Ook een mooie: vanuit Hirtshals naar Larvik, Kristiansand of Oslo, en dan door Zuid-Noorwegen zo de grens over Finnskogen in. Er vaart ook een boot van Kiel naar Oslo. Vooral de route door Zuid-Noorwegen is een prachtige, wat avontuurlijkere variant.</p>
+          <div class="pills"><span class="pill">Hirtshals–Larvik / Kristiansand / Oslo</span><span class="pill">Kiel–Oslo</span></div>
         </div>
       </div>
     </div>
@@ -273,7 +329,8 @@
         <div class="split-text">
           <span class="eyebrow">Fly &amp; drive</span>
           <h2 class="heading">Vliegen op Oslo en verder met de huurauto</h2>
-          <p>Weinig tijd, of gewoon geen zin in een lange autorit? Dan is vliegen een fijne optie. Vanuit Nederland vlieg je in ongeveer 1 uur en 45 minuten naar Oslo Gardermoen, onder andere vanaf Amsterdam en Eindhoven.</p>
+          <p>Weinig tijd, of gewoon geen zin in een lange autorit? Dan is vliegen een fijne optie. Vanuit Nederland vlieg je in ongeveer 1 uur en 45 minuten naar Oslo Gardermoen.</p>
+          <div class="reis-vlieginfo"><strong>Hoe vaak kun je vliegen?</strong> Vanuit Nederland, onder andere vanaf Schiphol, gaan er een paar keer per dag vluchten naar Oslo. Vanaf Eindhoven Airport vliegt Transavia ongeveer 4 keer per week. Let op: in 2027 gaat Eindhoven Airport een tijd dicht voor een verbouwing, van februari tot 19 juli. Kom je in die periode, kijk dan naar Schiphol of een andere luchthaven.</div>
           <p>Op de luchthaven haal je je huurauto op en rijd je in zo'n 2 tot 2,5 uur naar het oosten, door bossen en langs meren, naar Solbacken. Je vertrekt 's ochtends van huis en zit 's middags al met een kop koffie op de veranda.</p>
           <p>Ideaal voor een korter verblijf, of als je de reistijd zo kort mogelijk wilt houden.</p>
           <div class="pills"><span class="pill">✈️ Ca. 1u45 vliegen</span><span class="pill">🚗 2–2,5 uur rijden vanaf Oslo</span></div>
@@ -331,9 +388,23 @@
               <td data-label="Ideaal voor">Wie flexibel wil kiezen tussen dag en nacht</td>
             </tr>
             <tr>
-              <td data-label="Route">Via Denemarken of Noorwegen (Frederikshavn, Hirtshals, Kiel–Oslo)</td>
+              <td data-label="Route">Stena Line Rostock–Trelleborg <span class="ster" style="background:#3d6b5a">BUDGETROUTE</span></td>
+              <td data-label="Rijden">Naar Rostock, vanaf Trelleborg via Malmö en Lund langs de westkust naar het noorden</td>
+              <td data-label="Reistijd / ritme">Overtocht van zo'n 6 uur, overdag of 's nachts</td>
+              <td data-label="Gevoel &amp; comfort">Voordelig, met Malmö, Lund en de Zweedse westkust onderweg</td>
+              <td data-label="Ideaal voor">Wie op de kosten let en graag een strand meepikt</td>
+            </tr>
+            <tr>
+              <td data-label="Route">Stena Line Frederikshavn–Göteborg</td>
+              <td data-label="Rijden">Door Jutland naar Frederikshavn, vanaf Göteborg nog ca. 380 km</td>
+              <td data-label="Reistijd / ritme">Rijden, een korte overtocht van een paar uur, en weer rijden</td>
+              <td data-label="Gevoel &amp; comfort">Afwisselend, aankomst in Göteborg net als bij onze favoriet</td>
+              <td data-label="Ideaal voor">Wie via Denemarken wil reizen en kort op zee wil zijn</td>
+            </tr>
+            <tr>
+              <td data-label="Route">Via Noorwegen (Hirtshals of Kiel–Oslo)</td>
               <td data-label="Rijden">Afhankelijk van de gekozen overtocht</td>
-              <td data-label="Reistijd / ritme">Rijden, overtocht en weer rijden, eventueel door Zuid-Noorwegen</td>
+              <td data-label="Reistijd / ritme">Rijden, overtocht en weer rijden, door Zuid-Noorwegen</td>
               <td data-label="Gevoel &amp; comfort">Schilderachtig, iets avontuurlijker</td>
               <td data-label="Ideaal voor">Wie onderweg graag wat anders ziet</td>
             </tr>
@@ -393,7 +464,6 @@
           <li><a href="prijzen.html">Prijzen &amp; voorwaarden</a></li>
           <li><a href="wie-zijn-wij.html">Wie zijn wij</a></li>
         <li><a href="omgeving-uitstapjes.html">Dagtrips &amp; tips in de omgeving</a></li>
-          <li><a href="hoe-bereik-je-ons.html">Hoe bereik je ons</a></li>
           <li><a href="hoe-bereik-je-ons.html">Hoe bereik je ons</a></li>
         </ul>
       </div>
