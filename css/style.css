@@ -706,3 +706,68 @@ h3 .caravan-icon {
   .header .nav-links.open { display: flex; }
   .header .nav-links a { font-size: 1rem; }
 }
+
+
+/* YouTube facade: Finnskogen part of National Gravel Route 4 */
+.video-frame {
+  position: relative;
+  aspect-ratio: 16 / 9;
+  max-width: 720px;
+  margin: 0 auto;
+  border-radius: var(--radius);
+  overflow: hidden;
+  box-shadow: var(--shadow-lg);
+  background: var(--forest-deep);
+}
+.video-frame iframe,
+.video-facade {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  border: 0;
+}
+.video-facade {
+  display: block;
+  padding: 0;
+  cursor: pointer;
+  background: var(--forest-deep);
+}
+.video-facade img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.video-facade:hover img { transform: scale(1.015); }
+.video-facade img { transition: transform 0.35s ease; }
+.video-play {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 76px;
+  height: 76px;
+  margin: -38px 0 0 -38px;
+  border-radius: 50%;
+  background: rgba(200, 122, 75, 0.95);
+  box-shadow: 0 10px 28px rgba(15, 42, 36, 0.38);
+}
+.video-play::before {
+  content: "";
+  position: absolute;
+  left: 31px;
+  top: 23px;
+  border-style: solid;
+  border-width: 15px 0 15px 24px;
+  border-color: transparent transparent transparent #fff;
+}
+.video-facade:hover .video-play,
+.video-facade:focus-visible .video-play { background: var(--terracotta-dark); }
+.video-facade:focus-visible { outline: 3px solid var(--terracotta); outline-offset: -3px; }
+.video-caption {
+  margin-top: 1rem;
+  color: var(--text-muted);
+  font-size: 0.95rem;
+  text-align: center;
+  line-height: 1.65;
+}
+.video-caption a { font-weight: 600; }
