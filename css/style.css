@@ -697,7 +697,34 @@ h3 .caravan-icon {
 /* Navigatie: met het extra menu-item is er meer breedte nodig */
 .header .nav-container { max-width: 1500px; }
 .header .nav-links { flex-wrap: nowrap; white-space: nowrap; }
-@media (max-width: 1340px) {
+/* Compacte desktopnavigatie voor laptops */
+@media (min-width: 1100px) and (max-width: 1536px) {
+  .header .nav-container {
+    gap: clamp(10px, calc(10px + (100vw - 1100px) * 0.03), 22px);
+    padding-left: clamp(14px, calc(14px + (100vw - 1100px) * 0.03), 24px);
+    padding-right: clamp(14px, calc(14px + (100vw - 1100px) * 0.03), 24px);
+  }
+  .header .logo {
+    flex-shrink: 0;
+    font-size: clamp(15px, calc(15px + (100vw - 1100px) * 0.009), 18px);
+    gap: 7px;
+  }
+  .header .logo-mark { width: 32px; height: 32px; }
+  .header .nav-links {
+    flex-shrink: 0;
+    gap: clamp(8px, calc(8px + (100vw - 1100px) * 0.03), 20px);
+  }
+  .header .nav-links a {
+    font-size: clamp(12.5px, calc(12.5px + (100vw - 1100px) * 0.007), 15.2px);
+  }
+  .header .nav-links a.btn-sm {
+    padding-left: 10px;
+    padding-right: 10px;
+  }
+  .header .lang-btn { padding-left: 7px; padding-right: 7px; gap: 2px; }
+}
+
+@media (max-width: 1099px) {
   .header .menu-toggle { display: block; }
   .header .logo { margin-right: auto; }
   .header .lang-switcher { order: 2; }
